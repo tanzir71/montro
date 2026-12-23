@@ -1,0 +1,21 @@
+# canvas | Canvas and map tools | Notes, routes, positions and selections
+note amber: sticky post-it comment idea !as:sticky-notes | V1 p 5.4,6/.4 27.4,6/.4 27.4,28/.4 5.4,28/.4 z; C2 p 4.8,4.8/.5 27.2,4.8/.5 27.2,21 21,27.2 4.8,27.2/.5 z; C0- r 4.8 4.8 22.4 3.4 .4; C3++ p 27.2,21 21,27.2 21.6,21.6/.6 z; H0%.55 r 8 12 14 1.3 .5; H0%.55 r 8 15.6 11 1.3 .5; H0%.55 r 8 19.2 7 1.3 .5
+card white: panel tile block node widget !as:layout-grid | C2 r 3 6.6 26 18.8 2.2; B0 r 5.6 9.4 5 5 1.4; D0 r 12.6 9.8 9 1.6 .7; V0 r 12.6 12.8 12.6 1.4 .6; V0 r 5.6 17.4 20.8 1.4 .6; V0 r 5.6 20.4 14 1.4 .6; E0 c 25.4 10.6 1
+tile silver: platform base slab plate square !as:square | C2 r 3 3 26 26 4; C0+ r 5 5 22 22 2.6
+disc violet: platform base round token counter chip !as:circle | C2 c 16 16 13; C0- c 16 16 10.4; C2 c 16 16 9.6; C0+ c 16 16 7.8
+pin red: place location marker map !as:map-pin | C1 c 16 16 4.6; C4 p 16,31/1.4 7.4,18/6 7.4,6.4/8 16,2.4/9 24.6,6.4/8 24.6,18/6 z; W4 c 16 13 4.6; W0%.3 e 12.6 8.4 3 1.6 @-35,12.6,8.4
+flag red: goal milestone finish golf | V1 c 11 25.6 4; K0 c 11 25.6 1.8; W3~1.4 p 11,25.6 11,4; C4 p 11.4,3.6/.4 26,7/2 11.4,13.6/.4 z; C0+ p 11.4,3.8 19,5.4 11.4,8 z
+position blue: you are here me current location facing !as:location-arrow | C0%.18 p 16,16 6,1.6/2 26,1.6/2 z; W3 c 16 16 7.6; C4o c 16 16 5.6
+heading blue: arrow direction moving navigation me !as:navigation | C4 p 16,2.6/1.8 26.6,28/2.4 16,23/1.6 5.4,28/2.4 z; C0+ p 16,5.4/.6 16,21.6 7.4,26/1 z
+arrow teal: direction flow next conveyor sign !as:arrow-up | C3 p 16,3/1 27.4,15/1 21.4,15/.8 21.4,28.6/1 10.6,28.6/1 10.6,15/.8 4.6,15/1 z; C0+ p 16,5 24.4,14 20,14 20,16 12,16 12,14 7.6,14 z
+waypoint white: stop via route point !as:route | C3 c 16 16 7.4; B0 c 16 16 4.4; C4 c 16 16 2
+start green: origin begin from play go !as:play | C3 c 16 16 11.4; C0- c 16 16 9.4; W4 p 12.6,10/1 22,16/1 12.6,22/1 z
+stop red: end halt cancel off | C3 p 11.4,4/1 20.6,4/1 28,11.4/1 28,20.6/1 20.6,28/1 11.4,28/1 4,20.6/1 4,11.4/1 z; W0~.7 p 12.2,6.2 19.8,6.2 25.8,12.2 25.8,19.8 19.8,25.8 12.2,25.8 6.2,19.8 6.2,12.2 z; W4 r 10.8 10.8 10.4 10.4 1.2
+finish ink: destination arrive end goal race !as:flag-checkered | C3 r 4.4 4.4 23.2 23.2 4; W0*2,8,0 r 8 8 4 4 0; W0*2,8,0 r 12 12 4 4 0; W0*2,8,0 r 8 16 4 4 0; W0*2,8,0 r 12 20 4 4 0
+cluster blue: many group count overlap !as:users | C0%.16 c 16 16 14.4; C2 c 10.6 12.4 6; C3 c 21.6 13.4 6; C4 c 15.6 20 6.6
+selected blue: ring highlight focus picked !as:target | C2~2.2 c 16 16 13; W0%.6~.5 a 16 16 13.4 200 340
+incident red: alert warning problem danger crash !as:alert | C4 p 16,3/2.4 30,27.4/2.4 2,27.4/2.4 z; W0 p 16,7.2/1.4 25.8,25/1.2 6.2,25/1.2 z; C4 r 14.6 12.4 2.8 7.4 1.2; C4 c 16 22.4 1.6
+check green: done complete success verified ok !as:circle-check | C3 c 16 16 12; C0+ c 16 16 9.8; W4~3 p 10.6,16.6/.6 14.4,20.4/.6 21.6,12.4
+question amber: ask waiting unknown help input needed !as:circle-help | C3 c 16 16 12; C0+ c 16 16 9.8; W4~2.4 m M12.600 13.400a3.500 3.500 0 1 1 5 3.150c-1 .500-1.600 1.150-1.600 2.250; W4 c 16 22.2 1.4
+lock slate: private secure closed access | S2~2.8 m M10.800 15V10.800a5.200 5.200 0 0 1 10.400 0V15; C4 r 6.6 13.4 18.8 15 2.6; C0+ r 8.4 15.2 15.2 11.4 1.6; K0 c 16 20 1.9; K0 r 15.2 20.6 1.6 3.6 .6
+coin amber: token credit money spend budget !as:coins | C3 c 16 16 12.4; C0-~1 c 16 16 9.6; C4 r 11.6 11.6 8.8 8.8 1.4; C0+ r 13.4 13.4 5.2 5.2 .8

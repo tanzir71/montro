@@ -7,6 +7,14 @@ Read `HANDOVER.md` first if it is here. It has the plan, the API and the checks 
 - `scripts/parse.mjs` documents the master format in its first lines. `scripts/recipes.mjs` builds the families, `scripts/local.mjs` the local scripts. `scripts/compile.mjs` makes the 15 styles.
 - After any drawing change run `npm run check`, then look at it: `npm run sheet -- preview.png --names agent,model --all --size 64`. Passing checks do not mean it looks right.
 
+## Diagrams and pieces
+- A diagram is one line in `diagrams/*.txt`, a piece one line in `pieces/*.txt`. The first lines of `scripts/diagrams.mjs` and `scripts/pieces.mjs` explain the format.
+- Look at them after a change: `npm run sheet -- preview.png --diagrams --names rag` and `npm run sheet -- preview.png --pieces --names agent`.
+- Diagrams use the icon line and grammar: an arrow is work moving, dashes are waiting or not real yet, a solid dot is attention, a small square is a token, and one accent marks where the work is now. Build them from Montro icons where you can.
+- Pieces are seen straight from above and face up. Give each part a height, and let the build make the edges and shadows. `C` is the colour people can change, so use it on the part that carries the identity.
+- Pieces stay general. A new one should make sense on an empty dot canvas, not only on a street map.
+- The example canvases live in `site/js/scene.js`. They are invented places. Do not draw a real one. Colour means attention there: everything is `quiet` except the piece that is followed and one `hot` piece that needs someone. Keep them calm: the same margins and gaps, things in rows, a few movers, labels only on those two.
+
 ## Drawing rules
 - 24 grid, 1.5 stroke, 2 px safe edge. Circle radius 9.25, square 18 with corner 4, page 15 by 18.5 with corner 3.
 - No robot faces, no chip with pins, no four-point star, no corner sparkle.

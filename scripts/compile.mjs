@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; import path from 'node:path';
 import * as G from './geometry.mjs'; import { subsOf } from './parse.mjs';
 const require = createRequire(import.meta.url);
 const ckPath = require.resolve('canvaskit-wasm/bin/canvaskit.js');
-const CK = await require(ckPath)({ locateFile: (f) => path.join(path.dirname(ckPath), f) });
+export const CK = await require(ckPath)({ locateFile: (f) => path.join(path.dirname(ckPath), f) });
 
 export const FAMILIES = { rounded: { corner: 1, cap: 'round', join: 'round' }, standard: { corner: .5, cap: 'round', join: 'round' }, sharp: { corner: 0, cap: 'butt', join: 'miter' } };
 export const STYLES = ['line', 'duotone', 'twotone', 'bulk', 'solid'];

@@ -1,14 +1,14 @@
 import { defineComponent, h, inject, provide, computed } from 'vue';
-import { draw, drawLogo, isLogo, fromOther, FLIP, INSET } from './core.js';
+import { draw, drawLogo, isLogo, fromOther, INSET } from './core.js';
 const KEY = Symbol.for('montro.defaults'), any = [Number, String], opt = { type: Boolean, default: undefined };
 const defined = (o) => { const r = {}; for (const k in o) if (o[k] !== undefined) r[k] = o[k]; return r; };
-const common = { size: any, strokeWidth: any, absoluteStroke: opt, color: String, lang: String };
+const common = { size: any, strokeWidth: any, absoluteStroke: opt, color: String, accent: String, lang: String };
 
 export const Icon = defineComponent({
-  name: 'MontroIcon', props: { icon: { type: [Array, Object], required: true }, ...common, label: String, mirror: opt },
+  name: 'MontroIcon', props: { icon: { type: [Array, Object], required: true }, ...common, heading: Number, shadow: { type: Boolean, default: undefined }, quiet: { type: [Boolean, String], default: undefined }, label: String, mirror: opt },
   setup(p, { slots }) {
     const base = inject(KEY, null);
-    return () => { const { icon, ...o } = p, i = draw(icon, { ...(base ? base.value : {}), ...defined(o) }), paths = i.paths.map((x, k) => h('path', { key: k, ...x })); return h('svg', i.svg, [i.flip ? h('g', { transform: FLIP }, paths) : paths, slots.default ? slots.default() : null]); };
+    return () => { const { icon, ...o } = p, i = draw(icon, defined(o), base ? base.value : {}), paths = i.paths.map((x, k) => h('path', { key: k, ...x })); return h('svg', i.svg, [i.turn ? h('g', { transform: i.turn }, paths) : paths, slots.default ? slots.default() : null]); };
   },
 });
 export const Logo = defineComponent({

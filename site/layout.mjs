@@ -2,22 +2,24 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { toSvg } from '../src/svg.js'; import { exportName } from '../scripts/names.mjs';
 export const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'); const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
-export const config = json('site/config.json'), pkg = json('package.json'), data = json('dist/icons.json'), logos = json('dist/logos.json'), coverage = json('data/coverage.json');
+export const config = json('site/config.json'), pkg = json('package.json'), data = json('dist/icons.json'), logos = json('dist/logos.json'), coverage = json('data/coverage.json'), diagrams = json('dist/diagrams.json'), pieces = json('dist/pieces.json');
 export const icons = new Map(data.icons.map((i) => [i.name, i])), cats = data.categories, total = icons.size, drawn = data.icons.filter((i) => !i.recipe).length;
 export const STYLES = ['line', 'duotone', 'twotone', 'bulk', 'solid'], FAMILIES = ['rounded', 'standard', 'sharp'];
 export const lib = {}; for (const f of FAMILIES) { lib[f] = {}; for (const s of STYLES) lib[f][s] = await import(`../dist/${f}/${s}.js`); } const logoLib = await import('../dist/logos.js');
+export const DIA = {}; for (const f of FAMILIES) { DIA[f] = {}; for (const s of ['duotone', 'line']) DIA[f][s] = Object.fromEntries(Object.values(await import(`../dist/diagrams/${f}/${s}.js`)).map((d) => [d[0], d])); } export const PIECES = Object.fromEntries(Object.values(await import('../dist/pieces.js')).map((p) => [p[0], p]));
 export const n = (x) => x.toLocaleString('en-US'); export const AI = ['ai-actions', 'agents', 'ai-tools', 'context', 'retrieval', 'models', 'inference', 'reasoning', 'ai-safety', 'generative'];
 export const isAsia = (c) => /^(asia|local)-/.test(c); export const count = {}; for (const i of data.icons) count[i.category] = (count[i.category] || 0) + 1;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // Inline icons drop the parts a page does not need: xmlns and the data attributes.
-const slim = (s) => s.replace(' xmlns="http://www.w3.org/2000/svg"', '').replace(/ data-(icon|logo)="[^"]*"/, '').replace(' data-mirror=""', '');
+const slim = (s) => s.replace(' xmlns="http://www.w3.org/2000/svg"', '').replace(/ data-(icon|logo|diagram|piece)="[^"]*"/, '').replace(' data-mirror=""', '');
 export function ic(name, { size = 24, style = 'line', family = 'rounded', stroke = 1.5, id } = {}) { const i = icons.get(name); if (!i) throw new Error('no icon ' + name); const s = slim(toSvg(lib[family][style][i.export], { size, strokeWidth: stroke })); return id ? s.replace('<svg', `<svg data-i="${name}"`) : s; }
+export const dia = (name, { size = 96, style = 'duotone', family = 'rounded', accent = 'var(--spell)' } = {}) => { const d = DIA[family][style][name]; if (!d) throw new Error('no diagram ' + name); return slim(toSvg(d, { size, accent })); };
 const bySlug = new Map(logos.logos.map((l) => [l.slug, l])); export const logo = (s) => bySlug.get(s) || (() => { throw new Error('no logo ' + s); })();
 export const lg = (slug, size = 18, label) => { logo(slug); const L = Object.values(logoLib).find((x) => x[0] === slug); return slim(toSvg(L, { size, label: label ? L[1] : '' })); }; export const logoData = Object.fromEntries(Object.values(logoLib).map((l) => [l[0], l]));
 export const say = (name) => { const s = name.replace(/_.*/, '').replace(/-/g, ' '); return s[0].toUpperCase() + s.slice(1); };
 export { exportName }; export const tgz = `https://github.com/${config.repo}/releases/download/v${pkg.version}/${pkg.name.slice(1).replace('/', '-')}-${pkg.version}.tgz`; export const install = config.npm ? 'npm i ' + pkg.name : 'npm i ' + tgz;
 
-const NAV = [['Icons', 'icons/'], ['Stacks', 'stacks/'], ['Asia', 'asia/'], ['Guide', 'guide/']];
+const NAV = [['Icons', 'icons/'], ['Diagrams', 'diagrams/'], ['Pieces', 'pieces/'], ['Stacks', 'stacks/'], ['Asia', 'asia/'], ['Guide', 'guide/']];
 /** up is '' on the landing page and '../' one folder down. */
 export function page({ up = '../', at = '', title, description, body, full = false, scripts = [], head = '' }) {
   const repo = `https://github.com/${config.repo}`, url = config.site + (up ? at : '');

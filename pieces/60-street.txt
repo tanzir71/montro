@@ -1,0 +1,17 @@
+# street | Street and yard | Small things that need a place
+box wood: parcel package carton shipment delivery !as:package | C3 r 6 6 20 20 1; N0++ r 14 6 4 20 0; C0- r 6 15.7 20 .6 0; W1 r 19.6 19.4 4.6 4.2 .3; K0*3,0,1 r 20.4 20.4 3 .45 .1
+crate wood: wooden box cargo goods produce !as:package-open | C2 r 4.6 4.6 22.8 22.8 .8; C0--*3,5.6,0 r 9.6 6.4 .6 19.2 0; C3 r 4.6 4.6 22.8 3.4 .6; C3 r 4.6 24 22.8 3.4 .6; C3 r 4.6 7.6 3.4 16.8 .3; C3 r 24 7.6 3.4 16.8 .3; C3~3 p 9.4,22.6 22.6,9.4
+pallet wood: stock load goods storage skid | C1- r 4.6 5 22.8 22 .4; H0 r 5.8 6.2 20.4 19.6 .3; C2*5,4.7,0 r 4.6 4.6 4 22.8 .4; W3 r 7.4 7.6 8 8 .5; W3 r 16.6 7.6 8 8 .5; W3 r 7.4 16.8 17.2 7.6 .5; B0 r 7.4 11 8 1 0; B0 r 16.6 11 8 1 0; B0 r 7.4 20 17.2 1 0
+barrel blue: drum oil chemical liquid keg !as:oil-barrel | C3 c 16 16 10.4; C0- c 16 16 8.9; C0+ c 16 16 8.4; C2 c 16 16 7.6; S3 c 12.4 12.8 1.8; D0 c 12.4 12.8 .8; S3 c 19.8 19 1.2
+shipping-container orange: container freight port cargo box !as:container | C4 r 8.8 2.2 14.4 27.6 .6; C0-*8,0,3.1 r 10 4 12 1.2 .2; C0++*8,0,3.1 r 10 5.2 12 .5 .1; D4x r 8.8 2.2 1.8 1.8 .2; D4x r 8.8 28 1.8 1.8 .2
+bin green: waste rubbish trash recycle litter !as:trash | D2x r 7.4 23.4 2.4 4.4 .8; C3 r 7.6 6.4 16.8 19.4 2; C4 r 7 5.4 18 16 1.8; C0+ r 8.6 7 14.8 12.4 1.2; C5 r 11 21 10 2.6 1; W0~1 a 16 13.2 3.4 -80 160; W0~1 a 16 13.2 3.4 180 250
+traffic-light ink: signal junction crossing stop go | S2 r 14.8 26 2.4 4 .6; C3 r 10 2.6 12 25 3; R3o c 16 7.8 2.8; A3o c 16 15 2.8; E3o c 16 22.2 2.8
+street-light silver: lamp lighting pole road !as:lamp | D2 c 16 25.6 3.4; C3 r 14.8 8 2.4 18 1; C4 r 11.4 3 9.2 10 3; Y0 r 12.8 4.4 6.4 7 2; W0%.7 r 14 5.4 4 2.4 1
+traffic-cone orange: cone roadwork warning caution | C1- r 6 6 20 20 2; C3 c 16 16 7.8; W3 c 16 16 6.2; C4 c 16 16 4.6; W4 c 16 16 3; C5 c 16 16 2; K0 c 16 16 1
+barrier red: roadblock closed fence construction | D2x r 4.6 10.8 3 10.4 1; C4 r 2.8 13.6 26.4 4.8 1; W0*4,6.4,0 p 6.2,14 9,14 7.4,18 4.6,18 z; A5ox c 6.1 13 1.4
+gate red: entrance checkpoint toll boom access | D3 r 3.4 11.4 6.4 9.2 1.4; D0- r 4.6 13 4 5 .6; W4 r 8 14.6 21 2.8 1; C0*4,5,0 r 11 14.9 2.6 2.2 .1; C4o c 6.6 15.8 1.6
+bench wood: seat park sit rest !as:park-bench | D2x r 6.4 10.4 1.6 11.4 .4; C3*3,0,3 r 3.6 11 24.8 2.2 .5; C4 r 3.6 20 24.8 1.8 .5
+picnic-table wood: park outdoor eat bench | D1~1.4x p 8,6.6 8,25.4; C2 r 4 4.6 24 4 .6; C2 r 4 23.4 24 4 .6; C3*4,0,3.2 r 3.4 9.9 25.2 2.8 .4
+fountain sky: water plaza square park !as:droplets | V3 c 16 16 13; C0 c 16 16 11; C0+ c 16 16 8.6; V3 c 16 16 4.6; C0 c 16 16 3.4; W4o c 16 16 1.8; W0%.85*2,14.4,0 c 8.8 16 .9; W0%.85*2,0,14.4 c 16 8.8 .9; W0%.7 c 10.9 10.9 .8; W0%.7 c 21.1 10.9 .8; W0%.7 c 10.9 21.1 .8; W0%.7 c 21.1 21.1 .8
+hydrant red: fire water emergency street !as:fire-extinguisher | S2 r 7.4 13.4 17.2 5.2 1.4; C3 c 16 16 6.4; C4 c 16 16 4.6; C5o c 16 16 2.8; S3 r 13.6 20.6 4.8 4.6 1; D0 r 14.6 23.6 2.8 1 .3
+ev-charger green: charging station power electric plug !as:charging-station | V1 r 5.4 21.4 21.2 6.4 1; C3 r 8 4.6 13.4 18 2.4; K0 r 9.8 6.4 9.8 6.4 .8; E0 r 10.8 9.8 5.4 1.8 .4; W0 p 15.4,14/.3 11.8,18.6/.3 14.2,18.6 13.6,21.6/.3 17.4,17/.3 15,17 z; K3~1.3 m M21.4 9.4h2.600a2 2 0 0 1 2 2v9.600; K4 r 24.4 19.600 3.200 4.400 .9

@@ -1,5 +1,14 @@
 # Changes
 
+## 0.2.0
+
+- **Diagrams.** 60 drawings of AI workflows in `@tanziro/montro/diagrams`: how work flows, what the model knows, how agents act, how models are made and run, how you stay in control, and moments such as an empty screen. Duotone and line, in three corner shapes, with an `accent` colour.
+- **Pieces.** 179 coloured 3D objects seen from above in `@tanziro/montro/pieces`, for canvases, floor plans and live maps. `color` changes a piece, `heading` turns it, `quiet` draws it in soft greys so the pieces that need attention stand out, and `shadow` can be turned off.
+- `@tanziro/montro/map` has `addPieces` for MapLibre and Mapbox, and `toImageData` for canvas libraries.
+- 25 new icons, so every vehicle has a side view for lists: `minibus`, `kick-scooter`, `delivery-bike`, `pickup`, `semi-truck`, `tanker`, `dump-truck`, `tow-truck`, `garbage-truck`, `street-sweeper`, `ferry`, `speedboat`, `fishing-boat`, `river-boat`, `light-aircraft`, `harvester`, `road-roller`, `concrete-mixer`, `warehouse-robot`, `delivery-robot`, `bus-stop`, `courier`, `security-guard`, `valve` and `sensor`.
+- The command finds and prints both sets: `montro find approval --diagrams`, `montro svg piece:agent`.
+- The registry has them too, as `diagram-rag` and `piece-agent`.
+
 ## 0.1.2
 
 - Fixed stray spikes in bulk or solid on `saree`, `sandwich`, `number-2_bn` and `circle-number-3` in Arabic, Farsi and Urdu. The same fix changes the outlines of 88 other icons slightly, in bulk and solid only.

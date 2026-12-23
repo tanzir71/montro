@@ -1,15 +1,15 @@
 import { createElement as h, forwardRef } from 'react';
-import { draw, drawLogo, isLogo, fromOther, FLIP, INSET } from './core.js';
+import { draw, drawLogo, isLogo, fromOther, INSET } from './core.js';
 const NAMES = { 'stroke-width': 'strokeWidth', 'stroke-linejoin': 'strokeLinejoin', 'stroke-linecap': 'strokeLinecap', 'stroke-opacity': 'strokeOpacity', 'vector-effect': 'vectorEffect' };
 const props = (o) => { const r = {}; for (const k in o) r[NAMES[k] || k] = o[k]; return r; };
 const defined = (o) => { const r = {}; for (const k in o) if (o[k] !== undefined) r[k] = o[k]; return r; };
 
 // useDefaults is a hook on the client and an empty function on the server.
 export function make(useDefaults) {
-  const Icon = forwardRef(function Icon({ icon, size, strokeWidth, absoluteStroke, color, label, mirror, lang, children, ...rest }, ref) {
-    const i = draw(icon, { ...useDefaults(), ...defined({ size, strokeWidth, absoluteStroke, color, label, mirror, lang }) });
+  const Icon = forwardRef(function Icon({ icon, size, strokeWidth, absoluteStroke, color, accent, heading, shadow, quiet, label, mirror, lang, children, ...rest }, ref) {
+    const i = draw(icon, defined({ size, strokeWidth, absoluteStroke, color, accent, heading, shadow, quiet, label, mirror, lang }), useDefaults());
     const paths = i.paths.map((p, k) => h('path', { key: k, ...props(p) }));
-    return h('svg', { ref, ...i.svg, ...rest }, i.flip ? h('g', { transform: FLIP }, paths) : paths, children);
+    return h('svg', { ref, ...i.svg, ...rest }, i.turn ? h('g', { transform: i.turn }, paths) : paths, children);
   });
   const Logo = forwardRef(function Logo({ logo, size, color, tile, label, ...rest }, ref) {
     const l = drawLogo(logo, defined({ size: size ?? useDefaults().size, color, tile, label })), mark = h('path', l.mark);

@@ -1,5 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { exportName, logoName } from '../scripts/names.mjs'; import { bounds, parsePath } from '../scripts/geometry.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+const { diagramName, pieceName } = await import('../scripts/names.mjs');
 const data = json('dist/icons.json'), logos = json('dist/logos.json'), names = new Set(data.icons.map((i) => i.name)), FAM = ['rounded', 'standard', 'sharp'], STY = ['line', 'duotone', 'twotone', 'bulk', 'solid'];
 
 test('names are unique and follow the rule', () => {
@@ -18,6 +19,12 @@ test('no drawing leaves its canvas in any style', async () => {
 });
 test('old names lead to icons or logos that exist', () => {
   const slugs = new Set(logos.logos.map((l) => l.slug)); for (const [lib, m] of Object.entries(json('data/aliases.json'))) { if (lib === 'near') { for (const x of Object.values(m)) for (const to of Object.values(x)) assert.ok(names.has(to), to); continue; } for (const [from, to] of Object.entries(m)) assert.ok(names.has(to) || to.startsWith('held:') || slugs.has(to.replace('logo:', '')), `${lib} ${from} -> ${to}`); }
+});
+test('diagrams and pieces are complete, typed and inside their canvas', async () => {
+  const diagrams = json('dist/diagrams.json').diagrams, pieces = json('dist/pieces.json').pieces, D = await import('../dist/diagrams/rounded/duotone.js'), P = await import('../dist/pieces.js'), types = (f) => fs.readFileSync(path.join(root, f), 'utf8').match(/^export declare const/gm).length;
+  for (const f of FAM) for (const s of ['line', 'duotone']) { assert.equal(Object.keys(await import(`../dist/diagrams/${f}/${s}.js`)).length, diagrams.length); assert.equal(types(`dist/diagrams/${f}/${s}.d.ts`), diagrams.length); } assert.equal(Object.keys(P).length, pieces.length); assert.equal(types('dist/pieces.d.ts'), pieces.length);
+  for (const d of diagrams) { const x = D[d.export]; assert.equal(d.export, diagramName(d.name)); assert.equal(x[4], 96); assert.ok(d.use, d.name); assert.ok(x[1].some(([k]) => k === 'a'), `${d.name} has no accent`); for (const i of d.icons) assert.ok(names.has(i), i); }
+  for (const p of pieces) { const x = P[p.export]; assert.equal(p.export, pieceName(p.name)); assert.equal(x[4], 32); assert.equal(x[5], p.color); assert.ok(names.has(p.icon), `${p.name}: ${p.icon}`); assert.ok(x[1].some(([k]) => k === 'c'), `${p.name} cannot change colour`); for (const [k, o, d, f] of x[1]) { assert.match(k, /^[cpu]$/); assert.equal(!!f, k !== 'c'); assert.ok(o > 0 && o <= 1); const b = bounds(parsePath(d)); assert.ok(Math.min(...b) >= 0 && Math.max(...b) <= 32, p.name); } }
 });
 test('right-to-left replacements exist, and sacred subjects have no built versions', () => {
   for (const i of data.icons) if (i.rtl && i.rtl !== 'mirror') assert.ok(names.has(i.rtl), i.rtl);

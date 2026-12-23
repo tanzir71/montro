@@ -26,6 +26,16 @@ The name comes first, then search words, then the shapes. `b` is the body and `d
 - Letters, digits, currency and faith icons have extra rules in [ASIA.md](ASIA.md).
 - Logos come only from Simple Icons, unchanged. See [LOGOS.md](LOGOS.md).
 
+## Draw a diagram or a piece
+
+Diagrams live in `diagrams/` and pieces in `pieces/`, one line each. A piece is a list of parts with a colour and a height:
+
+```
+box wood: parcel package | C3 r 6 6 20 20 1; N0++ r 14 6 4 20 0; W1 r 19.6 19.4 4.6 4.2 .3
+```
+
+`C3` is the piece's own colour, three steps high. `N0++` is light wood painted on top. The build adds the edges and shadows. Look at yours with `npm run sheet -- preview.png --pieces --names box`.
+
 ## Change the site or the package
 
 ```sh

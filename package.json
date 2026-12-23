@@ -1,7 +1,7 @@
 {
   "name": "@tanziro/montro",
-  "version": "0.1.2",
-  "description": "8,523 open source icons in 15 styles. AI and tech stacks first.",
+  "version": "0.2.0",
+  "description": "8,548 open source icons in 15 styles, 60 diagrams for AI workflows and 179 pieces, coloured 3D objects seen from above.",
   "license": "MIT",
   "author": "Tanzir Rahman (https://tanziro.com)",
   "homepage": "https://tanzir71.github.io/montro/",
@@ -15,6 +15,12 @@
     "svg",
     "ai",
     "agents",
+    "ai diagrams",
+    "top down",
+    "map markers",
+    "canvas",
+    "maplibre",
+    "mapbox",
     "react",
     "vue",
     "svelte",
@@ -95,6 +101,34 @@
       "types": "./src/locale.d.ts",
       "default": "./src/locale.js"
     },
+    "./diagrams": {
+      "types": "./dist/diagrams/rounded/duotone.d.ts",
+      "default": "./dist/diagrams/rounded/duotone.js"
+    },
+    "./diagrams/line": {
+      "types": "./dist/diagrams/rounded/line.d.ts",
+      "default": "./dist/diagrams/rounded/line.js"
+    },
+    "./diagrams/duotone": {
+      "types": "./dist/diagrams/rounded/duotone.d.ts",
+      "default": "./dist/diagrams/rounded/duotone.js"
+    },
+    "./diagrams/rounded/*": {
+      "types": "./dist/diagrams/rounded/*.d.ts",
+      "default": "./dist/diagrams/rounded/*.js"
+    },
+    "./diagrams/standard/*": {
+      "types": "./dist/diagrams/standard/*.d.ts",
+      "default": "./dist/diagrams/standard/*.js"
+    },
+    "./diagrams/sharp/*": {
+      "types": "./dist/diagrams/sharp/*.d.ts",
+      "default": "./dist/diagrams/sharp/*.js"
+    },
+    "./pieces": {
+      "types": "./dist/pieces.d.ts",
+      "default": "./dist/pieces.js"
+    },
     "./logos": {
       "types": "./dist/logos.d.ts",
       "default": "./dist/logos.js"
@@ -104,6 +138,12 @@
       "default": "./src/rtl.css"
     },
     "./icons.json": "./dist/icons.json",
+    "./diagrams.json": "./dist/diagrams.json",
+    "./map": {
+      "types": "./src/map.d.ts",
+      "default": "./src/map.js"
+    },
+    "./pieces.json": "./dist/pieces.json",
     "./logos.json": "./dist/logos.json",
     "./aliases.json": "./data/aliases.json",
     "./package.json": "./package.json"
