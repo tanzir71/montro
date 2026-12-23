@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.2
+
+- Fixed stray spikes in bulk or solid on `saree`, `sandwich`, `number-2_bn` and `circle-number-3` in Arabic, Farsi and Urdu. The same fix changes the outlines of 88 other icons slightly, in bulk and solid only.
+- A [Figma file](https://www.figma.com/community/file/1717613519119329109) with every icon as a component, in five styles and rounded corners.
+
 ## 0.1.1
 
 - On npm as `@tanziro/montro`. Imports start with that name now, for example `@tanziro/montro/line`. The command is still `montro`.

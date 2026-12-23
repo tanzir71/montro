@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { exportName, logoName } from '../scripts/names.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+import { exportName, logoName } from '../scripts/names.mjs'; import { bounds, parsePath } from '../scripts/geometry.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const data = json('dist/icons.json'), logos = json('dist/logos.json'), names = new Set(data.icons.map((i) => i.name)), FAM = ['rounded', 'standard', 'sharp'], STY = ['line', 'duotone', 'twotone', 'bulk', 'solid'];
 
 test('names are unique and follow the rule', () => {
@@ -12,6 +12,9 @@ test('every style has every icon, with a drawing and a type', async () => {
     const m = await import(`../dist/${f}/${s}.js`), types = fs.readFileSync(path.join(root, `dist/${f}/${s}.d.ts`), 'utf8'); assert.equal(Object.keys(m).length, data.icons.length, `${f}/${s}`); assert.equal(types.match(/^export declare const/gm).length, data.icons.length);
     for (const i of data.icons) { const d = m[i.export]; assert.equal(d[0], i.name); assert.equal(d[2], f); assert.ok(d[1].length, `${i.name} is empty in ${f}/${s}`); for (const [k, o, p] of d[1]) { assert.match(k, /^[sf]$/); assert.ok(o > 0 && o <= 1); assert.match(p, /^M/); assert.ok(!/NaN|undefined|Infinity/.test(p), i.name); } if (s === 'solid' || s === 'bulk') assert.ok(d[1].every(([k]) => k === 'f'), `${i.name} has a stroke in ${s}`); }
   }
+});
+test('no drawing leaves its canvas in any style', async () => {
+  for (const f of FAM) for (const s of STY) for (const [name, layers] of Object.values(await import(`../dist/${f}/${s}.js`))) for (const [k, , d] of layers) { const b = bounds(parsePath(d)), w = k === 's' ? .75 : 0; assert.ok(Math.min(b[0], b[1]) - w > -.6 && Math.max(b[2], b[3]) + w < 24.6, `${name} in ${f}/${s} reaches ${b.map((x) => x.toFixed(1)).join(' ')}`); }
 });
 test('old names lead to icons or logos that exist', () => {
   const slugs = new Set(logos.logos.map((l) => l.slug)); for (const [lib, m] of Object.entries(json('data/aliases.json'))) { if (lib === 'near') { for (const x of Object.values(m)) for (const to of Object.values(x)) assert.ok(names.has(to), to); continue; } for (const [from, to] of Object.entries(m)) assert.ok(names.has(to) || to.startsWith('held:') || slugs.has(to.replace('logo:', '')), `${lib} ${from} -> ${to}`); }

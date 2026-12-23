@@ -225,16 +225,16 @@ function reverse(s) {
 // ---- Clean curves: turn the many small segments of a stroked outline back into a few cubics (Schneider's fitting). ----
 const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1], len = (a) => Math.hypot(a[0], a[1]), unit = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l]; };
 const bez = (c, t) => { const u = 1 - t; return [u * u * u * c[0][0] + 3 * u * u * t * c[1][0] + 3 * u * t * t * c[2][0] + t * t * t * c[3][0], u * u * u * c[0][1] + 3 * u * u * t * c[1][1] + 3 * u * t * t * c[2][1] + t * t * t * c[3][1]]; };
-function fitOne(p, t1, t2, u) {
+function fitOne(p, t1, t2, u, max) {
   const a = p[0], b = p[p.length - 1]; let c00 = 0, c01 = 0, c11 = 0, x0 = 0, x1 = 0;
   for (let i = 0; i < p.length; i++) { const t = u[i], v = 1 - t, b0 = v * v * v, b1 = 3 * v * v * t, b2 = 3 * v * t * t, b3 = t * t * t; const A1 = mul(t1, b1), A2 = mul(t2, b2); c00 += dot(A1, A1); c01 += dot(A1, A2); c11 += dot(A2, A2); const s = sub2(p[i], add2(mul(a, b0 + b1), mul(b, b2 + b3))); x0 += dot(A1, s); x1 += dot(A2, s); }
-  const det = c00 * c11 - c01 * c01, L = len(sub2(b, a)); let l1 = det ? (x0 * c11 - x1 * c01) / det : 0, l2 = det ? (c00 * x1 - c01 * x0) / det : 0; if (l1 < 1e-3 * L || l2 < 1e-3 * L) l1 = l2 = L / 3;
+  const det = c00 * c11 - c01 * c01, L = len(sub2(b, a)); let l1 = det ? (x0 * c11 - x1 * c01) / det : 0, l2 = det ? (c00 * x1 - c01 * x0) / det : 0; if (l1 < 1e-3 * L || l2 < 1e-3 * L || Math.max(l1, l2) > max) l1 = l2 = L / 3; // a handle longer than the curve is a failed fit, and would throw a spike across the page
   return [a, add2(a, mul(t1, l1)), add2(b, mul(t2, l2)), b];
 }
 function fitRun(p, t1, t2, tol, depth = 0) {
   if (p.length === 2) { const d = len(sub2(p[1], p[0])) / 3; return [[p[0], add2(p[0], mul(t1, d)), add2(p[1], mul(t2, d)), p[1]]]; }
   let u = [0]; for (let i = 1; i < p.length; i++) u.push(u[i - 1] + len(sub2(p[i], p[i - 1]))); const T = u[u.length - 1]; u = u.map((x) => x / T);
-  let c, worst, at0; for (let k = 0; k < 6; k++) { c = fitOne(p, t1, t2, u); worst = 0; at0 = p.length >> 1; for (let i = 1; i < p.length - 1; i++) { const d = len(sub2(bez(c, u[i]), p[i])); if (d > worst) { worst = d; at0 = i; } } if (worst < tol) return [c];
+  let c, worst, at0; for (let k = 0; k < 6; k++) { c = fitOne(p, t1, t2, u, T); worst = 0; at0 = p.length >> 1; for (let i = 1; i < p.length - 1; i++) { const d = len(sub2(bez(c, u[i]), p[i])); if (d > worst) { worst = d; at0 = i; } } if (worst < tol) return [c];
     if (worst > tol * 40) break;
     u = u.map((t, i) => { const q = bez(c, t), v = 1 - t; const d1 = add2(add2(mul(sub2(c[1], c[0]), 3 * v * v), mul(sub2(c[2], c[1]), 6 * v * t)), mul(sub2(c[3], c[2]), 3 * t * t)); const d2 = add2(mul(add2(sub2(c[2], mul(c[1], 2)), c[0]), 6 * v), mul(add2(sub2(c[3], mul(c[2], 2)), c[1]), 6 * t)); const e = sub2(q, p[i]); const den = dot(d1, d1) + dot(e, d2); return den ? Math.max(0, Math.min(1, t - dot(e, d1) / den)) : t; }); }
   if (depth > 12) return [c];

@@ -4,7 +4,7 @@
 
 8,523 open source icons in 15 styles. AI and tech stacks first.
 
-[Browse the icons](https://tanzir71.github.io/montro/icons/) · [Build a stack row](https://tanzir71.github.io/montro/stacks/) · [Guide](https://tanzir71.github.io/montro/guide/)
+[Browse the icons](https://tanzir71.github.io/montro/icons/) · [Build a stack row](https://tanzir71.github.io/montro/stacks/) · [Guide](https://tanzir71.github.io/montro/guide/) · [Figma file](https://www.figma.com/community/file/1717613519119329109)
 
 A hat for agents, a wand for "do it for me", a crystal ball for models. No robot faces, no microchips.
 
