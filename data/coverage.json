@@ -1,0 +1,304 @@
+{
+ "measured": "2026-12-23",
+ "shared": {
+  "2": {
+   "concepts": 1991,
+   "montro": 89.6,
+   "lucide": 81.6,
+   "phosphor": 32.5,
+   "remix": 30.7,
+   "hugeicons": 96.5
+  },
+  "3": {
+   "concepts": 609,
+   "montro": 99.8,
+   "lucide": 93.8,
+   "phosphor": 77.3,
+   "remix": 64.5,
+   "hugeicons": 99.3
+  },
+  "4": {
+   "concepts": 213,
+   "montro": 100,
+   "lucide": 100,
+   "phosphor": 100,
+   "remix": 100,
+   "hugeicons": 100
+  }
+ },
+ "libraries": {
+  "lucide": {
+   "names": 2298,
+   "sameName": 1147,
+   "mapped": 741,
+   "nearest": 346,
+   "logos": 15,
+   "same": 82.8,
+   "share": 97.9
+  },
+  "phosphor": {
+   "names": 1530,
+   "sameName": 654,
+   "mapped": 658,
+   "nearest": 136,
+   "logos": 54,
+   "same": 89.3,
+   "share": 98.2
+  },
+  "remix": {
+   "names": 1689,
+   "sameName": 422,
+   "mapped": 1052,
+   "nearest": 52,
+   "logos": 72,
+   "same": 91.5,
+   "share": 94.6
+  },
+  "hugeicons": {
+   "names": 6140,
+   "sameName": 1054,
+   "mapped": 3526,
+   "nearest": 399,
+   "logos": 65,
+   "same": 75.7,
+   "share": 82.1
+  },
+  "tabler": {
+   "names": 5702,
+   "sameName": 1330,
+   "mapped": 1305,
+   "nearest": 50,
+   "logos": 167,
+   "same": 49.1,
+   "share": 50
+  }
+ },
+ "only": {
+  "ai-actions": {
+   "drawn": 32,
+   "only": 28
+  },
+  "agents": {
+   "drawn": 31,
+   "only": 28
+  },
+  "ai-tools": {
+   "drawn": 23,
+   "only": 20
+  },
+  "context": {
+   "drawn": 23,
+   "only": 22
+  },
+  "retrieval": {
+   "drawn": 20,
+   "only": 20
+  },
+  "models": {
+   "drawn": 24,
+   "only": 22
+  },
+  "inference": {
+   "drawn": 21,
+   "only": 20
+  },
+  "reasoning": {
+   "drawn": 11,
+   "only": 11
+  },
+  "ai-safety": {
+   "drawn": 25,
+   "only": 25
+  },
+  "generative": {
+   "drawn": 26,
+   "only": 21
+  },
+  "code": {
+   "drawn": 44,
+   "only": 18
+  },
+  "git": {
+   "drawn": 18,
+   "only": 8
+  },
+  "data": {
+   "drawn": 21,
+   "only": 17
+  },
+  "cloud": {
+   "drawn": 29,
+   "only": 20
+  },
+  "arrows": {
+   "drawn": 96,
+   "only": 9
+  },
+  "interface": {
+   "drawn": 127,
+   "only": 19
+  },
+  "layout": {
+   "drawn": 98,
+   "only": 19
+  },
+  "text": {
+   "drawn": 69,
+   "only": 18
+  },
+  "files": {
+   "drawn": 44,
+   "only": 5
+  },
+  "communication": {
+   "drawn": 28,
+   "only": 7
+  },
+  "users": {
+   "drawn": 40,
+   "only": 11
+  },
+  "time": {
+   "drawn": 19,
+   "only": 5
+  },
+  "media": {
+   "drawn": 90,
+   "only": 19
+  },
+  "devices": {
+   "drawn": 71,
+   "only": 10
+  },
+  "security": {
+   "drawn": 15,
+   "only": 3
+  },
+  "business": {
+   "drawn": 63,
+   "only": 32
+  },
+  "charts": {
+   "drawn": 27,
+   "only": 7
+  },
+  "commerce": {
+   "drawn": 27,
+   "only": 10
+  },
+  "maps": {
+   "drawn": 27,
+   "only": 2
+  },
+  "transport": {
+   "drawn": 54,
+   "only": 9
+  },
+  "buildings": {
+   "drawn": 39,
+   "only": 8
+  },
+  "household": {
+   "drawn": 87,
+   "only": 18
+  },
+  "food": {
+   "drawn": 85,
+   "only": 22
+  },
+  "weather": {
+   "drawn": 40,
+   "only": 8
+  },
+  "nature": {
+   "drawn": 27,
+   "only": 3
+  },
+  "animals": {
+   "drawn": 20,
+   "only": 7
+  },
+  "health": {
+   "drawn": 44,
+   "only": 10
+  },
+  "education": {
+   "drawn": 26,
+   "only": 9
+  },
+  "sports": {
+   "drawn": 40,
+   "only": 12
+  },
+  "games": {
+   "drawn": 37,
+   "only": 10
+  },
+  "shapes": {
+   "drawn": 32,
+   "only": 2
+  },
+  "math": {
+   "drawn": 45,
+   "only": 14
+  },
+  "hands": {
+   "drawn": 20,
+   "only": 6
+  },
+  "moods": {
+   "drawn": 17,
+   "only": 9
+  },
+  "clothing": {
+   "drawn": 27,
+   "only": 7
+  },
+  "energy": {
+   "drawn": 10,
+   "only": 6
+  },
+  "faith": {
+   "drawn": 16,
+   "only": 10
+  },
+  "zodiac": {
+   "drawn": 12,
+   "only": 0
+  },
+  "asia-money": {
+   "drawn": 61,
+   "only": 58
+  },
+  "asia-daily": {
+   "drawn": 54,
+   "only": 53
+  },
+  "asia-food": {
+   "drawn": 44,
+   "only": 39
+  },
+  "asia-places": {
+   "drawn": 35,
+   "only": 35
+  },
+  "asia-culture": {
+   "drawn": 53,
+   "only": 49
+  },
+  "asia-text": {
+   "drawn": 8,
+   "only": 8
+  }
+ },
+ "ai": {
+  "concepts": 236,
+  "lucide": 5,
+  "phosphor": 1,
+  "remix": 9,
+  "hugeicons": 16,
+  "tabler": 10
+ },
+ "drawn": 2122,
+ "total": 8523
+}

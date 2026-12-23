@@ -1,0 +1,61 @@
+# models | Models and training | The thing that predicts, and how it learns
+model: llm crystal-ball predict foundation ai | b c 12 10.25 7.5; d a 12 10.25 4.25 180 265; b p 8,17 16,17 18,21.25/1.25 6,21.25/1.25 z
+model-small: distilled mini compact slm | b c 12 13.5 4.5; d a 12 13.5 2 185 265; b p 9.25,17.25 14.75,17.25 16.25,21/1 7.75,21/1 z; l p 12,6.25 12,3; l p 6.5,8 4.75,5.75; l p 17.5,8 19.25,5.75
+model-open: open-weights open-source public | b c 9.5 9.75 6.75; d a 9.5 9.75 3.75 185 265; b p 6,16 13,16 14.75,21/1 4.25,21/1 z; l m M17 13.75v-3a2.25 2.25 0 0 1 4.4-.7; b p 15.25,13.75/1 21.75,13.75/1 21.75,20.75/1 15.25,20.75/1 z
+weights: parameters layers stack checkpoint | b p 12,2.75/1 21,7.25/1 12,11.75/1 3,7.25/1 z; l p 3,12 12,16.5/1 21,12; l p 3,16.75 12,21.25/1 21,16.75
+parameters: size billions dots scale | b o 5 5 1.75; b o 12 5 1.25; b o 19 5 .85; b o 5 12 1.25; b o 12 12 2.25; b o 19 12 1.25; b o 5 19 .85; b o 12 19 1.25; b o 19 19 1.75
+fine-tuning: adjust train customise tuning-fork | l m M8 2.75v6.5a4 4 0 0 0 8 0v-6.5; l p 12,13.25 12,21.25; l~ a 12 7 8.75 -35 35; l~ a 12 7 8.75 145 215
+lora: adapter low-rank wedge peft | b p 3,4/1.5 21,4/1.5 21,8.75 3,8.75 z; b p 6,11.5 21.5,11.5/.6 18.5,13.75/.6 6,12.75 z; b p 3,16 21,16 21,20.5/1.5 3,20.5/1.5 z
+pretraining: corpus train learn foundation | l p 2.75,4 8.75,12.5/1.5 8.75,14.5; l p 21.25,4 15.25,12.5/1.5 15.25,14.5; b o 8 4 1; b o 12 3.5 1; b o 16 4 1; b o 10.25 7 1; b o 13.75 7 1; b o 12 10.5 1; b c 12 18.5 2.75
+reinforcement: rlhf reward learning feedback loop | l a 12 12 9 -160 -20; l a 12 12 9 20 160; l p 17.4,8.4 20.6,8.9/.4 21.3,5.7; l p 6.6,15.6 3.4,15.1/.4 2.7,18.3; l p 7,12 10,12; l p 14,12 17,12; l p 15.5,10.5 15.5,13.5
+preference: rlhf choose better ranking feedback | b r 2.75 8 8 12.5 2; b r 13.25 3.5 8 12.5 2; d p 15.2,9.9 16.75,11.4/.3 19.3,8.4; d p 5.25,14.25 8.25,14.25; l~ p 13.25,20.25 21.25,20.25
+quantization: compress int8 gguf steps bits | l m M2.75 19c4 0 4.5-13.5 9.25-14.25; l p 12,19.5 14.5,19.5 14.5,14.75 17.25,14.75 17.25,10 20,10 20,5 21.5,5; l~ p 2.75,5 5.25,5
+experts: moe mixture routing | b r 2.75 13 4 7.5 1.25; b r 8.25 13 4 7.5 1.25; k q 13.75 13 4 7.5 1.25; b r 19.25 13 2 7.5 .8; b c 12 4.75 2; l p 12,6.75 12,9.5/1.5 15.75,9.5/1.5 15.75,11
+loss-curve: training converge error graph | l p 3,2.75 3,21/1.5 21.25,21; l m M6.5 4.5c1.2 8.5 4.2 11.75 11 12.25; b c 19.25 16.75 1.75
+learning-rate: schedule warmup optimizer | l p 3,2.75 3,21/1.5 21.25,21; l m M6.25 17.5C7.5 9 8.5 6 10.25 6c3 0 3.75 10.5 10.75 11.25
+epoch: training pass iteration cycle | l a 12 12 9 -50 250; l p 5.8,2.4 8.9,3.55/.4 7.9,6.75; l p 12,7.5 12,12/.3 15.25,14
+compute: gpu card fan accelerator hardware | b r 2.75 5.5 18.5 11 2.5; k c 8.5 11 2.75; k c 15.5 11 2.75; l p 6,16.5 6,19.5; l p 10,16.5 10,19.5; l p 14,16.5 14,19.5
+gpu-cluster: server nodes training farm | b r 2.75 3 18.5 5 1.75; b r 2.75 9.5 18.5 5 1.75; b r 2.75 16 18.5 5 1.75; k o 6.25 5.5 1; k o 6.25 12 1; k o 6.25 18.5 1; d p 14,5.5 18,5.5; d p 14,12 18,12; d p 14,18.5 18,18.5
+processor: cpu silicon compute core die | b r 3 3 18 18 4.5; d r 8 8 8 8 1.75; d p 8,8 5.5,5.5; d p 16,8 18.5,5.5; d p 8,16 5.5,18.5; d p 16,16 18.5,18.5
+model-merge: combine blend ensemble | b c 6.5 6.25 3.5; b c 17.5 6.25 3.5; l p 6.5,9.75 6.5,11/3 12,13; l p 17.5,9.75 17.5,11/3 12,13; b c 12 17.25 4; d a 12 17.25 1.75 185 265
+transformer: attention architecture heads neural | b r 5 3 14 4.5 1.5; b r 5 16.5 14 4.5 1.5; l p 8,7.5 16,16.5; l p 16,7.5 8,16.5; l p 12,7.5 12,16.5
+neural-network: nodes layers deep learning | b c 5 6 2; b c 5 18 2; b c 12 12 2; b c 19 6 2; b c 19 18 2; l p 6.5,7.3 10.5,10.7; l p 6.5,16.7 10.5,13.3; l p 13.5,10.7 17.5,7.3; l p 13.5,13.3 17.5,16.7
+attention: focus weights heads softmax | b r 3 3 5 5 1.2; b r 9.5 3 5 5 1.2; b r 16 3 5 5 1.2; b q 9.5 16 5 5 1.2; l~ p 5.5,10.5 10.25,14; l p 12,10.5 12,13.5; l~ p 18.5,10.5 13.75,14
+model-registry: hub catalog versions store | b r 3 3 18 18 4; d p 3,12 21,12; k c 7.5 7.25 1.5; k c 7.5 16.5 1.5; d p 12,7.25 17,7.25; d p 12,16.5 17,16.5
+model-card: datasheet info specs about | b r 3.5 2.75 17 18.5 3; d c 12 9 3.25; d p 8,16 16,16; d p 9.75,18.4 14.25,18.4; d p 10,13.25 14,13.25
+
+# inference | Inference and runtime | What happens when it runs
+inference: predict run forward output | b c 11 12 5; d a 11 12 2.4 180 265; l p 2.25,12 3.75,12; b q 18.25 7.5 2.75 2.75 .7; b q 19 10.7 2.75 2.75 .7; b q 18.25 13.9 2.75 2.75 .7
+streaming: tokens live response sse | b q 2.75 9.75 4.5 4.5 1; b q 8.75 9.75 4.5 4.5 1; b r 15.4 10.4 3.25 3.25 .7; l~ p 21.25,10.5 21.25,13.5; l p 2.75,5 14,5; l p 2.75,19 9,19
+time-to-first-token: latency ttft speed | b c 10.5 13 7.75; l p 8,2.75 13,2.75; l p 10.5,2.75 10.5,5.25; d p 10.5,13 14,9.5; b q 19.5 15.25 2.5 5.5 .6
+throughput: tokens-per-second speed rate | l p 2.75,5.5 13,5.5; l p 2.75,12 17,12; l p 2.75,18.5 13,18.5; l p 14.5,7 19.75,12/.5 14.5,17; b q 16.5 4 2.5 2.5 .6; b q 16.5 17.5 2.5 2.5 .6
+latency: delay response slow ping | b c 12 13.5 7.75; d p 12,9.5 12,13.5; l p 9.5,2.75 14.5,2.75; l p 19,5.75 20.5,7.25; l~ p 9.5,17 14.5,17
+temperature: randomness creativity sampling heat | l m M2.75 17.5c3.5 0 3.75-13 6.25-13s2.75 13 6.25 13; l~ m M8.5 17.5c4 0 4-6 6.5-6s2.5 6 6.25 6; l p 2.75,21 21.25,21
+top-p: nucleus sampling cutoff probability | l m M2.75 17.5c4.5 0 5-13 9.25-13 2.4 0 3.6 4.2 4.75 7.7; l p 16.75,3 16.75,17.5; l~ m M19 15.75c.7 1 1.4 1.5 2.25 1.75; l p 2.75,21 21.25,21
+effort-low: reasoning level minimal fast | b o 12 12 2.25; l~ a 12 12 6 22 68; l~ a 12 12 6 112 158; l~ a 12 12 6 202 248; l~ a 12 12 6 292 338
+effort-medium: reasoning level balanced | b o 12 12 2.25; l c 12 12 5.75; l~ a 12 12 9.25 22 68; l~ a 12 12 9.25 112 158; l~ a 12 12 9.25 202 248; l~ a 12 12 9.25 292 338
+effort-high: reasoning level max deep | b o 12 12 2.25; l c 12 12 5.75; l c 12 12 9.25
+model-routing: switch choose route gateway | b c 4.75 12 2; l p 6.75,12 9.5,12/1 15,5.5/1.5 20.5,5.5; l~ p 13.5,12 15,12; l~ p 18,12 20.5,12; l~ p 12,15 13.4,16.6; l~ p 16.75,18.5 20.5,18.5; l p 18,3 20.75,5.5/.4 18,8
+fallback: backup secondary retry provider | l p 2.75,6 7,6; l p 10.5,3.5 13,6 10.5,8.5; l~ p 16,6 21,6; l p 6,9 6,16/2.5 19.5,16; l p 16.75,13 19.75,16/.4 16.75,19
+ai-gateway: proxy arch router unified | b m M4 21V11a8 8 0 0 1 16 0v10h-4.5V11.5a3.5 3.5 0 0 0-7 0V21z; l p 12,15 12,21; l p 10.25,16.75 12,15/.3 13.75,16.75
+batch: bulk jobs group offline | b r 3 3 8 8 1.75; b r 13 3 8 8 1.75; b r 3 13 8 8 1.75; b r 13 13 8 8 1.75; k o 7 7 1.1; k o 17 7 1.1; k o 7 17 1.1; k o 17 17 1.1
+rate-limit: throttle quota 429 turnstile | l a 12 14 9.25 180 360; l p 12,14 7.5,8.5; b c 12 14 2; l p 2.75,18.5 21.25,18.5; l~ p 5.5,21.5 18.5,21.5
+speculative: decoding draft guess ahead | b q 2.75 9.5 5 5 1.1; b r 10 9.75 4.5 4.5 1; l~ p 17,9.75 18.5,9.75; l~ p 21,11.25 21,12.75; l~ p 17,14.25 18.5,14.25; l m M5.25 6.5c1.5-3 6-3.5 8-.5; l p 13.75,3.25 13.4,6.2/.3 10.6,5.7
+on-device: local edge offline phone private | b r 5.25 2.25 13.5 19.5 3; d c 12 10 3.5; d p 9.5,14.75 14.5,14.75; d p 10.75,18.5 13.25,18.5
+local-model: self-hosted offline laptop private | b p 4,16.5 4,4/2.5 20,4/2.5 20,16.5 z; l p 1.75,20 22.25,20; l p 4,16.5 2.5,20; l p 20,16.5 21.5,20; d c 12 9.25 2.75; d p 10,13.25 14,13.25
+cold-start: warmup boot sleeping scale-zero | l p 12,2.75 12,13; l p 7.5,5.4 16.5,10.4; l p 16.5,5.4 7.5,10.4; l p 3,17.5 21,17.5; l~ p 6,21 18,21
+token-limit: max length stop cutoff | b q 2.75 9.75 4.5 4.5 1; b q 9 9.75 4.5 4.5 1; l p 17,4 17,20; l~ p 20.5,9.75 20.5,14.25; l p 14.75,4 17,4; l p 14.75,20 17,20
+stop-sequence: end halt sampling | l p 2.75,12 11,12; b p 16.1,7.25/.4 19,7.25/.4 21.25,9.5/.4 21.25,14.5/.4 19,16.75/.4 16.1,16.75/.4 13.85,14.5/.4 13.85,9.5/.4 z; l~ p 2.75,7 7,7; l~ p 2.75,17 7,17
+
+# reasoning | Reasoning | Showing the thinking
+thinking: reasoning coil unwind thought | l m M2.75 15.5h4.5c3.6 0 6.25-2.4 6.25-5.5S11.6 5 9.4 5 5.75 6.6 5.75 8.9s2 3.9 4.6 3.9c4.6 0 5.4 2.7 10.9 2.7; l~ p 2.75,20 21.25,20
+extended-thinking: deep reasoning longer budget | l m M2.75 16H5c3 0 4.75-2.6 4.75-6S8.6 4.25 7 4.25 4.5 6 4.5 8.5 6.7 16 10.75 16s4.75-2.6 4.75-6-1.15-5.75-2.75-5.75-2.5 1.75-2.5 4.25S12.5 16 16.5 16h4.75; l~ p 2.75,20.5 21.25,20.5
+thought: idea bubble consider | b m M7.5 15.5a4.5 4.5 0 0 1-1.1-8.85 5.75 5.75 0 0 1 11-.6 4.75 4.75 0 0 1-.9 9.45z; b c 7.25 18.5 1.4; b o 4 21 1
+chain-of-thought: steps reasoning trace climb | b c 4.75 18.5 2; b c 9.5 13.25 2; b c 14.25 8 2; b c 19.25 4.75 2; l p 6.1,17 8.1,14.8; l p 10.9,11.8 12.9,9.5; l~ p 13,18.5 21,18.5; l~ p 17,13.25 21,13.25
+reflection: self-critique mirror check | l p 2.75,12 21.25,12; b p 12,2.75/1.2 17.25,8.75/1.2 6.75,8.75/1.2 z; l~ p 17.25,15.25/1.2 12,21.25/1.2 6.75,15.25/1.2 z
+deep-research: investigate report sources dive | l p 3.5,3 3.5,21; l p 3.5,3 7,3; l p 3.5,9 6,9; l p 3.5,15 6,15; l p 3.5,21 7,21; b c 14 11 5.25; l p 17.8,14.8 21.25,18.25; k o 14 11 1.2
+confidence: certainty probability score range | l p 3,5 3,19; l p 21,5 21,19; l p 3,12 8.5,12; l p 15.5,12 21,12; b c 12 12 3.25; k o 12 12 1
+decision: choose branch path trade-off | b p 12,7/.8 17,12/.8 12,17/.8 7,12/.8 z; l p 12,2.25 12,7; l p 7,12 4,12/1.5 4,20.5; l p 17,12 20,12/1.5 20,20.5; l p 2,18.5 4,20.75/.3 6,18.5; l p 18,18.5 20,20.75/.3 22,18.5
+hypothesis: test theory experiment | b p 9,2.75 15,2.75 15,9 20.2,18.4/2.5 18.6,21.25/2.5 5.4,21.25/2.5 3.8,18.4/2.5 9,9 z; l p 7.5,2.75 16.5,2.75; d p 6.3,15 17.7,15; k o 10.5 18.2 1
+search-tree: explore options beam mcts | b c 12 4.5 2; b c 5.5 12 2; b c 18.5 12 2; b c 12 19.5 2; l p 10.6,6 6.9,10.5; l p 13.4,6 17.1,10.5; l~ p 6.9,13.5 10.6,18; l p 17.1,13.5 13.4,18
+world-model: simulate environment predict physics | b c 12 12 5; l m M4.8 15.9c-1.8 2-2.4 3.6-1.6 4.4 1.4 1.4 6.6-1.6 11.6-6.500s7.9-10.2 6.500-11.6c-.8-.8-2.4-.2-4.4 1.6

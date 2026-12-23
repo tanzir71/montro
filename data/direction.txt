@@ -1,0 +1,13 @@
+// What each icon does on a right-to-left page (Arabic, Farsi, Urdu).
+// mirror  flips with the page, because it points along the reading direction or moves forward
+// swap    has its own right-to-left drawing, so a flip would be wrong
+// Everything else keeps its shape: clocks, media controls, checks, slashes, search, charts, currency, brands, and tools named by a physical side such as text-align-left.
+// A star at the end matches the rest of the name. Families follow their base: a badge or slash that would read backwards when flipped stays as drawn.
+mirror: arrow-left arrow-right arrow-up-right arrow-up-left arrow-down-right arrow-down-left chevron-left chevron-right chevrons-left chevrons-right chevron-first chevron-last caret-left caret-right corner-* arrow-right-to-line arrow-left-to-line arrow-right-from-line arrow-left-from-line arrow-fat-right arrow-fat-left arrow-fat-line-right arrow-fat-line-left arrow-curve-right arrow-curve-left u-turn-*
+mirror: undo redo reply reply-all forward external-link import export login logout share-up trending-up trending-down backspace tab-key return-key progress effort-low effort-medium effort-high
+mirror: sidebar-left sidebar-right sidebar-left-open sidebar-left-close sidebar-right-open sidebar-right-close layout-list layout-dashboard browser browser-tabs panels
+mirror: text list list-tree list-dashes list-checks indent-increase indent-decrease paragraph quote text-wrap line-height table-of-contents article file-text newspaper book-open notebook notepad book note sticky-notes id-card address-book scroll queue toggle-on toggle-off sort-ascending sort-descending filter-lines sliders-horizontal
+mirror: message message-round message-text message-typing messages message-dashed send voicemail megaphone speech volume-high volume-low speaker
+mirror: bicycle walk run truck delivery van car-side motorbike scooter tractor train-fast plane-takeoff plane-landing cycling hiking wheelchair ambulance fire-truck rickshaw battery-rickshaw tuk-tuk motorcycle-taxi cargo-trike shared-pickup push-cart caravan bulldozer forklift trolley cart basket home-delivery food-delivery send-money remittance
+mirror: stairs escalator-up escalator-down signpost handoff steer branch-chat git-fork workflow pipeline data-pipeline model-routing sequential
+swap: question=question_ar help=help_ar square-help=square-help_ar message-help=message-help_ar file-help=file-help_ar shield-help=shield-help_ar list-ordered=list-ordered_ar text-direction-ltr=text-direction-rtl

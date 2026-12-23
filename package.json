@@ -1,0 +1,162 @@
+{
+  "name": "montro",
+  "version": "0.1.0",
+  "description": "8,523 open source icons in 15 styles. AI and tech stacks first.",
+  "license": "MIT",
+  "author": "Tanzir Rahman (https://tanziro.com)",
+  "homepage": "https://tanzir71.github.io/montro/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanzir71/montro.git"
+  },
+  "bugs": "https://github.com/tanzir71/montro/issues",
+  "keywords": [
+    "icons",
+    "svg",
+    "ai",
+    "agents",
+    "react",
+    "vue",
+    "svelte",
+    "web components",
+    "tech stack",
+    "logos",
+    "rtl",
+    "localization",
+    "currency"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./src/element.js",
+    "*.css"
+  ],
+  "bin": {
+    "montro": "./bin/montro.mjs"
+  },
+  "exports": {
+    "./line": {
+      "types": "./dist/rounded/line.d.ts",
+      "default": "./dist/rounded/line.js"
+    },
+    "./duotone": {
+      "types": "./dist/rounded/duotone.d.ts",
+      "default": "./dist/rounded/duotone.js"
+    },
+    "./twotone": {
+      "types": "./dist/rounded/twotone.d.ts",
+      "default": "./dist/rounded/twotone.js"
+    },
+    "./bulk": {
+      "types": "./dist/rounded/bulk.d.ts",
+      "default": "./dist/rounded/bulk.js"
+    },
+    "./solid": {
+      "types": "./dist/rounded/solid.d.ts",
+      "default": "./dist/rounded/solid.js"
+    },
+    "./rounded/*": {
+      "types": "./dist/rounded/*.d.ts",
+      "default": "./dist/rounded/*.js"
+    },
+    "./standard/*": {
+      "types": "./dist/standard/*.d.ts",
+      "default": "./dist/standard/*.js"
+    },
+    "./sharp/*": {
+      "types": "./dist/sharp/*.d.ts",
+      "default": "./dist/sharp/*.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "react-server": "./src/react-server.js",
+      "default": "./src/react.js"
+    },
+    "./vue": {
+      "types": "./src/vue.d.ts",
+      "default": "./src/vue.js"
+    },
+    "./svelte": {
+      "types": "./src/svelte/index.d.ts",
+      "svelte": "./src/svelte/index.js",
+      "default": "./src/svelte/index.js"
+    },
+    "./element": {
+      "types": "./src/element.d.ts",
+      "default": "./src/element.js"
+    },
+    "./svg": {
+      "types": "./src/svg.d.ts",
+      "default": "./src/svg.js"
+    },
+    "./locale": {
+      "types": "./src/locale.d.ts",
+      "default": "./src/locale.js"
+    },
+    "./logos": {
+      "types": "./dist/logos.d.ts",
+      "default": "./dist/logos.js"
+    },
+    "./rtl.css": {
+      "types": "./src/rtl.css.d.ts",
+      "default": "./src/rtl.css"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./logos.json": "./dist/logos.json",
+    "./aliases.json": "./data/aliases.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "bin",
+    "data/aliases.json",
+    "LOGOS.md",
+    "ASIA.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "site": "node scripts/site.mjs",
+    "site:open": "node scripts/site.mjs --serve",
+    "test": "node --test test/*.test.mjs",
+    "test:apps": "node test/apps/run.mjs",
+    "check": "node scripts/check.mjs",
+    "check:all": "node scripts/check.mjs --all",
+    "release": "node scripts/release.mjs",
+    "deploy": "node scripts/site.mjs && node scripts/deploy.mjs",
+    "sheet": "node scripts/sheet.mjs",
+    "logos": "node scripts/logos.mjs",
+    "coverage": "node scripts/coverage.mjs",
+    "build:svg": "node scripts/build.mjs --svg",
+    "pack:svg": "node scripts/pack-svg.mjs",
+    "prepack": "node scripts/build.mjs --if-needed"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "svelte": ">=5",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource/anek-bangla": "^5.3.1",
+    "@fontsource/geist-mono": "^5",
+    "@fontsource/instrument-sans": "^5",
+    "@resvg/resvg-js": "^2.6.2",
+    "canvaskit-wasm": "^0.42.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "simple-icons": "16.41.0"
+  }
+}

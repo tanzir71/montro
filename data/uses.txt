@@ -1,0 +1,236 @@
+generate: Create something new from a prompt
+wand: A magic tool, or any one-tap AI helper
+wand-line: Lighter wand for tight spaces
+auto-enhance: Improve this automatically
+ask-ai: Ask the assistant a question
+ask-anything: A single box to ask or command
+regenerate: Get another version of the answer
+rewrite: Rewrite the selected text
+summarize: Shorten a long text to its main points
+expand-text: Make the text longer
+shorten-text: Make the text shorter
+change-tone: Change the tone of voice
+translate-ai: Translate with AI
+autocomplete: Inline suggestion ahead of the cursor
+accept-change: Keep an AI edit
+reject-change: Discard an AI edit
+artifact: A document or app made in the chat
+canvas-ai: Chat beside a working surface
+branch-chat: Fork a conversation from here
+model-picker: Choose which model answers
+ai-credits: Usage credits or balance
+app-builder: Build an app from a description
+auto-mode: Let the system choose settings by itself
+suggestion: A tip or proposed next step
+quick-action: One-tap shortcut
+draft: Write a first draft
+explain: Explain this code or text
+fix-grammar: Correct spelling and grammar
+brainstorm: Come up with ideas
+compare-answers: Put two answers side by side
+magic-select: Select an object automatically
+magic-erase: Remove an object from a picture
+agent: An AI agent or assistant
+agent-cast: An agent at work right now
+agent-output: What an agent produced
+sub-agent: An agent started by another agent
+multi-agent: A team of agents
+orchestrator: The agent that directs the others
+swarm: Many small agents working in parallel
+agent-loop: Runs again until the goal is met
+handoff: One agent hands work to another
+delegate: Give a task to an agent
+plan: The steps an agent intends to take
+plan-mode: Plan first, change nothing yet
+task-queue: Tasks waiting to run
+background-agent: Keeps working while you do something else
+scheduled-agent: Runs at a set time
+autonomy-level: How much an agent may do without asking
+steer: Change direction while it is running
+checkpoint: A saved state to return to
+rewind: Go back to an earlier state
+agent-protocol: Two agents talking to each other
+worktree: Work on a separate copy in parallel
+agent-identity: Who this agent is and what it may do
+persona: The character or role an assistant plays
+copilot-mode: Person and agent working together
+autopilot: Hands-off, fully automatic
+fan-out: One task split into many
+fan-in: Many results joined into one
+sequential: Steps that run one after another
+workflow: An automation made of connected steps
+trigger: The event that starts an automation
+agent-inbox: Things agents need you to look at
+tool-call: The model calls a tool or function
+tool-result: The answer a tool sends back
+parallel-tools: Several tool calls at once
+tools: The set of tools an agent has
+connector: A link to an outside app
+mcp-server: Offers tools and data over MCP
+mcp-client: Uses tools and data over MCP
+function-schema: The shape of a tool’s inputs
+skill: Written know-how an agent can load
+skill-pack: Several skills bundled together
+plugin: An add-on that extends the product
+hook: Code that runs at a set moment
+computer-use: The agent controls a computer
+browser-use: The agent controls a browser
+code-execution: Run code and return the result
+sandbox: A safe, isolated place to run things
+web-search: Search the web for an answer
+web-fetch: Read a page from the web
+structured-output: Free text turned into fixed fields
+tool-permission: Allow or deny a tool
+file-access: Read and write files
+api-call: A request to an API
+webhook-call: A message sent when something happens
+prompt: What you type to the model
+system-prompt: Standing instructions above the chat
+user-prompt: A message from the person
+prompt-template: A prompt with blanks to fill
+prompt-library: Saved prompts to reuse
+context-window: How much the model can hold at once
+context-usage: How full the context is
+context-full: No room left in the context
+compaction: Shrink a long context into a short one
+context-engineering: Choose what goes in and what stays out
+token: The pieces a model reads and writes
+token-count: How many tokens were used
+token-cost: What the tokens cost
+prompt-cache: Reuse a prompt already processed
+cache-hit: Found in the cache, so it was fast
+memory-short: Notes kept for this session only
+memory-long: What it remembers between sessions
+memory-recall: Bring back something remembered
+instructions-file: A rules file such as CLAUDE.md or AGENTS.md
+few-shot: A few worked examples in the prompt
+attach-context: Add a file or source to the chat
+mention: Refer to a person, file or tool
+slash-command: Type a slash to run a command
+rag: Look things up, then answer
+embedding: Text placed as a point in space
+vector: A direction with a length
+vector-database: Stores embeddings for similarity search
+vector-search: Find the nearest matches
+chunking: Split a document into pieces
+chunk-overlap: Pieces that share an edge
+rerank: Put the best matches first
+semantic-search: Search by meaning
+hybrid-search: Keywords and meaning together
+knowledge-base: The library an assistant reads from
+knowledge-graph: Facts linked to each other
+citation: Where an answer came from
+ingestion: Bring documents into the system
+synthetic-data: Data made by a model
+data-labeling: Tag examples for training
+dataset: A set of examples or rows
+data-pipeline: Data moving from step to step
+similarity: How alike two things are
+document-parsing: Read the layout of a document
+model: An AI model
+model-small: A small or distilled model
+model-open: Open-weight model
+weights: The trained layers of a model
+parameters: The size of a model
+fine-tuning: Train a model a little more on your data
+lora: A thin adapter added to a model
+pretraining: First training on a huge corpus
+reinforcement: Learn from reward and penalty
+preference: People choose the better answer
+quantization: Fewer bits, smaller model
+experts: Only some parts of the model wake up
+loss-curve: Training error falling over time
+learning-rate: How big each training step is
+epoch: One full pass over the data
+compute: Graphics card or other AI hardware
+gpu-cluster: Many machines training together
+processor: A processor or main compute part
+model-merge: Two models combined
+transformer: The architecture behind most language models
+neural-network: Connected layers of nodes
+attention: Which inputs matter most
+model-registry: Where models and versions are kept
+model-card: Facts and limits of a model
+inference: The model producing output
+streaming: Words arriving as they are written
+time-to-first-token: How long before the first word
+throughput: How many tokens per second
+latency: The delay before a response
+temperature: How random the answers are
+top-p: Cut off the unlikely words
+effort-low: Think a little
+effort-medium: Think a fair amount
+effort-high: Think hard
+model-routing: Send each request to the right model
+fallback: Use a backup when the first one fails
+ai-gateway: One door to many models
+batch: Many requests in one job
+rate-limit: Too many requests, slow down
+speculative: Guess ahead, then confirm
+on-device: Runs on the phone itself
+local-model: Runs on your own computer
+cold-start: Waking up after being idle
+token-limit: The most it may write
+stop-sequence: The text that ends the answer
+thinking: The model is reasoning
+extended-thinking: Longer, deeper reasoning
+thought: One idea on the way
+chain-of-thought: Reasoning step by step
+reflection: Check its own work
+deep-research: A long, sourced investigation
+confidence: How sure it is
+decision: Choose between options
+hypothesis: An idea to test
+search-tree: Explore several paths
+world-model: A model that simulates a world
+guardrails: Keep it within safe limits
+guardrail-input: Check what goes in
+guardrail-output: Check what comes out
+evals: Measure how good the output is
+benchmark: Compare against a standard score
+test-case: One example with an expected result
+hallucination: A confident answer that is not true
+grounded: Backed by a real source
+human-in-the-loop: A person reviews before it continues
+approval-gate: Stops until someone approves
+red-team: Attack your own system to find gaps
+prompt-injection: Hidden instructions in outside text
+jailbreak: Tricked into breaking its rules
+redaction: Hide private details
+ai-label: Made or changed with AI
+watermark: A hidden mark that shows origin
+trace: Every step of a run, on a timeline
+ai-observability: Watch AI in production
+answer-feedback: Rate an answer
+kill-switch: Stop everything now
+audit-log: A record of who did what
+bias: The scales are tipped
+alignment-ai: Goals that match what people want
+explainability: See why it decided that
+privacy: Personal data kept safe
+text-to-image: A picture from words
+image-to-image: A new picture from an old one
+image-to-video: Bring a picture to life
+text-to-speech: Read text aloud
+speech-to-text: Turn speech into text
+voice-mode: Talk with the assistant
+voice-clone: Copy a voice
+diffusion: A picture forming out of noise
+inpainting: Repaint part of a picture
+outpainting: Extend a picture past its edges
+upscale: More detail, higher resolution
+remove-background: Cut out the subject
+style-transfer: Apply one look to another picture
+seed: The number that makes a result repeatable
+variations: Several versions of one idea
+image-mask: The area to change or protect
+reference-image: A picture to follow
+lip-sync: Match lips to speech
+text-to-3d: A 3D object from words
+music-gen: Music from a prompt
+video-gen: Video from a prompt
+avatar: A digital presenter
+sound-effects: Sounds from a prompt
+multimodal: Text, image and sound together
+vision: Understand what is in a picture
+object-detection: Find and box objects

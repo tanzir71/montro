@@ -1,0 +1,26 @@
+import { createRoot } from 'react-dom/client';
+import { useRef } from 'react';
+import { Icon, IconDefaults, Logo, component, localized, type IconData } from 'montro/react';
+import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon, SaudiRiyalIcon } from 'montro/line';
+import { HeartIcon as HeartSolid } from 'montro/solid';
+import { HeartIcon } from 'montro/sharp/duotone';
+import { ClaudeLogo } from 'montro/logos';
+import 'montro/rtl.css';
+
+const Bold = localized(BoldIcon, { bn: BoldIcon_bn });
+const Bot = component(AgentIcon); const Heart = component(HeartIcon, { fill: HeartSolid }); const Claude = component(ClaudeLogo);
+const list: { icon: IconData; name: string }[] = [{ icon: ArrowRightIcon, name: 'arrow' }, { icon: ClockIcon, name: 'clock' }, { icon: SaudiRiyalIcon, name: 'riyal' }];
+
+function App() {
+  const ref = useRef<SVGSVGElement>(null);
+  return (
+    <>
+      <Icon id="plain" icon={AgentIcon} ref={ref} />
+      <Icon id="named" icon={AgentIcon} label="Agent" size={48} absoluteStroke className="big" onClick={() => ref.current?.focus()} />
+      <IconDefaults size={20} strokeWidth={2} lang="bn-BD"><Icon id="defaults" icon={Bold} /><Icon id="own" icon={Bold} lang="en" size={16} /></IconDefaults>
+      <div dir="rtl" id="rtl">{list.map((x) => <Icon key={x.name} id={x.name} icon={x.icon} />)}<span dir="ltr"><Icon id="inner" icon={ArrowRightIcon} /></span><Icon id="never" icon={ArrowRightIcon} mirror={false} /></div>
+      <Icon id="always" icon={ArrowRightIcon} mirror /><Logo id="logo" logo={ClaudeLogo} tile color="brand" /><Bot id="bot" size={18} absoluteStrokeWidth /><Heart id="fill" weight="fill" /><Heart id="duo" /><Claude id="claude" />
+    </>
+  );
+}
+createRoot(document.getElementById('app')!).render(<App />);

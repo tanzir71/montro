@@ -1,0 +1,152 @@
+# arrows | Arrows | Pointing, moving and turning
+arrow-up: north | l p 12,20 12,4; l p 5.5,10.5 12,4/.5 18.5,10.5
+arrow-down: south | l p 12,4 12,20; l p 5.5,13.5 12,20/.5 18.5,13.5
+arrow-left: west back previous | l p 20,12 4,12; l p 10.5,5.5 4,12/.5 10.5,18.5
+arrow-right: east next forward | l p 4,12 20,12; l p 13.5,5.5 20,12/.5 13.5,18.5
+arrow-up-right: northeast external | l p 6,18 18,6; l p 8.5,6 18,6/.8 18,15.5
+arrow-up-left: northwest | l p 18,18 6,6; l p 15.5,6 6,6/.8 6,15.5
+arrow-down-right: southeast | l p 6,6 18,18; l p 18,8.5 18,18/.8 8.5,18
+arrow-down-left: southwest | l p 18,6 6,18; l p 6,8.5 6,18/.8 15.5,18
+arrows-horizontal: resize width swap | l p 3,12 21,12; l p 7,8 3,12/.4 7,16; l p 17,8 21,12/.4 17,16
+arrows-vertical: resize height swap | l p 12,3 12,21; l p 8,7 12,3/.4 16,7; l p 8,17 12,21/.4 16,17
+arrow-up-down: sort swap transfer | l p 7.5,4 7.5,20; l p 3.5,8 7.5,4/.4 11.5,8; l p 16.5,20 16.5,4; l p 12.5,16 16.5,20/.4 20.5,16
+arrow-left-right: swap exchange transfer | l p 4,7.5 20,7.5; l p 16,3.5 20,7.5/.4 16,11.5; l p 20,16.5 4,16.5; l p 8,12.5 4,16.5/.4 8,20.5
+move: drag pan all directions | l p 12,2.75 12,21.25; l p 2.75,12 21.25,12; l p 9,5.75 12,2.75/.4 15,5.75; l p 9,18.25 12,21.25/.4 15,18.25; l p 5.75,9 2.75,12/.4 5.75,15; l p 18.25,9 21.25,12/.4 18.25,15
+move-diagonal: resize expand | l p 4.5,19.5 19.5,4.5; l p 12.5,4.5 19.5,4.5/.6 19.5,11.5; l p 11.5,19.5 4.5,19.5/.6 4.5,12.5
+chevron-up: caret collapse | l p 5,15.5 12,8.5/.6 19,15.5
+chevron-down: caret expand dropdown | l p 5,8.5 12,15.5/.6 19,8.5
+chevron-left: caret back | l p 15.5,5 8.5,12/.6 15.5,19
+chevron-right: caret next | l p 8.5,5 15.5,12/.6 8.5,19
+chevrons-up: double top | l p 6,11.5 12,5.5/.6 18,11.5; l p 6,18.5 12,12.5/.6 18,18.5
+chevrons-down: double bottom | l p 6,5.5 12,11.5/.6 18,5.5; l p 6,12.5 12,18.5/.6 18,12.5
+chevrons-left: double first | l p 11.5,6 5.5,12/.6 11.5,18; l p 18.5,6 12.5,12/.6 18.5,18
+chevrons-right: double last | l p 5.5,6 11.5,12/.6 5.5,18; l p 12.5,6 18.5,12/.6 12.5,18
+chevrons-up-down: sort select unfold | l p 7,9.5 12,4.5/.6 17,9.5; l p 7,14.5 12,19.5/.6 17,14.5
+chevrons-down-up: collapse fold | l p 7,4.5 12,9.5/.6 17,4.5; l p 7,19.5 12,14.5/.6 17,19.5
+chevrons-left-right: unfold horizontal | l p 9.5,7 4.5,12/.6 9.5,17; l p 14.5,7 19.5,12/.6 14.5,17
+caret-up: triangle sort | b p 12,7.5/1 18.5,16/1.2 5.5,16/1.2 z
+caret-down: triangle dropdown | b p 5.5,8/1.2 18.5,8/1.2 12,16.5/1 z
+caret-left: triangle | b p 16,5.5/1.2 16,18.5/1.2 7.5,12/1 z
+caret-right: triangle disclosure | b p 8,5.5/1.2 16.5,12/1 8,18.5/1.2 z
+corner-down-right: reply nested child | l p 4.5,4 4.5,15/3 19,15; l p 14.5,10.5 19.25,15/.4 14.5,19.5
+corner-down-left: enter return | l p 19.5,4 19.5,15/3 5,15; l p 9.5,10.5 4.75,15/.4 9.5,19.5
+corner-up-right: turn forward | l p 4.5,20 4.5,9/3 19,9; l p 14.5,4.5 19.25,9/.4 14.5,13.5
+corner-up-left: turn back reply | l p 19.5,20 19.5,9/3 5,9; l p 9.5,4.5 4.75,9/.4 9.5,13.5
+undo: back revert | l m M4.5 9H15a5.5 5.5 0 0 1 0 11H8; l p 9,4.25 4.25,9/.4 9,13.75
+redo: forward repeat | l m M19.5 9H9a5.5 5.5 0 0 0 0 11h7; l p 15,4.25 19.75,9/.4 15,13.75
+refresh: reload sync update | l a 12 12 8.75 -165 -25; l p 19.9,3.75 19.9,8.3/.4 15.3,8.3; l a 12 12 8.75 15 155; l p 4.1,20.25 4.1,15.7/.4 8.7,15.7
+rotate-right: clockwise turn redo | l a 12 12.5 8.5 -20 -320; l p 20.25,4.25 20.25,9.6/.5 15,9.6
+rotate-left: counterclockwise undo turn | l a 12 12.5 8.5 200 500; l p 3.75,4.25 3.75,9.6/.5 9,9.6
+repeat: loop cycle recurring | l p 4,11.5 4,7/2.5 20,7; l p 16.75,3.75 20,7/.4 16.75,10.25; l p 20,12.5 20,17/2.5 4,17; l p 7.25,13.75 4,17/.4 7.25,20.25
+shuffle: random mix | l m M3 7h3.2c1.6 0 2.7.7 3.6 2l4.4 6c.9 1.3 2 2 3.6 2H21; l m M3 17h3.2c1.6 0 2.7-.7 3.6-2M14.2 9c.9-1.3 2-2 3.6-2H21; l p 18,4 21,7/.4 18,10; l p 18,14 21,17/.4 18,20
+reply: respond back message | l p 9,5 3.5,10.5/.5 9,16; l m M3.75 10.5H13c4.7 0 7.5 3 7.5 8.5
+reply-all: respond everyone | l p 6.5,5.5 2,10.5/.5 6.5,15.5; l p 12,5.5 7.5,10.5/.5 12,15.5; l m M7.75 10.5H14.5c4.4 0 6.75 3 6.75 8
+forward: send share message | l p 15,5 20.5,10.5/.5 15,16; l m M20.25 10.5H11c-4.7 0-7.5 3-7.5 8.5
+external-link: open new-tab outside | l p 13.5,3.5 20.5,3.5/.6 20.5,10.5; l p 20.25,3.75 11.5,12.5; l p 18.5,14 18.5,20.5/2.5 3.5,20.5/2.5 3.5,5.5/2.5 10,5.5
+download: save arrow import | l p 12,3 12,15; l p 6.75,10 12,15.25/.5 17.25,10; l p 3.5,15.5 3.5,20.5/2.5 20.5,20.5/2.5 20.5,15.5
+upload: send arrow export | l p 12,15.5 12,3.5; l p 6.75,8.5 12,3.25/.5 17.25,8.5; l p 3.5,15.5 3.5,20.5/2.5 20.5,20.5/2.5 20.5,15.5
+import: in receive | l p 3,12 14.5,12; l p 10.25,7.5 14.75,12/.5 10.25,16.5; l p 11,3.5 20.5,3.5/2.5 20.5,20.5/2.5 11,20.5
+export: out send share | l p 9,12 20.5,12; l p 16.25,7.5 20.75,12/.5 16.25,16.5; l p 12.5,3.5 3.5,3.5/2.5 3.5,20.5/2.5 12.5,20.5
+login: sign-in enter access door | b r 11.5 2.75 9.25 18.5 2; k o 17.5 12 1; l p 2.75,12 8,12; l p 5,8.5 8.4,12/.4 5,15.5
+logout: sign-out exit leave door | b r 3.25 2.75 9.25 18.5 2; k o 6.5 12 1; l p 15.75,12 21,12; l p 18,8.5 21.4,12/.4 18,15.5
+expand: fullscreen maximize enlarge | l p 14.5,3.5 20.5,3.5/.6 20.5,9.5; l p 20.25,3.75 14,10; l p 9.5,20.5 3.5,20.5/.6 3.5,14.5; l p 3.75,20.25 10,14
+collapse: minimize shrink | l p 14,4 14,10/.6 20,10; l p 14.25,9.75 20.5,3.5; l p 10,20 10,14/.6 4,14; l p 9.75,14.25 3.5,20.5
+fullscreen: maximize frame corners | l p 3.5,8.5 3.5,3.5/2.5 8.5,3.5; l p 15.5,3.5 20.5,3.5/2.5 20.5,8.5; l p 20.5,15.5 20.5,20.5/2.5 15.5,20.5; l p 8.5,20.5 3.5,20.5/2.5 3.5,15.5
+fullscreen-exit: minimize frame | l p 8.5,3.5 8.5,8.5/2.5 3.5,8.5; l p 15.5,3.5 15.5,8.5/2.5 20.5,8.5; l p 20.5,15.5 15.5,15.5/2.5 15.5,20.5; l p 8.5,20.5 8.5,15.5/2.5 3.5,15.5
+trending-up: growth increase profit | l p 2.75,17 9,10.5/.6 13,14.5/.6 21,6.5; l p 15,6.25 21.25,6.25/.5 21.25,12.5
+trending-down: decrease loss decline | l p 2.75,7 9,13.5/.6 13,9.5/.6 21,17.5; l p 15,17.75 21.25,17.75/.5 21.25,11.5
+split: diverge fork | l p 12,21 12,14.5; l p 12,14.5 5,7.5 5,3.5; l p 12,14.5 19,7.5 19,3.5; l p 2,6.5 5,3.25/.4 8,6.5; l p 16,6.5 19,3.25/.4 22,6.5
+merge: converge join combine | l p 12,3.25 12,10; l p 8.5,6.75 12,3.25/.4 15.5,6.75; l p 12,10 5,17 5,21; l p 12,10 19,17 19,21
+route: path from to directions | b c 5.5 18.5 2.5; b c 18.5 5.5 2.5; l m M8 18.5h8.25a3.25 3.25 0 0 0 0-6.5h-8.5a3.25 3.25 0 0 1 0-6.5H16
+iteration: sprint cycle agile | l m M12 19.5a7.25 7.25 0 1 1 7.25-7.25V13; l p 15.75,10.75 19.25,14.25/.4 22.5,10.75; l p 12,19.5 21.25,19.5
+arrow-curve-right: bend turn swoop | l m M4 19C4 11 9 7.5 19.5 7.5; l p 15,3 19.75,7.5/.4 15,12
+arrow-curve-left: bend turn swoop | l m M20 19C20 11 15 7.5 4.5 7.5; l p 9,3 4.25,7.5/.4 9,12
+
+# interface | Interface | Everyday controls
+check: tick done yes confirm | l p 4,12.5 9.5,18/.6 20,6.5
+check-double: read delivered all | l p 2,12.75 6.5,17.25/.6 15.5,7; l p 11.25,16 12.5,17.25/.6 22,7
+x: close cancel dismiss | l p 5.5,5.5 18.5,18.5; l p 18.5,5.5 5.5,18.5
+plus: add new create | l p 12,4 12,20; l p 4,12 20,12
+minus: remove subtract less | l p 4,12 20,12
+search: find magnifier lookup | b c 10.75 10.75 7.5; l p 16.25,16.25 21,21
+menu: hamburger navigation list | l p 3.5,5.5 20.5,5.5; l p 3.5,12 20.5,12; l p 3.5,18.5 20.5,18.5
+menu-short: navigation left align | l p 3.5,5.5 20.5,5.5; l p 3.5,12 15,12; l p 3.5,18.5 10,18.5
+more-horizontal: dots overflow ellipsis | b o 5 12 1.5; b o 12 12 1.5; b o 19 12 1.5
+more-vertical: dots overflow kebab | b o 12 5 1.5; b o 12 12 1.5; b o 12 19 1.5
+grip-vertical: drag handle reorder | b o 9 5 1.4; b o 9 12 1.4; b o 9 19 1.4; b o 15 5 1.4; b o 15 12 1.4; b o 15 19 1.4
+grip-horizontal: drag handle reorder | b o 5 9 1.4; b o 12 9 1.4; b o 19 9 1.4; b o 5 15 1.4; b o 12 15 1.4; b o 19 15 1.4
+grid-dots: apps launcher | b o 5 5 1.5; b o 12 5 1.5; b o 19 5 1.5; b o 5 12 1.5; b o 12 12 1.5; b o 19 12 1.5; b o 5 19 1.5; b o 12 19 1.5; b o 19 19 1.5
+settings: gear cog preferences options | b m M10.2 3.6a1.9 1.9 0 0 1 3.6 0l.3 1c.2.6.9.9 1.5.6l.9-.5a1.9 1.9 0 0 1 2.6 2.6l-.5.9c-.3.6 0 1.3.6 1.5l1 .3a1.9 1.9 0 0 1 0 3.6l-1 .3c-.6.2-.9.9-.6 1.5l.5.9a1.9 1.9 0 0 1-2.6 2.6l-.9-.5c-.6-.3-1.3 0-1.5.6l-.3 1a1.9 1.9 0 0 1-3.6 0l-.3-1c-.2-.6-.9-.9-1.5-.6l-.9.5a1.9 1.9 0 0 1-2.6-2.6l.5-.9c.3-.6 0-1.3-.6-1.5l-1-.3a1.9 1.9 0 0 1 0-3.6l1-.3c.6-.2.9-.9.6-1.5l-.5-.9a1.9 1.9 0 0 1 2.6-2.6l.9.5c.6.3 1.3 0 1.5-.6z; h c 12 11.8 2.9
+sliders-horizontal: filters adjust controls | l p 3,6 11.5,6; l p 17,6 21,6; b c 14.25 6 2.75; l p 3,12 5,12; l p 10.5,12 21,12; b c 7.75 12 2.75; l p 3,18 12.5,18; l p 18,18 21,18; b c 15.25 18 2.75
+sliders-vertical: filters adjust controls mixer | l p 6,3 6,5; l p 6,10.5 6,21; b c 6 7.75 2.75; l p 12,3 12,11.5; l p 12,17 12,21; b c 12 14.25 2.75; l p 18,3 18,6; l p 18,11.5 18,21; b c 18 8.75 2.75
+filter: funnel refine narrow | b p 3,4/1 21,4/1 14.25,12.25/1 14.25,19 9.75,21/.5 9.75,12.25/1 z
+filter-lines: sort refine | l p 3,6 21,6; l p 6.5,12 17.5,12; l p 10,18 14,18
+sort-ascending: order up a-z | l p 3,6 9,6; l p 3,12 11,12; l p 3,18 13,18; l p 18,20 18,4; l p 14.5,7.5 18,4/.4 21.5,7.5
+sort-descending: order down z-a | l p 3,6 13,6; l p 3,12 11,12; l p 3,18 9,18; l p 18,4 18,20; l p 14.5,16.5 18,20/.4 21.5,16.5
+home: house start main | b p 3.25,10.25/1.2 12,3/1 20.75,10.25/1.2 20.75,20.75/2.5 3.25,20.75/2.5 z; d p 9.25,20.75 9.25,14/1 14.75,14/1 14.75,20.75
+eye: view show visible preview | b m M2.5 12c2.2-4.9 5.4-7.25 9.5-7.25S19.3 7.1 21.5 12c-2.2 4.9-5.4 7.25-9.5 7.25S4.7 16.9 2.5 12z; k c 12 12 2.6
+eye-closed: hide hidden invisible | l m M2.75 8.5c2 4.2 5.1 6.25 9.25 6.25s7.25-2.05 9.25-6.25; l p 12,14.75 12,18.5; l p 6.5,13.25 4.5,16.5; l p 17.5,13.25 19.5,16.5
+bell: notification alert reminder | b m M12 2.75c-3.7 0-6.25 2.7-6.25 6.25v2.6c0 .7-.2 1.4-.55 2L3.9 15.9c-.5.9.1 2.1 1.2 2.1h13.8c1.1 0 1.7-1.2 1.2-2.1l-1.3-2.3c-.35-.6-.55-1.3-.55-2V9c0-3.55-2.55-6.25-6.25-6.25z; l m M9 18c.2 1.9 1.3 3 3 3s2.8-1.1 3-3
+star: favorite rate bookmark | b p 12,2.75/.9 14.85,8.65/.6 21.3,9.5/.9 16.6,14/.6 17.75,20.4/.9 12,17.3/.6 6.25,20.4/.9 7.4,14/.6 2.7,9.5/.9 9.15,8.65/.6 z
+heart: like love favorite | b m M12 20.5C6 16.6 2.75 13 2.75 8.9c0-3 2.2-5.15 4.9-5.15 1.8 0 3.4.95 4.35 2.6.95-1.65 2.55-2.6 4.35-2.6 2.7 0 4.9 2.15 4.9 5.15 0 4.1-3.25 7.7-9.25 11.6z
+bookmark: save read-later | b p 5.5,2.75/2.5 18.5,2.75/2.5 18.5,21/.8 12,16.5/.8 5.5,21/.8 z
+flag: report mark country | l p 5,21.25 5,2.75; b m M5 4c4.5-2 9.5 2 14.5 0v10c-5 2-10-2-14.5 0z
+pin: attach stick keep | b p 8.5,2.75/.8 15.5,2.75/.8 15,9.5 18,14.25/.8 6,14.25/.8 9,9.5 z; l p 12,14.25 12,21.25
+trash: delete remove bin | l p 3.5,6 20.5,6; b p 5.5,6 18.5,6 17.6,21.25/2.2 6.4,21.25/2.2 z; l p 8.5,6 9.25,2.75/1 14.75,2.75/1 15.5,6; d p 10,10.5 10.2,16.75; d p 14,10.5 13.8,16.75
+pencil: edit write draw | b p 15.75,3.25/1.4 20.75,8.25/1.4 8.5,20.5 3.25,20.75/.8 3.5,15.5 z; d p 13,6 18,11
+pen: edit write ink | b p 13,6.5 17.5,11 14,17.5/1 3.5,20.5/.8 6.5,10/1 z; b p 16,3/1 21,8/1 17.5,11 13,6.5 z; d p 3.75,20.25 9.75,14.25; k o 10.6 13.4 1.2
+copy: duplicate clone | l m M6.75 15.75H5.5A2.75 2.75 0 0 1 2.75 13V5.5A2.75 2.75 0 0 1 5.5 2.75H13a2.75 2.75 0 0 1 2.75 2.75v1.25; b r 8.5 8.5 12.75 12.75 2.75
+clipboard: paste board | b r 4 4.5 16 16.75 3; B r 8 2.75 8 4 1.25
+paste: insert clipboard | l p 7.5,4.5 4,4.5/2.5 4,20.5/2.5 8,20.5; l p 16,4.5 19.5,4.5/2 19.5,8.5; b r 7.5 2.75 8.5 3.75 1.25; b r 11 11 10.25 10.25 2.25; d p 14.25,15 18,15; d p 14.25,18 16.5,18
+scissors: cut trim | b c 6 6.25 3; b c 6 17.75 3; l p 8.5,7.9 21,17; l p 8.5,16.1 21,7
+link: url chain connect | l m M10 14.25a4.6 4.6 0 0 0 6.6.3l3.1-3.1a4.6 4.6 0 0 0-6.5-6.5L11.7 6.4; l m M14 9.75a4.6 4.6 0 0 0-6.6-.3l-3.1 3.1a4.6 4.6 0 0 0 6.5 6.5l1.5-1.45
+share: network nodes send | b c 6 12 2.75; b c 17.5 5.75 2.75; b c 17.5 18.25 2.75; l p 8.4,10.7 15.1,7.1; l p 8.4,13.3 15.1,16.9
+share-up: ios export send | l p 12,14.5 12,3; l p 7.75,7 12,2.75/.5 16.25,7; l p 7.5,10.5 4.5,10.5/2.5 4.5,21.25/2.5 19.5,21.25/2.5 19.5,10.5/2.5 16.5,10.5
+info: about details | b c 12 12 9.25; d p 12,11 12,16.5; k o 12 7.75 1.1
+help: question support faq | b c 12 12 9.25; d m M9.25 9.5c.1-1.6 1.2-2.6 2.75-2.6s2.75 1 2.75 2.5c0 1.9-2.75 2.1-2.75 4.1; k o 12 16.75 1.1
+alert: warning error important | b c 12 12 9.25; d p 12,7 12,12.75; k o 12 16.4 1.1
+warning: triangle caution danger | b p 12,2.75/2.2 22,20.5/2.2 2,20.5/2.2 z; d p 12,9 12,14; k o 12 17.2 1.1
+ban: block prohibited forbidden | b c 12 12 9.25; d p 5.5,5.5 18.5,18.5
+loader: spinner loading wait | l p 12,2.75 12,6.5; l p 12,17.5 12,21.25; l p 2.75,12 6.5,12; l p 17.5,12 21.25,12; l p 5.5,5.5 8.1,8.1; l~ p 15.9,15.9 18.5,18.5; l~ p 5.5,18.5 8.1,15.9; l p 15.9,8.1 18.5,5.5
+spinner: loading progress | l a 12 12 9 -90 170
+progress: partial circle | l a 12 12 9 -90 90; l~ a 12 12 9 115 150; l~ a 12 12 9 175 210; l~ a 12 12 9 235 262
+toggle-on: switch enabled active | b r 2.25 6 19.5 12 6; k c 15.75 12 2.6
+toggle-off: switch disabled inactive | b r 2.25 6 19.5 12 6; k c 8.25 12 2.6
+checkbox: checked select form | b r 3 3 18 18 4; d p 7.5,12.25 10.75,15.5/.4 16.5,8.75
+checkbox-partial: indeterminate mixed | b r 3 3 18 18 4; d p 7.5,12 16.5,12
+radio-on: selected option | b c 12 12 9.25; k c 12 12 3.5
+cursor: pointer mouse select arrow | b p 4,3.25/1 20.5,9.5/1 13.25,12.75/.6 10,20.5/1 z
+cursor-click: tap press interact | b p 9.5,9/.9 21.5,13.5/.9 16.25,16/.5 13.9,21.5/.9 z; l p 9,2.75 9,5.25; l p 2.75,9 5.25,9; l p 4.6,4.6 6.3,6.3; l p 13.4,4.6 11.9,6.1; l p 4.6,13.4 6.1,11.9
+cursor-text: ibeam type edit | l m M7.5 3.5c2.5 0 4.5.9 4.5 3v11c0 2.1-2 3-4.5 3M16.5 3.5c-2.5 0-4.5.9-4.5 3M16.5 20.5c-2.5 0-4.5-.9-4.5-3; l p 9.5,12 14.5,12
+cursor-hand: pointer link press | b m M9 11.5V4.4a1.65 1.65 0 0 1 3.3 0v5.35l5.1.95c1.6.3 2.6 1.6 2.4 3.2l-.6 4.3a3.6 3.6 0 0 1-3.6 3.1h-2.9c-1.2 0-2.3-.5-3-1.5l-4.4-6c-.6-.8-.4-1.9.4-2.4.7-.4 1.5-.3 2.1.3z
+zoom-in: magnify plus enlarge | b c 10.75 10.75 7.5; l p 16.25,16.25 21,21; d p 10.75,7.75 10.75,13.75; d p 7.75,10.75 13.75,10.75
+zoom-out: magnify minus shrink | b c 10.75 10.75 7.5; l p 16.25,16.25 21,21; d p 7.75,10.75 13.75,10.75
+power: on off shutdown | l p 12,2.75 12,11.5; l m M7.25 5.75a8.5 8.5 0 1 0 9.5 0
+fingerprint: biometric touch-id identity | l m M4.75 8.2A8.6 8.6 0 0 1 12 3.5c4.6 0 8 3.4 8 8v2.75; l m M7.5 19.25c.8-2 1.1-4 1.1-7.25a3.4 3.4 0 0 1 6.8 0c0 3.8-.4 6.4-1.4 9; l m M4.25 16c.5-1.3.6-2.6.6-4 0-.4 0-.8.1-1.2; l p 12,12 12,13.5; l m M11.9 16.5c-.2 1.5-.5 2.9-1 4.25; l m M18.6 17.5c-.1.8-.3 1.7-.5 2.5
+command-palette: quick search launcher | b r 2.75 3.5 18.5 17 3.5; d p 2.75,9 21.25,9; d c 7 6.25 .4; d p 9.5,6.25 13,6.25; d p 6.5,12.75 17.5,12.75; d p 6.5,16.5 13,16.5
+layers: stack order depth | b p 12,2.75/1 21,7.5/1 12,12.25/1 3,7.5/1 z; l p 3,12 12,16.75/1 21,12; l p 3,16.5 12,21.25/1 21,16.5
+history: past recent time | l a 12 12 9 -165 140; l p 2.6,4.4 3.3,9.4/.4 8.2,8.6; l p 12,7.5 12,12/.4 15.25,14
+recycle: reuse sustainability reduce | l m M9 4.5l1.3-2a2 2 0 0 1 3.4 0l2.6 4.3; l p 16.75,3.25 16.4,7.1/.4 12.5,6.6; l m M19 11.2l1.9 3.2a2 2 0 0 1-1.7 3.1h-5; l p 16.5,14.5 13.75,17.5/.4 16.5,20.5; l m M10 17.5H4.8a2 2 0 0 1-1.7-3.1L5.6 10; l p 1.75,11.1 5.7,9.6/.4 7.2,13.4
+inbox: tray receive mail empty | b p 5.75,3.5/2 18.25,3.5/2 21.25,13 21.25,20.5/3 2.75,20.5/3 2.75,13 z; d p 2.75,13 8,13/1 9.5,16.25/1 14.5,16.25/1 16,13/1 21.25,13
+archive: box store old | b r 2.75 3.5 18.5 5 1.5; b p 4.5,8.5 19.5,8.5 19.5,20.5/2.5 4.5,20.5/2.5 z; d p 9.75,12.5 14.25,12.5
+scan: capture frame detect | l p 3.5,8 3.5,3.5/2.5 8,3.5; l p 16,3.5 20.5,3.5/2.5 20.5,8; l p 20.5,16 20.5,20.5/2.5 16,20.5; l p 8,20.5 3.5,20.5/2.5 3.5,16; l p 6.5,12 17.5,12
+qr-code: scan matrix barcode | b r 3 3 7 7 1.5; b r 14 3 7 7 1.5; b r 3 14 7 7 1.5; l p 14,14 14,17; l p 17.5,14 21,14; l p 17.5,17.5 17.5,21 14,21; l p 21,17.5 21,21; k o 6.5 6.5 .9; k o 17.5 6.5 .9; k o 6.5 17.5 .9
+barcode: scan product price | l p 3,4.5 3,19.5; l p 6.5,4.5 6.5,19.5; l p 10,4.5 10,19.5; l p 14.5,4.5 14.5,19.5; l p 17.5,4.5 17.5,19.5; l p 21,4.5 21,19.5
+target: goal aim objective | b c 12 12 9.25; d c 12 12 5.25; k o 12 12 1.5
+crosshair: aim locate precise | b c 12 12 7.5; l p 12,2 12,7; l p 12,17 12,22; l p 2,12 7,12; l p 17,12 22,12
+accessibility: a11y person universal | b c 12 12 9.25; k o 12 7 1.3; d p 7.25,10 12,10.75/.6 16.75,10; d p 12,10.75 12,13.75; d p 9.25,17.5 12,13.5/.6 14.75,17.5
+bolt: lightning fast power energy | b p 13.5,2.5/.6 4,13.75/.8 11.5,13.75 10.5,21.5/.6 20,10.25/.8 12.5,10.25 z
+confetti: celebrate party success | b p 7,8.5/.8 15.5,17/.8 3,21/1 z; l p 13,3 13,5.5; l p 18.5,11 21,11; l m M15.5 8.5c1-3 2.7-4.4 5.25-4.25; b o 8.5 3.75 1.1; b o 20.25 16 1.1; d p 6,12 12,18
+gift: present reward box | b r 3 7.5 18 4.75 1.25; b p 4.75,12.25 19.25,12.25 19.25,21/2 4.75,21/2 z; d p 12,7.5 12,21; l m M12 7.5C8.3 7.5 6.75 6.6 6.75 5A2.2 2.2 0 0 1 9 2.75c1.7 0 2.7 1.7 3 4.75.3-3.05 1.3-4.75 3-4.75A2.2 2.2 0 0 1 17.25 5c0 1.6-1.55 2.5-5.25 2.5
+crown: premium king vip pro | b p 3,6.5/.8 7.75,10.5/.4 12,4/.9 16.25,10.5/.4 21,6.5/.8 19.25,17.25 4.75,17.25 z; l p 4.75,20.75 19.25,20.75
+tag: label price category | b p 3,4/2 11.5,3/1 21,12.5/1.5 12.5,21/1.5 3,11.5/1 z; k o 7.5 7.5 1.5
+tags: labels categories | b p 2.75,7/1.8 9.25,6/1 17,13.75/1.4 10.5,20.25/1.4 2.75,12.5/1 z; k o 6.5 9.75 1.2; l p 12.5,4 20.75,12.25/1.6 17,17.5
+question: ask unknown | l m M7.5 8.25C7.7 5.4 9.5 3.75 12 3.75s4.5 1.7 4.5 4.25c0 3.4-4.5 3.7-4.5 7.25; b o 12 19.75 1.4
+exclamation: important urgent | l p 12,3.5 12,14.5; b o 12 19.75 1.4
+infinity: endless unlimited loop | l m M12 12c-2-2.9-3.6-4.5-5.9-4.5a4.5 4.5 0 0 0 0 9C8.4 16.5 10 14.9 12 12s3.6-4.5 5.9-4.5a4.5 4.5 0 0 1 0 9C15.6 16.5 14 14.9 12 12z
+percent: discount rate | l p 19,5 5,19; b c 7 7 2.75; b c 17 17 2.75
+broom: clean sweep clear | l p 20.5,3.5 13.5,10.5; b p 9.5,7.5/1 16.5,14.5/1 12,21/1 3,12/1 z; d p 6.5,15.5 9,13; d p 9.5,18.5 11.5,16
+magnet: attract snap leads | b m M3 11V4.5h5V11a4 4 0 0 0 8 0V4.5h5V11a9 9 0 0 1-18 0z; d p 3,8.25 8,8.25; d p 16,8.25 21,8.25
+key: password access unlock | b c 7.5 16.5 4.75; k o 7.5 16.5 1.3; l p 11,13 20.5,3.5; l p 16.5,7.5 19.75,10.75; l p 13.5,10.5 15.5,12.5
+badge: verified seal official | b m M12 2.6c1 0 1.7 1.6 2.7 2s2.6-.3 3.3.4.0 2.3.4 3.3 2 1.7 2 2.7-1.6 1.7-2 2.7.300 2.6-.4 3.3-2.3 0-3.3.4-1.7 2-2.7 2-1.7-1.6-2.7-2-2.6.300-3.3-.4 0-2.3-.4-3.3-2-1.7-2-2.7 1.6-1.7 2-2.7-.300-2.6.4-3.3 2.3 0 3.3-.4 1.7-2 2.7-2z
+link-broken: unlink disconnect | l m M13.2 5.100l.2-.2a4.6 4.6 0 0 1 6.5 6.500l-1.7 1.7; l m M10.8 18.900l-.2.2a4.6 4.6 0 0 1-6.5-6.500l1.7-1.7; l p 8.5,2.750 8.5,5; l p 2.750,8.5 5,8.5; l p 15.5,21.250 15.5,19; l p 21.250,15.5 19,15.5

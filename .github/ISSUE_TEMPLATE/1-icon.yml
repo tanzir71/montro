@@ -1,0 +1,15 @@
+name: Ask for an icon
+description: Something you need is missing
+title: "Icon: "
+labels: [icon]
+body:
+  - type: input
+    id: job
+    attributes: { label: What should the icon say?, placeholder: "Example: this message was sent by an agent" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where will you use it?, placeholder: "Example: next to a name in a chat list" }
+  - type: input
+    id: elsewhere
+    attributes: { label: Does another set have it?, description: The set and the name are enough. Please do not attach their drawing. }

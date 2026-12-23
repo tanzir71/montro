@@ -1,0 +1,13 @@
+name: Logo
+description: Ask for a logo, report one that changed, or ask us to remove yours
+title: "Logo: "
+labels: [logo]
+body:
+  - type: input
+    id: brand
+    attributes: { label: Which brand? }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What should change?, description: "If you own the mark, say so. Those requests come first." }
+    validations: { required: true }

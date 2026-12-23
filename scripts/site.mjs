@@ -1,0 +1,97 @@
+// Builds the whole site into build/site: pages, the data they load, and the files for agents. Run npm run build first.
+//   node scripts/site.mjs            build
+//   node scripts/site.mjs --serve    build, then open http://localhost:4173/montro/
+import fs from 'node:fs'; import path from 'node:path';
+import { root, config, pkg, data, logos, icons, cats, lib, logoData, STYLES, FAMILIES, AI, isAsia, n, total, drawn, esc, install, page, ic } from '../site/layout.mjs';
+import * as landing from '../site/landing.mjs'; import * as browse from '../site/icons.mjs'; import * as stacks from '../site/stacks.mjs'; import * as asia from '../site/asia.mjs'; import * as guide from '../site/guide.mjs';
+const out = path.join(root, 'build/site'), t0 = Date.now(); fs.rmSync(out, { recursive: true, force: true });
+const put = (f, v) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, typeof v === 'string' || Buffer.isBuffer(v) ? v : JSON.stringify(v)); }, base = new URL(config.site).pathname;
+
+// Pages
+put('index.html', landing.html); for (const [d, m] of [['icons', browse], ['stacks', stacks], ['asia', asia], ['guide', guide]]) put(d + '/index.html', m.html);
+put('404.html', page({ up: base, title: 'Page not found · Montro', description: 'This page does not exist.', head: '<meta name="robots" content="noindex">', body: `<div class="w"><div class="pt"><h1>This page is not here</h1><p>The link may be old. Every icon is on the <a href="${base}icons/" style="text-decoration:underline;text-underline-offset:3px">icons page</a>.</p></div></div>` }));
+put('.nojekyll', ''); put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${config.site}sitemap.xml\n`);
+put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'icons/', 'stacks/', 'asia/', 'guide/'].map((u) => `<url><loc>${config.site}${u}</loc></url>`).join('')}</urlset>\n`);
+
+// Styles, fonts and scripts. The browser runs the library's own drawing and search code.
+const copy = (from, to) => put(to, fs.readFileSync(path.join(root, from)));
+for (const f of fs.readdirSync(path.join(root, 'site/static'))) copy('site/static/' + f, f); copy('site/site.css', 'assets/site.css'); for (const f of fs.readdirSync(path.join(root, 'site/fonts'))) copy('site/fonts/' + f, 'assets/fonts/' + f);
+for (const f of fs.readdirSync(path.join(root, 'site/js'))) copy('site/js/' + f, 'assets/js/' + f); for (const f of ['core.js', 'svg.js', 'search.js']) copy('src/' + f, 'assets/js/' + f); copy('scripts/names.mjs', 'assets/js/names.js');
+
+// Data for the icon browser: names first, words when someone searches, drawings one category and style at a time.
+const get = (name, s = 'line', f = 'rounded') => lib[f][s][icons.get(name).export], group = (c, made) => data.icons.filter((i) => i.category === c && !!i.recipe === made);
+const repl = (i) => (i.rtl === 'mirror' ? 1 : i.rtl); put('lib/hero.json', landing.heroData());
+put('lib/index.json', { repo: `https://github.com/${config.repo}`, order: browse.groups.flatMap(([, l]) => l), rtl: Object.fromEntries(data.icons.filter((i) => i.rtl).map((i) => [i.name, repl(i)])), cats: cats.map((c) => ({ id: c.id, title: c.title, blurb: c.blurb, drawn: group(c.id, false).map((i) => i.name), made: group(c.id, true).map((i) => i.name) })) });
+put('lib/words.json', data.icons.map((i) => { const r = [i.name, i.tags, i.use || '', i.aliases || {}, i.nearest || {}]; while (r.length > 2 && (!r.at(-1) || !Object.keys(r.at(-1)).length)) r.pop(); return r; }));
+put('lib/ui.json', { x: get('x'), copy: get('copy') });
+for (const f of FAMILIES) for (const s of STYLES) for (const c of cats) for (const made of [false, true]) { const g = group(c.id, made); if (g.length) put(`lib/i/${f}/${s}/${c.id}${made ? '.more' : ''}.json`, Object.fromEntries(g.map((i) => [i.name, get(i.name, s, f)]))); }
+const rtl = Object.fromEntries(asia.demoIcons.map((x) => [x, repl(icons.get(x)) || 0])); put('lib/rtl-demo.json', { rtl, icons: Object.fromEntries([...asia.demoIcons, ...Object.values(rtl).filter((r) => typeof r === 'string')].map((x) => [x, get(x)])) });
+put('lib/logos/index.json', { groups: Object.fromEntries(logos.groups.map((g) => [g.id, g.title])), logos: logos.logos.map(({ slug, title, groups, hex, source, license, licenseUrl }) => ({ slug, title, groups, hex, source, license, licenseUrl })) });
+for (const g of logos.groups) put(`lib/logos/${g.id}.json`, Object.fromEntries(logos.logos.filter((l) => l.groups.includes(g.id)).map((l) => [l.slug, logoData[l.slug][3]])));
+
+// Files for agents and other tools
+put('icons.json', fs.readFileSync(path.join(root, 'dist/icons.json')));
+const T = Object.fromEntries(cats.map((c) => [c.id, c.title])), names = (c, made) => group(c, made).map((i) => i.name).join(', ');
+put('llms.txt', `# Montro
+
+> ${n(total)} open source icons in 15 styles, with AI and tech stacks first, plus ${logos.logos.length} official tech logos. React, Vue, Svelte, web component and plain SVG.
+
+Install: ${install}
+
+## Rules
+
+- An icon called context-window is exported as ContextWindowIcon. A local version called bold_bn is BoldIcon_bn. The logo claude is ClaudeLogo, and a logo that starts with a digit gets an N in front.
+- Import the drawing, then pass it to the component:
+  import { Icon } from 'montro/react'
+  import { ContextWindowIcon } from 'montro/line'
+  <Icon icon={ContextWindowIcon} size={20} />
+- Vue uses montro/vue, Svelte uses montro/svelte. For plain HTML or a string, use toSvg from montro/svg.
+- Styles: montro/line, montro/duotone, montro/twotone, montro/bulk, montro/solid. Other corners: montro/standard/line, montro/sharp/line, and so on. Names are the same in all of them.
+- Logos come from montro/logos and use the Logo component. Never recolour part of a logo or draw over it.
+- Give an icon a label only when it stands alone, for example in a button with no text.
+- For right-to-left pages, import montro/rtl.css once.
+
+## Choosing
+
+- Do not guess a name. Look below, search ${config.site}icons.json, or run: npx montro find "what the icon should say"
+- agent is a person-like worker. model is the thing that predicts. generate is one press that makes something. Do not use generate as a general AI badge.
+- To copy one drawn icon into a project without installing anything: npx shadcn@latest add ${config.site}r/agent.json (swap agent for the name)
+- Names from Lucide, Phosphor, Remix Icon, Hugeicons and Tabler are listed under aliases in icons.json. To move a project over: npx montro migrate ./src --from lucide
+
+## AI icons
+
+${AI.map((c) => `### ${T[c]}\n\n${group(c, false).map((i) => `- ${i.name}${i.use ? `: ${i.use}` : ''}`).join('\n')}`).join('\n\n')}
+
+## Everything else
+
+${browse.groups.flatMap(([, l]) => l).filter((c) => !AI.includes(c)).map((c) => `### ${T[c]}\n\n${names(c, false) || names(c, true)}`).join('\n\n')}
+
+## Built names
+
+These follow a pattern, but not every combination exists. Check the name in icons.json first.
+
+${guide.recipes.map(([h, r, p]) => `- ${h}: ${p} (${n(data.icons.filter((i) => i.recipe === r).length)})`).join('\n')}
+
+## Logos
+
+${logos.logos.map((l) => l.slug).join(', ')}
+
+Not included, because their owners ask for it: ${logos.held.map((h) => h.title).join(', ')}.
+`);
+
+// shadcn registry: one component per drawn icon, with nothing to install.
+const jsx = (d) => d[1].map(([k, o, p]) => `      <path d="${p}"${k === 'f' ? ' fill="currentColor" stroke="none"' : ''}${o < 1 ? ` opacity={${o}}` : ''} />`).join('\n');
+const item = (i) => ({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: i.name, type: 'registry:component', title: i.export, description: i.use || `${T[i.category]}: ${i.tags.slice(0, 4).join(', ')}`, files: [{ path: `icons/${i.name}.tsx`, type: 'registry:component', target: `components/icons/${i.name}.tsx`, content: `import type { SVGProps } from "react"\n\n// From Montro, MIT licence: ${config.site}\nexport function ${i.export}(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg\n      xmlns="http://www.w3.org/2000/svg"\n      width={24}\n      height={24}\n      viewBox="0 0 24 24"\n      fill="none"\n      stroke="currentColor"\n      strokeWidth={1.5}\n      strokeLinecap="round"\n      strokeLinejoin="round"\n      aria-hidden={props["aria-label"] ? undefined : true}\n      {...props}\n    >\n${jsx(get(i.name))}\n    </svg>\n  )\n}\n` }] });
+const own = data.icons.filter((i) => !i.recipe).map(item); for (const i of own) put(`r/${i.name}.json`, i);
+put('r/registry.json', { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'montro', homepage: config.site, items: own.map(({ $schema, files, ...i }) => ({ ...i, files: files.map(({ content, ...f }) => f) })) });
+// Iconify JSON, three styles.
+const plain = (d) => d[1].map(([k, o, p]) => (k === 's' ? `<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"${o < 1 ? ` opacity="${o}"` : ''} d="${p}"/>` : `<path fill="currentColor"${o < 1 ? ` opacity="${o}"` : ''} d="${p}"/>`)).join('');
+for (const s of ['line', 'duotone', 'solid']) put(`iconify/montro-${s}.json`, { prefix: `montro-${s}`, info: { name: `Montro ${s}`, total, version: pkg.version, author: { name: 'Tanzir Rahman', url: 'https://tanziro.com' }, license: { title: 'MIT', spdx: 'MIT', url: `https://github.com/${config.repo}/blob/main/LICENSE` }, height: 24, samples: ['agent', 'model', 'generate'], palette: false }, icons: Object.fromEntries(data.icons.map((i) => [i.name.replace('_', '-lang-'), { body: plain(get(i.name, s)) }])), width: 24, height: 24 });
+
+let files = 0, bytes = 0; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else { files++; bytes += fs.statSync(p).size; } } }; walk(out);
+console.log(`build/site: ${n(files)} files, ${(bytes / 1048576).toFixed(0)} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+
+if (process.argv.includes('--serve')) {
+  const http = await import('node:http'), type = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', xml: 'application/xml' }, port = +(process.env.PORT || 4173);
+  http.createServer((q, r) => { let u = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (!u.startsWith(base)) { r.writeHead(302, { location: base }); return r.end(); } let f = path.join(out, u.slice(base.length)); if (!f.startsWith(out)) { r.writeHead(403); return r.end(); } if (fs.existsSync(f) && fs.statSync(f).isDirectory()) { if (!u.endsWith('/')) { r.writeHead(301, { location: u + '/' }); return r.end(); } f = path.join(f, 'index.html'); } const ok = fs.existsSync(f); r.writeHead(ok ? 200 : 404, { 'content-type': type[(ok ? f : '.html').split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(ok ? f : path.join(out, '404.html')).pipe(r); }).listen(port, () => console.log(`http://localhost:${port}${base}`));
+}

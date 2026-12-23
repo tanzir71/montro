@@ -1,0 +1,16 @@
+import { ic, page, icons, cats, logos, count, total, n, AI, isAsia, STYLES, FAMILIES } from './layout.mjs';
+import { NAMES } from './landing.mjs';
+const BUILD = ['code', 'git', 'data', 'cloud', 'security'], asia = cats.filter((c) => isAsia(c.id)).map((c) => c.id), every = cats.map((c) => c.id).filter((c) => !AI.includes(c) && !BUILD.includes(c) && !asia.includes(c));
+const everyday = ['interface', 'arrows', 'layout', 'text', 'files', 'communication', 'users', 'time', 'media'].concat(every).filter((c, i, a) => a.indexOf(c) === i);
+export const groups = [['AI first', AI], ['Build', BUILD], ['Everyday', everyday], ['Asia', asia]]; const T = Object.fromEntries(cats.map((c) => [c.id, c.title]));
+// The first screen is in the page itself, so there is something to read before any script runs.
+const first = [...icons.values()].filter((i) => i.category === 'ai-actions' && !i.recipe);
+const seg = (name, list, on) => `<div class="seg" role="group" aria-label="${name}" id="seg-${name.toLowerCase()}">${list.map((s) => `<button type="button" data-v="${s}" aria-pressed="${s === on}">${NAMES[s]}</button>`).join('')}</div>`;
+const body = `<h1 class="sr">Browse ${n(total)} icons</h1><div class="cols shut" id="cols">
+<nav class="side" id="side" aria-label="Categories"><h2>Tech stacks</h2><a href="../stacks/">All logos<span>${logos.logos.length}</span></a>${groups.map(([h, l]) => `<h2>${h}</h2>${l.map((c) => `<a href="?c=${c}" data-c="${c}">${T[c]}<span>${n(count[c])}</span></a>`).join('')}`).join('')}</nav>
+<div class="mid"><div class="tool" id="tool"><form class="find" role="search" id="form">${ic('search', { size: 16 })}<input type="search" name="q" id="q" data-find aria-label="Search icons by name or by the job" placeholder="Search by name, or by job: “hand work to another agent”" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><kbd class="kbd" aria-hidden="true" id="hint">/</kbd></form>
+<div class="chips" id="chips">${groups.flatMap(([, l]) => l).map((c) => `<a href="?c=${c}" data-c="${c}">${T[c]}</a>`).join('')}</div>
+<div class="ctl">${seg('Style', STYLES, 'line')}${seg('Corners', FAMILIES, 'rounded')}<label>Stroke<input type="range" id="w" min="0.75" max="2.5" step="0.25" value="1.5"><output for="w" id="wo">1.5</output></label><label>Size<input type="range" id="z" min="16" max="48" step="4" value="24"><output for="z" id="zo">24</output></label><label>Colour<input type="color" id="k" value="#17181a"></label><button type="button" id="reset" hidden>Reset</button></div></div>
+<p class="sr" id="status" role="status"></p><div id="out"><section class="grp" data-c="ai-actions"><div class="gh"><h2>${T['ai-actions']}</h2></div><div class="grid">${first.map((i) => `<a class="cell" href="?i=${i.name}"><i>${ic(i.name)}</i><span>${i.name}</span></a>`).join('')}</div></section><noscript><p class="none">Turn on JavaScript to search all ${n(total)} icons, or read the list in <a href="../llms.txt">llms.txt</a>.</p></noscript></div></div>
+<aside class="panel" id="panel" aria-label="Icon details" tabindex="-1"></aside></div>`;
+export const html = page({ at: 'icons/', full: true, title: `Browse ${n(total)} icons · Montro`, description: `Search ${n(total)} icons by name or by the job. Copy SVG, React, Vue or Svelte.`, body, scripts: ['icons.js'] });

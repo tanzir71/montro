@@ -1,0 +1,14 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Icon, IconDefaults, Logo, component, localized } from 'montro/vue';
+import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon } from 'montro/line';
+import { HeartIcon as HeartSolid } from 'montro/solid'; import { HeartIcon } from 'montro/duotone'; import { ClaudeLogo } from 'montro/logos';
+const Bold = localized(BoldIcon, { bn: BoldIcon_bn }), Bot = component(AgentIcon), Heart = component(HeartIcon, { fill: HeartSolid }), size = ref(20);
+</script>
+
+<template>
+  <Icon id="plain" :icon="AgentIcon" /><Icon id="named" :icon="AgentIcon" label="Agent" :size="48" absolute-stroke class="big" @click="size++" />
+  <IconDefaults :size="size" :stroke-width="2" lang="bn-BD"><Icon id="defaults" :icon="Bold" /><Icon id="own" :icon="Bold" lang="en" :size="16" /></IconDefaults>
+  <div dir="rtl" id="rtl"><Icon id="arrow" :icon="ArrowRightIcon" /><Icon id="clock" :icon="ClockIcon" /><span dir="ltr"><Icon id="inner" :icon="ArrowRightIcon" /></span><Icon id="never" :icon="ArrowRightIcon" :mirror="false" /></div>
+  <Icon id="always" :icon="ArrowRightIcon" mirror /><Logo id="logo" :logo="ClaudeLogo" tile color="brand" /><Bot id="bot" :size="18" absoluteStrokeWidth /><Heart id="fill" weight="fill" /><Heart id="duo" />
+</template>

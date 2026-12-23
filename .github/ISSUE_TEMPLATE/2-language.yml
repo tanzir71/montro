@@ -1,0 +1,16 @@
+name: Correct a letter, a word or a local icon
+description: Something in the Asia set looks wrong to you
+title: "Language: "
+labels: [asia]
+body:
+  - type: input
+    id: icon
+    attributes: { label: Which icon?, placeholder: "Example: letter_ur, or rickshaw" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: "What is wrong, and what would be right?" }
+    validations: { required: true }
+  - type: input
+    id: reader
+    attributes: { label: Which language do you read?, description: Tell us if we can thank you by name. }

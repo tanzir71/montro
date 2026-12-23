@@ -1,0 +1,29 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { exportName, logoName } from '../scripts/names.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+const data = json('dist/icons.json'), logos = json('dist/logos.json'), names = new Set(data.icons.map((i) => i.name)), FAM = ['rounded', 'standard', 'sharp'], STY = ['line', 'duotone', 'twotone', 'bulk', 'solid'];
+
+test('names are unique and follow the rule', () => {
+  assert.equal(names.size, data.icons.length); assert.equal(new Set(data.icons.map((i) => i.export)).size, names.size);
+  for (const i of data.icons) { assert.match(i.name, /^[a-z0-9]+(-[a-z0-9]+)*(_[a-z]{2})?$/); assert.equal(i.export, exportName(i.name)); }
+  for (const l of logos.logos) assert.equal(l.export, logoName(l.slug));
+});
+test('every style has every icon, with a drawing and a type', async () => {
+  for (const f of FAM) for (const s of STY) {
+    const m = await import(`../dist/${f}/${s}.js`), types = fs.readFileSync(path.join(root, `dist/${f}/${s}.d.ts`), 'utf8'); assert.equal(Object.keys(m).length, data.icons.length, `${f}/${s}`); assert.equal(types.match(/^export declare const/gm).length, data.icons.length);
+    for (const i of data.icons) { const d = m[i.export]; assert.equal(d[0], i.name); assert.equal(d[2], f); assert.ok(d[1].length, `${i.name} is empty in ${f}/${s}`); for (const [k, o, p] of d[1]) { assert.match(k, /^[sf]$/); assert.ok(o > 0 && o <= 1); assert.match(p, /^M/); assert.ok(!/NaN|undefined|Infinity/.test(p), i.name); } if (s === 'solid' || s === 'bulk') assert.ok(d[1].every(([k]) => k === 'f'), `${i.name} has a stroke in ${s}`); }
+  }
+});
+test('old names lead to icons or logos that exist', () => {
+  const slugs = new Set(logos.logos.map((l) => l.slug)); for (const [lib, m] of Object.entries(json('data/aliases.json'))) { if (lib === 'near') { for (const x of Object.values(m)) for (const to of Object.values(x)) assert.ok(names.has(to), to); continue; } for (const [from, to] of Object.entries(m)) assert.ok(names.has(to) || to.startsWith('held:') || slugs.has(to.replace('logo:', '')), `${lib} ${from} -> ${to}`); }
+});
+test('right-to-left replacements exist, and sacred subjects have no built versions', () => {
+  for (const i of data.icons) if (i.rtl && i.rtl !== 'mirror') assert.ok(names.has(i.rtl), i.rtl);
+  const once = fs.readdirSync(path.join(root, 'masters')).flatMap((f) => fs.readFileSync(path.join(root, 'masters', f), 'utf8').split(/\r?\n/)).filter((l) => l.includes('!once')).map((l) => l.split(':')[0].trim()); assert.ok(once.length > 5);
+  for (const n of once) for (const x of ['-off', '-ai', '-dot', '-plus', '-x', '-check']) assert.ok(!names.has(n + x), n + x);
+});
+test('categories, uses and stack presets point at real things', () => {
+  const cats = new Set(data.categories.map((c) => c.id)); for (const i of data.icons) assert.ok(cats.has(i.category), i.category);
+  for (const l of fs.readFileSync(path.join(root, 'data/uses.txt'), 'utf8').trim().split(/\r?\n/)) assert.ok(names.has(l.split(':')[0]), l);
+  const slugs = new Set(logos.logos.map((l) => l.slug)); for (const [p, l] of Object.entries(logos.presets)) for (const s of l) assert.ok(slugs.has(s), `${p}: ${s}`);
+  for (const h of logos.held) assert.ok(!slugs.has(h.slug), `${h.title} is held and must not be bundled`);
+});

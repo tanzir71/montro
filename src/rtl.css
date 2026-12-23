@@ -1,0 +1,6 @@
+/* Turns the icons that point along the reading direction on right-to-left pages. Everything else stays as drawn.
+   The nearest dir attribute decides, so a left-to-right block inside a right-to-left page keeps its arrows.
+   It uses "scale", not "transform", so your own rotations and transitions keep working. */
+[dir="rtl" i] { --montro-flip: -1; }
+[dir="ltr" i] { --montro-flip: 1; }
+:where(svg[data-mirror]) { scale: var(--montro-flip, 1) 1; }

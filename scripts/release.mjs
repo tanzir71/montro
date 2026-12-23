@@ -1,0 +1,9 @@
+// Makes a GitHub release with the npm package and every icon as SVG:  npm run release  (add -- --dry to stop before publishing)
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execSync, execFileSync } from 'node:child_process';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), dry = process.argv.includes('--dry'), { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')), tag = 'v' + version, stop = (m) => { console.error(m); process.exit(1); };
+const sh = (c) => execSync(c, { cwd: root, encoding: 'utf8', maxBuffer: 1e8 }).trim(), gh = (...a) => execFileSync('gh', a, { cwd: root, encoding: 'utf8' }).trim();
+const log = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').split(/^## /m).find((s) => s.startsWith(version)) || stop(`CHANGELOG.md has no section for ${version}.`);
+if (!dry) { if (sh('git status --porcelain')) stop('Commit your changes first.'); let there = true; try { execFileSync('gh', ['release', 'view', tag], { cwd: root, stdio: 'ignore' }); } catch { there = false; } if (there) stop(`${tag} is already released. Raise the version in package.json and add it to CHANGELOG.md.`); }
+console.log('Packing the library'); const tgz = sh('npm pack --silent').split(/\r?\n/).pop(); console.log('Writing every icon as SVG, about two minutes'); sh('node scripts/build.mjs --svg'); sh('node scripts/pack-svg.mjs'); const zip = `montro-svg-${version}.zip`, notes = path.join(root, 'build/notes.md'); fs.writeFileSync(notes, log.split('\n').slice(1).join('\n').trim() + '\n');
+for (const f of [tgz, zip]) console.log(`${f}  ${(fs.statSync(path.join(root, f)).size / 1048576).toFixed(1)} MB`); if (dry) { console.log('Nothing was published.'); process.exit(0); }
+console.log(gh('release', 'create', tag, tgz, zip, '--title', `Montro ${version}`, '--notes-file', notes, '--target', sh('git rev-parse HEAD')));
