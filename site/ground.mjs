@@ -1,9 +1,9 @@
-// What lies under the pieces on the example canvases: three real maps, a warehouse floor and a plain canvas. The build writes each one as a picture, light and dark.
+// What lies under the pieces on the example canvases: three real maps and a warehouse floor. The build writes each one as a picture, light and dark.
 // Everything here is a base layer. If you notice it before the pieces, it is too strong.
-import fs from 'node:fs'; import { W, H, RAILS } from './js/scene.js'; import { soft } from './js/line.js';
+import fs from 'node:fs'; import { W, H } from './js/scene.js';
 const INK = {
-  light: { land: '#F4F4F2', water: '#DEE4E8', field: '#EFF0EA', field2: '#EBEDE4', field3: '#F1F0E8', vines: '#ECEEE6', rows: '#DFE2D7', wood: '#E2E8DF', green: '#E9EDE6', sand: '#EFEDE3', pier: '#E4E5E5', building: '#E8E9E9', side: '#DADCDD', road: '#FFFFFF', rim: '#DEDFE0', foot: '#DDDEDC', rail: '#CDD0D3', stream: '#CFD9E1', boxes: '#DADDE0', boxes2: '#D1D5D9', boxes3: '#E1E3E4', floor: '#FDFDFC', wall: '#AEB3BA', thin: '#D3D6DA', soft: '#E8E9EA', fill: '#F0F1F1', dot: '#D9DBDE' },
-  dark: { land: '#161719', water: '#111519', field: '#191B1A', field2: '#1C1F1C', field3: '#1B1B19', vines: '#1A1D1A', rows: '#222622', wood: '#19201B', green: '#1A1F1C', sand: '#1E1E1B', pier: '#25272A', building: '#202225', side: '#292B2E', road: '#26282B', rim: '#1D1E20', foot: '#242628', rail: '#303337', stream: '#141A20', boxes: '#26292C', boxes2: '#2C2F33', boxes3: '#212427', floor: '#1A1B1D', wall: '#5A5F66', thin: '#36393D', soft: '#26282B', fill: '#1F2123', dot: '#2B2D31' },
+  light: { land: '#F4F4F2', water: '#DEE4E8', field: '#EFF0EA', field2: '#EBEDE4', field3: '#F1F0E8', vines: '#ECEEE6', rows: '#DFE2D7', wood: '#E2E8DF', green: '#E9EDE6', sand: '#EFEDE3', pier: '#E4E5E5', building: '#E8E9E9', side: '#DADCDD', road: '#FFFFFF', rim: '#DEDFE0', foot: '#DDDEDC', rail: '#CDD0D3', stream: '#CFD9E1', boxes: '#DADDE0', boxes2: '#D1D5D9', boxes3: '#E1E3E4', floor: '#FDFDFC', wall: '#AEB3BA', thin: '#D3D6DA', soft: '#E8E9EA', fill: '#F0F1F1' },
+  dark: { land: '#161719', water: '#111519', field: '#191B1A', field2: '#1C1F1C', field3: '#1B1B19', vines: '#1A1D1A', rows: '#222622', wood: '#19201B', green: '#1A1F1C', sand: '#1E1E1B', pier: '#25272A', building: '#202225', side: '#292B2E', road: '#26282B', rim: '#1D1E20', foot: '#242628', rail: '#303337', stream: '#141A20', boxes: '#26292C', boxes2: '#2C2F33', boxes3: '#212427', floor: '#1A1B1D', wall: '#5A5F66', thin: '#36393D', soft: '#26282B', fill: '#1F2123' },
 };
 const box = (x, y, w, h) => `M${x} ${y}H${x + w}V${y + h}H${x}Z`, dice = (n) => () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; }, n1 = (v) => Math.round(v * 10) / 10;
 // A door is a gap in a wall and the quarter circle it swings through. way is where it opens to: n, e, s or w.
@@ -28,12 +28,5 @@ const warehouse = (c) => {
     + line('M1240 560V462H1384M1306 462V560', c.wall, .65) + area(posts, c.wall, ' opacity=".7"') + line(shell, c.wall, .65) + line(doors, c.floor, 3) + line(DOCKS.map((x) => `M${x - 19} 629H${x + 19}`).join(''), c.thin, .65) + `<g fill="none">${door(c, 1262, 462, 'n')}${door(c, 1330, 462, 'n')}${door(c, 60, 300, 'w', 22)}</g>`;
 };
 
-/** A line that work rides along: pale tracks with a fine dot at every place a job stops, and a round plate where tracks meet. */
-const agents = (c) => {
-  const way = (p) => 'M' + soft(p.map(([x, y]) => [x, y]), 8).filter((q, i, l) => !i || i === l.length - 1 || Math.abs((q[0] - l[i - 1][0]) * (l[i + 1][1] - q[1]) - (q[1] - l[i - 1][1]) * (l[i + 1][0] - q[0])) > .001).map(([x, y]) => `${n1(x)} ${n1(y)}`).join('L'), d = RAILS.map(way).join(''), join = ' stroke-linejoin="round" stroke-linecap="round"';
-  let dots = ''; for (let y = 24; y < H; y += 28) for (let x = 6; x < W; x += 28) dots += `M${x} ${y}h0`; const stops = [...new Set(RAILS.flat().map(([x, y]) => `M${x} ${y}h0`))].join(''), plate = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c.floor}" stroke="${c.thin}" stroke-width=".55"/>`;
-  return area(box(0, 0, W, H), c.land) + line(dots, c.dot, 1.1, join) + line(d, c.thin, 15.1, join) + line(d, c.floor, 14, join) + [[510, 360], [874, 360], [930, 360], [454, 360]].map(([x, y]) => plate(x, y, 10.5)).join('') + line(stops, c.thin, 1.3, join);
-};
-
-const draw = { agents, warehouse, rides: (c) => map('rides', c), farm: (c) => map('farm', c, { mid: 6, minor: 4, lane: 2.4 }), port: (c) => map('port', c, { major: 7, mid: 6, minor: 5, lane: 2.6 }) };
+const draw = { warehouse, rides: (c) => map('rides', c), farm: (c) => map('farm', c, { mid: 6, minor: 4, lane: 2.4 }), port: (c) => map('port', c, { major: 7, mid: 6, minor: 5, lane: 2.6 }) };
 export const ground = (key, dark) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${draw[key](INK[dark ? 'dark' : 'light'])}</svg>`;
