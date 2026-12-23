@@ -11,7 +11,7 @@ A hat for agents, a wand for "do it for me", a crystal ball for models. No robot
 ## Install
 
 ```sh
-npm i https://github.com/tanzir71/montro/releases/download/v0.1.1/tanziro-montro-0.1.1.tgz
+npm i @tanziro/montro
 ```
 
 ```jsx
