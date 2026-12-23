@@ -15,7 +15,8 @@ Read `HANDOVER.md` first if it is here. It has the plan, the API and the checks 
 - Pieces stay general. A new one should make sense on an empty dot canvas, not only on a street map.
 - The example canvases live in `site/js/scene.js`, what lies under them in `site/ground.mjs`. The city, the port and the farm are real maps from OpenStreetMap. `node scripts/maps.mjs` fetches and simplifies them. Every page that shows one must credit "© OpenStreetMap contributors". The traffic on them is made up, so never use a real person, company or vehicle number.
 - They should look like a real tool, not a picture of one. Pieces are small and the scale never changes. Lines on top are fine dots or hairlines, never over 1 px, and routes are curves. No brackets, no thick outlines, no random decoration. A floor is a little untidy, never perfect rows.
-- Things move at their real speed: they slow for corners, stop, wait and turn. Every trip fits one timetable per board, so check that nothing drives through anything else.
+- The agent board is a machine, not a floor plan. Jobs ride a track and move one place on a shared beat, agents and robot arms stay at their stations and act only when a job stops there. Nobody walks around.
+- Things on the other boards move at their real speed: they slow for corners, stop, wait and turn. Every trip fits one timetable per board, so check that nothing drives through anything else.
 - Colour means attention there: everything is `quiet` except the piece that is followed and one `hot` piece that needs someone. Labels only on those two.
 
 ## Drawing rules
