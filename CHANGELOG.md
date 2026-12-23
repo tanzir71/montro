@@ -1,6 +1,6 @@
 # Changes
 
-## Next
+## 0.2.2
 
 - Redrew the `tree`, `bush` and `campfire` pieces. The first two have layered leaves instead of shiny balls, the fire has flat stones, logs and flames.
 
