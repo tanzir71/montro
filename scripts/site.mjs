@@ -42,21 +42,21 @@ Install: ${install}
 
 - An icon called context-window is exported as ContextWindowIcon. A local version called bold_bn is BoldIcon_bn. The logo claude is ClaudeLogo, and a logo that starts with a digit gets an N in front.
 - Import the drawing, then pass it to the component:
-  import { Icon } from 'montro/react'
-  import { ContextWindowIcon } from 'montro/line'
+  import { Icon } from '@tanziro/montro/react'
+  import { ContextWindowIcon } from '@tanziro/montro/line'
   <Icon icon={ContextWindowIcon} size={20} />
-- Vue uses montro/vue, Svelte uses montro/svelte. For plain HTML or a string, use toSvg from montro/svg.
-- Styles: montro/line, montro/duotone, montro/twotone, montro/bulk, montro/solid. Other corners: montro/standard/line, montro/sharp/line, and so on. Names are the same in all of them.
-- Logos come from montro/logos and use the Logo component. Never recolour part of a logo or draw over it.
+- Vue uses @tanziro/montro/vue, Svelte uses @tanziro/montro/svelte. For plain HTML or a string, use toSvg from @tanziro/montro/svg.
+- Styles: @tanziro/montro/line, @tanziro/montro/duotone, @tanziro/montro/twotone, @tanziro/montro/bulk, @tanziro/montro/solid. Other corners: @tanziro/montro/standard/line, @tanziro/montro/sharp/line, and so on. Names are the same in all of them.
+- Logos come from @tanziro/montro/logos and use the Logo component. Never recolour part of a logo or draw over it.
 - Give an icon a label only when it stands alone, for example in a button with no text.
-- For right-to-left pages, import montro/rtl.css once.
+- For right-to-left pages, import @tanziro/montro/rtl.css once.
 
 ## Choosing
 
-- Do not guess a name. Look below, search ${config.site}icons.json, or run: npx montro find "what the icon should say"
+- Do not guess a name. Look below, search ${config.site}icons.json, or run: npx @tanziro/montro find "what the icon should say"
 - agent is a person-like worker. model is the thing that predicts. generate is one press that makes something. Do not use generate as a general AI badge.
 - To copy one drawn icon into a project without installing anything: npx shadcn@latest add ${config.site}r/agent.json (swap agent for the name)
-- Names from Lucide, Phosphor, Remix Icon, Hugeicons and Tabler are listed under aliases in icons.json. To move a project over: npx montro migrate ./src --from lucide
+- Names from Lucide, Phosphor, Remix Icon, Hugeicons and Tabler are listed under aliases in icons.json. To move a project over: npx @tanziro/montro migrate ./src --from lucide
 
 ## AI icons
 

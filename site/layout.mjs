@@ -15,7 +15,7 @@ export function ic(name, { size = 24, style = 'line', family = 'rounded', stroke
 const bySlug = new Map(logos.logos.map((l) => [l.slug, l])); export const logo = (s) => bySlug.get(s) || (() => { throw new Error('no logo ' + s); })();
 export const lg = (slug, size = 18, label) => { logo(slug); const L = Object.values(logoLib).find((x) => x[0] === slug); return slim(toSvg(L, { size, label: label ? L[1] : '' })); }; export const logoData = Object.fromEntries(Object.values(logoLib).map((l) => [l[0], l]));
 export const say = (name) => { const s = name.replace(/_.*/, '').replace(/-/g, ' '); return s[0].toUpperCase() + s.slice(1); };
-export { exportName }; export const tgz = `https://github.com/${config.repo}/releases/download/v${pkg.version}/montro-${pkg.version}.tgz`; export const install = config.npm ? 'npm i montro' : 'npm i ' + tgz;
+export { exportName }; export const tgz = `https://github.com/${config.repo}/releases/download/v${pkg.version}/${pkg.name.slice(1).replace('/', '-')}-${pkg.version}.tgz`; export const install = config.npm ? 'npm i ' + pkg.name : 'npm i ' + tgz;
 
 const NAV = [['Icons', 'icons/'], ['Stacks', 'stacks/'], ['Asia', 'asia/'], ['Guide', 'guide/']];
 /** up is '' on the landing page and '../' one folder down. */

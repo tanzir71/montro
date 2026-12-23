@@ -12,7 +12,7 @@ export interface Defaults {
 }
 export interface IconOptions extends Defaults {
   /** Names the icon for screen readers. Without it the icon is hidden from them. */ label?: string;
-  /** true always flips, false never flips. Leave it out to follow montro/rtl.css. */ mirror?: boolean;
+  /** true always flips, false never flips. Leave it out to follow @tanziro/montro/rtl.css. */ mirror?: boolean;
 }
 export interface LogoOptions {
   size?: number | string;

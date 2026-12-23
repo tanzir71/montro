@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.1
+
+- On npm as `@tanziro/montro`. Imports start with that name now, for example `@tanziro/montro/line`. The command is still `montro`.
+- The licence file is plain MIT. The note about logos is in LOGOS.md.
+
 ## 0.1.0
 
 First public version.

@@ -8,7 +8,7 @@ export const isLogo = (x) => Array.isArray(x) && typeof x[1] === 'string';
 export const localized = (icon, byLang) => ({ icon, byLang });
 export function resolve(icon, lang) {
   if (Array.isArray(icon)) return icon;
-  if (!icon || !icon.icon) throw new Error('montro: "icon" is missing. Import one, for example: import { AgentIcon } from "montro/line"');
+  if (!icon || !icon.icon) throw new Error('montro: "icon" is missing. Import one, for example: import { AgentIcon } from "@tanziro/montro/line"');
   const full = String(lang || '').toLowerCase(), base = full.split(/[-_]/)[0], m = icon.byLang || {};
   return m[full] || m[base] || m[SHARE[base]] || icon.icon;
 }

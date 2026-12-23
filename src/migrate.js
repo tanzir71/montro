@@ -8,7 +8,7 @@ const SETS = {
   phosphor: { react: ['@phosphor-icons/react', '@phosphor-icons/react/ssr', '@phosphor-icons/react/dist/ssr', 'phosphor-react'], vue: ['@phosphor-icons/vue', 'phosphor-vue'], strip: (n) => n.replace(/^Ph(?=[A-Z])/, '').replace(/Icon$/, ''), solid: () => false, types: /^(Icon|IconProps|IconWeight|IconContext|IconBase|SSRBase|IconStyle)$/ },
   remix: { react: ['@remixicon/react'], vue: ['@remixicon/vue'], strip: (n) => n.replace(/^Ri(?=[A-Z0-9])/, '').replace(/(Line|Fill)$/, ''), solid: (n) => /Fill$/.test(n), types: /^(RemixiconComponentType|RemixiconProps)$/ },
   tabler: { react: ['@tabler/icons-react'], vue: ['@tabler/icons-vue'], strip: (n) => n.replace(/^Icon(?=[A-Z0-9])/, '').replace(/Filled$/, ''), solid: (n) => /Filled$/.test(n), types: /^(Icon|IconProps|TablerIcon|TablerIconsProps|IconNode|createReactComponent|icons|iconsList)$/ },
-  hugeicons: { data: ['@hugeicons/core-free-icons', '@hugeicons-pro/core-stroke-rounded', '@hugeicons-pro/core-stroke-standard', '@hugeicons-pro/core-stroke-sharp', '@hugeicons-pro/core-solid-rounded', '@hugeicons-pro/core-duotone-rounded', '@hugeicons-pro/core-bulk-rounded', '@hugeicons-pro/core-twotone-rounded'], host: { '@hugeicons/react': 'montro/react', '@hugeicons/vue': 'montro/vue', '@hugeicons/svelte': 'montro/svelte' }, strip: (n) => n.replace(/Icon$/, ''), solid: () => false, types: /^IconSvg(Element|Object)$/ },
+  hugeicons: { data: ['@hugeicons/core-free-icons', '@hugeicons-pro/core-stroke-rounded', '@hugeicons-pro/core-stroke-standard', '@hugeicons-pro/core-stroke-sharp', '@hugeicons-pro/core-solid-rounded', '@hugeicons-pro/core-duotone-rounded', '@hugeicons-pro/core-bulk-rounded', '@hugeicons-pro/core-twotone-rounded'], host: { '@hugeicons/react': '@tanziro/montro/react', '@hugeicons/vue': '@tanziro/montro/vue', '@hugeicons/svelte': '@tanziro/montro/svelte' }, strip: (n) => n.replace(/Icon$/, ''), solid: () => false, types: /^IconSvg(Element|Object)$/ },
 };
 const EXT = /\.(jsx?|tsx?|mjs|mts|vue|svelte|astro|mdx)$/, SKIP = new Set(['node_modules', 'dist', 'build', '.next', '.nuxt', '.svelte-kit', '.git', 'coverage', 'out']);
 const walk = (d) => (fs.statSync(d).isFile() ? [d] : fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (SKIP.has(e.name) ? [] : walk(path.join(d, e.name))) : EXT.test(e.name) ? [path.join(d, e.name)] : [])));
@@ -21,7 +21,7 @@ export function migrate({ dir, from, style = 'line', family = 'rounded', nearest
   const same = table(aliases[from]), near = table((aliases.near || {})[from]), own = new Map(icons.map((i) => [plain(i.name), i.name]));
   const target = (n) => (n.startsWith('logo:') ? { logo: true, export: ((p) => (/^\d/.test(p) ? 'N' + p : p) + 'Logo')(pascal(n.slice(5))) } : n.startsWith('held:') ? null : byName.has(n) ? { export: byName.get(n).export } : null);
   const find = (name) => { const k = plain(set.strip(name)), bare = k.replace(/0?\d+$/, ''); for (const key of k === bare || !bare ? [k] : [k, bare]) { const s = same.get(key) || own.get(key); if (s) { const t = target(s); if (t) return { kind: 'same', ...t }; return { kind: 'missing', why: 'logo not bundled, see LOGOS.md' }; } if (near.has(key)) { const t = target(near.get(key)); if (t) return { kind: 'near', ...t }; } } return { kind: 'missing', why: 'no match' }; };
-  const styleOf = (s) => (family === 'rounded' ? `montro/${s}` : `montro/${family}/${s}`);
+  const styleOf = (s) => (family === 'rounded' ? `@tanziro/montro/${s}` : `@tanziro/montro/${family}/${s}`);
   const packages = [...(set.react || []), ...(set.vue || []), ...(set.data || []), ...Object.keys(set.host || {})], out = { files: 0, changed: 0, same: new Map(), near: new Map(), missing: new Map(), byHand: [] };
   const importRe = new RegExp(`^[ \\t]*import\\s+(type\\s+)?\\{([^}]*)\\}\\s*from\\s*(['"])(${packages.map(reg).join('|')})\\3[ \\t]*;?`, 'gm');
   const anyRe = new RegExp(`(?:from\\s*|import\\s*\\(?\\s*|require\\(\\s*)(['"])((?:${packages.map(reg).join('|')})(?:/[^'"]*)?)\\1`, 'g');
@@ -44,17 +44,17 @@ export function migrate({ dir, from, style = 'line', family = 'rounded', nearest
         const t = find(name); if (t.kind === 'missing') { out.missing.set(name, t.why); keep.push(raw); continue; }
         out[t.kind].set(name, t); if (t.kind === 'near' && !nearest) { keep.push(raw); continue; }
         hit = true; const st = set.solid(name) ? 'solid' : style;
-        if (set.data) { put(t.logo ? 'montro/logos' : styleOf(st), t.export === local ? local : `${t.export} as ${local}`); if (t.logo) out.byHand.push(`${rel}  ${local} is a logo now: use <Logo logo={${local}} />`); continue; }
-        host = (set.vue || []).includes(pkg) ? 'montro/vue' : 'montro/react'; put(host, 'component');
+        if (set.data) { put(t.logo ? '@tanziro/montro/logos' : styleOf(st), t.export === local ? local : `${t.export} as ${local}`); if (t.logo) out.byHand.push(`${rel}  ${local} is a logo now: use <Logo logo={${local}} />`); continue; }
+        host = (set.vue || []).includes(pkg) ? '@tanziro/montro/vue' : '@tanziro/montro/react'; put(host, 'component');
         // The import keeps its own name; the old local name becomes a component.
         const use = (exp, mod, tag) => { const n = free(exp, mod, tag); put(mod, n === exp ? exp : `${exp} as ${n}`); return n; };
-        if (t.logo) { mine.push(`const ${local} = component(${use(t.export, 'montro/logos', 'Data')})`); continue; }
+        if (t.logo) { mine.push(`const ${local} = component(${use(t.export, '@tanziro/montro/logos', 'Data')})`); continue; }
         const w = from === 'phosphor' ? ['fill', 'duotone'].filter((k) => new RegExp(`<${reg(local)}\\b[^>]*weight=[^>]*['"]${k}['"]|\\bweight:\\s*['"]${k}['"]`).test(src)) : [], main = use(t.export, styleOf(st), st === 'solid' ? 'Solid' : 'Data');
         const extra = w.map((k) => `${k}: ${use(t.export, styleOf(k === 'fill' ? 'solid' : 'duotone'), k === 'fill' ? 'Solid' : 'Duotone')}`);
         mine.push(`const ${local} = component(${main}${extra.length ? `, { ${extra.join(', ')} }` : ''})`);
       }
       if (!hit) continue; did = true; consts.unshift(...mine);
-      if (keep.includes('IconContext')) out.byHand.push(`${rel}  IconContext does not reach Montro icons. Wrap them in <IconDefaults> from 'montro/react'`);
+      if (keep.includes('IconContext')) out.byHand.push(`${rel}  IconContext does not reach Montro icons. Wrap them in <IconDefaults> from '@tanziro/montro/react'`);
       const lead = all.match(/^[ \t]*/)[0], rest = keep.length ? `${lead}import { ${keep.join(', ')} } from ${q}${pkg}${q}${semi}` : `\u0000`;
       text = text.slice(0, m.index) + rest + text.slice(m.index + all.length);
     }

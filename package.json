@@ -1,6 +1,6 @@
 {
-  "name": "montro",
-  "version": "0.1.0",
+  "name": "@tanziro/montro",
+  "version": "0.1.1",
   "description": "8,523 open source icons in 15 styles. AI and tech stacks first.",
   "license": "MIT",
   "author": "Tanzir Rahman (https://tanziro.com)",
@@ -25,13 +25,16 @@
     "localization",
     "currency"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "./src/element.js",
     "*.css"
   ],
   "bin": {
-    "montro": "./bin/montro.mjs"
+    "montro": "bin/montro.mjs"
   },
   "exports": {
     "./line": {

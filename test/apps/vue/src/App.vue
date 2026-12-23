@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Icon, IconDefaults, Logo, component, localized } from 'montro/vue';
-import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon } from 'montro/line';
-import { HeartIcon as HeartSolid } from 'montro/solid'; import { HeartIcon } from 'montro/duotone'; import { ClaudeLogo } from 'montro/logos';
+import { Icon, IconDefaults, Logo, component, localized } from '@tanziro/montro/vue';
+import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon } from '@tanziro/montro/line';
+import { HeartIcon as HeartSolid } from '@tanziro/montro/solid'; import { HeartIcon } from '@tanziro/montro/duotone'; import { ClaudeLogo } from '@tanziro/montro/logos';
 const Bold = localized(BoldIcon, { bn: BoldIcon_bn }), Bot = component(AgentIcon), Heart = component(HeartIcon, { fill: HeartSolid }), size = ref(20);
 </script>
 

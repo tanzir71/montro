@@ -39,4 +39,4 @@ Read `HANDOVER.md` first if it is here. It has the plan, the API and the checks 
 ## GitHub
 - Use the `gh` CLI for everything on GitHub. Do not open a browser.
 - `npm run deploy` publishes the site to the `gh-pages` branch, which holds only the latest build. Never commit `build/` to `main`. No GitHub Actions unless asked.
-- `npm run release` makes the GitHub release. When Montro is on npm, set `npm` to true in `site/config.json` and change the install line in `README.md`.
+- `npm run release` makes the GitHub release. The npm package is `@tanziro/montro`, because npm refuses the plain name `montro`. `npm publish` needs the owner's security key.

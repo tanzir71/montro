@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Icon, IconDefaults, Logo, localized } from 'montro/svelte';
-  import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon } from 'montro/line'; import { ClaudeLogo } from 'montro/logos';
+  import { Icon, IconDefaults, Logo, localized } from '@tanziro/montro/svelte';
+  import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon } from '@tanziro/montro/line'; import { ClaudeLogo } from '@tanziro/montro/logos';
   const Bold = localized(BoldIcon, { bn: BoldIcon_bn }); let size = $state(20);
 </script>
 

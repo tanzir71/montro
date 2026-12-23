@@ -40,6 +40,7 @@ Pages are plain HTML made by the files in `site/`. The share image is a picture 
 ## Publish (maintainers)
 
 ```sh
+npm publish       # the package, as @tanziro/montro
 npm run release   # GitHub release with the package and the SVGs
 npm run deploy    # the site, on the gh-pages branch
 ```

@@ -1,11 +1,11 @@
 import { createRoot } from 'react-dom/client';
 import { useRef } from 'react';
-import { Icon, IconDefaults, Logo, component, localized, type IconData } from 'montro/react';
-import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon, SaudiRiyalIcon } from 'montro/line';
-import { HeartIcon as HeartSolid } from 'montro/solid';
-import { HeartIcon } from 'montro/sharp/duotone';
-import { ClaudeLogo } from 'montro/logos';
-import 'montro/rtl.css';
+import { Icon, IconDefaults, Logo, component, localized, type IconData } from '@tanziro/montro/react';
+import { AgentIcon, ArrowRightIcon, BoldIcon, BoldIcon_bn, ClockIcon, SaudiRiyalIcon } from '@tanziro/montro/line';
+import { HeartIcon as HeartSolid } from '@tanziro/montro/solid';
+import { HeartIcon } from '@tanziro/montro/sharp/duotone';
+import { ClaudeLogo } from '@tanziro/montro/logos';
+import '@tanziro/montro/rtl.css';
 
 const Bold = localized(BoldIcon, { bn: BoldIcon_bn });
 const Bot = component(AgentIcon); const Heart = component(HeartIcon, { fill: HeartSolid }); const Claude = component(ClaudeLogo);

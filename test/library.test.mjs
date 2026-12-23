@@ -27,5 +27,5 @@ test('the command line finds, prints and moves', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'montro-')); fs.cpSync(path.join(root, 'test/fixtures/lucide'), dir, { recursive: true }); const file = path.join(dir, 'App.tsx'), before = fs.readFileSync(file, 'utf8');
   assert.match(run('migrate', dir, '--from', 'lucide'), /Nothing was changed/); assert.equal(fs.readFileSync(file, 'utf8'), before);
   run('migrate', dir, '--from', 'lucide', '--write'); const after = fs.readFileSync(file, 'utf8'); assert.match(after, /const Bot = component\(AgentIcon\)/); assert.match(after, /UnfoldHorizontalNope.*from "lucide-react"/s); assert.equal(after.slice(after.indexOf('const nav')), before.slice(before.indexOf('const nav')));
-  assert.match(fs.readFileSync(path.join(dir, 'Side.vue'), 'utf8'), /from 'montro\/vue'/); assert.match(run('migrate', dir, '--from', 'lucide', '--write'), /Changed 0 files/); fs.rmSync(dir, { recursive: true });
+  assert.match(fs.readFileSync(path.join(dir, 'Side.vue'), 'utf8'), /from '@tanziro\/montro\/vue'/); assert.match(run('migrate', dir, '--from', 'lucide', '--write'), /Changed 0 files/); fs.rmSync(dir, { recursive: true });
 });

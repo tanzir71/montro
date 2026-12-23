@@ -1,7 +1,7 @@
 {
   "repo": "tanzir71/montro",
   "site": "https://tanzir71.github.io/montro/",
-  "npm": false,
+  "npm": true,
   "figma": null,
   "measured": "2026-12-23"
 }
