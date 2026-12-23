@@ -207,14 +207,21 @@ export function bounds(subs) {
   return b;
 }
 
+const polyOf = (s) => { const p = [s.start]; let q = s.start; for (const g of s.segs) { if (g[0] === 'L') p.push([g[1], g[2]]); else for (let i = 1; i <= 8; i++) p.push(at(q, g, i / 8)); q = g[0] === 'L' ? [g[1], g[2]] : [g[5], g[6]]; } return p; };
+const area = (p) => p.reduce((a, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return a + x * v - u * y; }, 0) / 2;
+const inside = ([x, y], p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+// a point just inside a contour
+const probe = (p) => { const s2 = Math.sign(area(p)) || 1; let best = null; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .02) continue; const m = [(a[0] + b[0]) / 2 - ((b[1] - a[1]) / l) * .004 * s2, (a[1] + b[1]) / 2 + ((b[0] - a[0]) / l) * .004 * s2]; if (inside(m, p)) { if (!best || l > best[1]) best = [m, l]; } } return best && best[0]; };
 // Give nested contours alternating directions so the shape reads the same under nonzero and evenodd fill rules (icon fonts need nonzero).
 export function orient(subs) {
-  const poly = subs.map((s) => { const p = [s.start]; let q = s.start; for (const g of s.segs) { if (g[0] === 'L') p.push([g[1], g[2]]); else for (let i = 1; i <= 8; i++) p.push(at(q, g, i / 8)); q = g[0] === 'L' ? [g[1], g[2]] : [g[5], g[6]]; } return p; });
-  const area = (p) => p.reduce((a, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return a + x * v - u * y; }, 0) / 2;
-  const inside = ([x, y], p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
-  // a point just inside contour i
-  const probe = (p) => { const s2 = Math.sign(area(p)) || 1; let best = null; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .02) continue; const m = [(a[0] + b[0]) / 2 - ((b[1] - a[1]) / l) * .004 * s2, (a[1] + b[1]) / 2 + ((b[0] - a[0]) / l) * .004 * s2]; if (inside(m, p)) { if (!best || l > best[1]) best = [m, l]; } } return best && best[0]; };
-  return subs.map((s, i) => { const A = area(poly[i]); if (Math.abs(A) < .012) return null; const q = probe(poly[i]); if (!q) return null; let d = 0; for (let j = 0; j < poly.length; j++) if (j !== i && inside(q, poly[j])) d++; const want = d % 2 ? -1 : 1; return Math.sign(A) === want ? s : reverse(s); }).filter(Boolean);
+  const poly = subs.map(polyOf), size = poly.map((p) => Math.abs(area(p)));
+  // Only a larger contour can hold this one. Without that test, a cut that touches the edge right at the probe turns its own body into a hole, and the cut fills in.
+  return subs.map((s, i) => { const A = area(poly[i]); if (size[i] < .012) return null; const q = probe(poly[i]); if (!q) return null; let d = 0; for (let j = 0; j < poly.length; j++) if (size[j] > size[i] && inside(q, poly[j])) d++; const want = d % 2 ? -1 : 1; return Math.sign(A) === want ? s : reverse(s); }).filter(Boolean);
+}
+/** How deep the paint piles up under the nonzero rule. More than 1 means that a cut lies in the same direction as its body and is filled in. */
+export function pileUp(subs) {
+  const poly = subs.map(polyOf); if (poly.length < 2) return 1;
+  return Math.max(...poly.map((p) => { const q = Math.abs(area(p)) < .012 ? null : probe(p); return q ? Math.abs(poly.reduce((w, o) => w + (inside(q, o) ? Math.sign(area(o)) : 0), 0)) : 0; }));
 }
 function reverse(s) {
   const pts = [s.start]; for (const g of s.segs) pts.push(g[0] === 'L' ? [g[1], g[2]] : [g[5], g[6]]);

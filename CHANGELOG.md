@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1
+
+- Fixed details that were filled in on 40 solid icons, such as the panes of `grid-2x2-check`, the parcel tape of `courier` and the line on `iv-bag`. It affects 25 icons in rounded corners and 38 in standard corners. Sharp corners and the other styles are unchanged.
+
 ## 0.2.0
 
 - **Diagrams.** 60 drawings of AI workflows in `@tanziro/montro/diagrams`: how work flows, what the model knows, how agents act, how models are made and run, how you stay in control, and moments such as an empty screen. Duotone and line, in three corner shapes, with an `accent` colour.

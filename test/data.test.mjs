@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { exportName, logoName } from '../scripts/names.mjs'; import { bounds, parsePath } from '../scripts/geometry.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+import { exportName, logoName } from '../scripts/names.mjs'; import { bounds, parsePath, pileUp } from '../scripts/geometry.mjs'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const { diagramName, pieceName } = await import('../scripts/names.mjs');
 const data = json('dist/icons.json'), logos = json('dist/logos.json'), names = new Set(data.icons.map((i) => i.name)), FAM = ['rounded', 'standard', 'sharp'], STY = ['line', 'duotone', 'twotone', 'bulk', 'solid'];
 
@@ -16,6 +16,12 @@ test('every style has every icon, with a drawing and a type', async () => {
 });
 test('no drawing leaves its canvas in any style', async () => {
   for (const f of FAM) for (const s of STY) for (const [name, layers] of Object.values(await import(`../dist/${f}/${s}.js`))) for (const [k, , d] of layers) { const b = bounds(parsePath(d)), w = k === 's' ? .75 : 0; assert.ok(Math.min(b[0], b[1]) - w > -.6 && Math.max(b[2], b[3]) + w < 24.6, `${name} in ${f}/${s} reaches ${b.map((x) => x.toFixed(1)).join(' ')}`); }
+});
+test('every cut in a filled drawing stays open', async () => {
+  const shut = [], look = (name, where, d) => { if (pileUp(parsePath(d)) > 1) shut.push(`${name} in ${where}`); };
+  for (const f of FAM) for (const s of ['bulk', 'solid']) for (const [name, layers] of Object.values(await import(`../dist/${f}/${s}.js`))) for (const [, , d] of layers) look(name, `${f}/${s}`, d);
+  for (const [name, layers] of Object.values(await import('../dist/pieces.js'))) for (const [, , d] of layers) look(name, 'pieces', d);
+  assert.deepEqual(shut, []);
 });
 test('old names lead to icons or logos that exist', () => {
   const slugs = new Set(logos.logos.map((l) => l.slug)); for (const [lib, m] of Object.entries(json('data/aliases.json'))) { if (lib === 'near') { for (const x of Object.values(m)) for (const to of Object.values(x)) assert.ok(names.has(to), to); continue; } for (const [from, to] of Object.entries(m)) assert.ok(names.has(to) || to.startsWith('held:') || slugs.has(to.replace('logo:', '')), `${lib} ${from} -> ${to}`); }
