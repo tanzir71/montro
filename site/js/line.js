@@ -1,0 +1,8 @@
+// Lines as points: reading a path, how far along it something is, and turning corners into curves.
+export const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Paths use only M, L and Z with absolute numbers. A track is its points and how far along each one is.
+export const points = (d) => d.match(/-?\d+(?:\.\d+)?/g).map(Number).reduce((a, v, i) => (i % 2 ? a.at(-1).push(v) : a.push([v]), a), []);
+export function track(p) { if (typeof p === 'string') p = points(p); const at = [0]; for (let k = 1; k < p.length; k++) at.push(at[k - 1] + gap(p[k], p[k - 1])); return { p, at, L: at.at(-1), loop: gap(p[0], p.at(-1)) < 1 }; }
+export const spot = ({ p, at, L, loop }, s) => { s = loop ? ((s % L) + L) % L : Math.max(0, Math.min(L, s)); let lo = 1, hi = at.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (at[m] < s) lo = m + 1; else hi = m; } const l = at[lo] - at[lo - 1] || 1, k = (s - at[lo - 1]) / l; return [p[lo - 1][0] + (p[lo][0] - p[lo - 1][0]) * k, p[lo - 1][1] + (p[lo][1] - p[lo - 1][1]) * k]; };
+/** Turns corners into curves: steps along the line, then the average of what is near. r is how far a curve reaches. */
+export const soft = (p, r = 8) => { const t = track(p), n = Math.max(2, Math.round(t.L / 2)), k = Math.max(1, Math.round(r / 2)); let q = many(n + 1, (i) => spot({ ...t, loop: false }, (i / n) * t.L)); for (let go = 0; go < 2; go++) q = q.map((_, i) => { const m = t.loop ? k : Math.min(k, i, n - i); let x = 0, y = 0; for (let j = -m; j <= m; j++) { const v = q[t.loop ? (i + j + n) % n : i + j]; x += v[0]; y += v[1]; } return [x / (2 * m + 1), y / (2 * m + 1)]; }); if (t.loop) q[n] = [...q[0]]; return q; };

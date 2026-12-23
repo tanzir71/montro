@@ -86,6 +86,6 @@ npx @tanziro/montro migrate ./src --from lucide
 
 ## Licence
 
-Icons and code are [MIT](LICENSE). The logos belong to their owners and are not covered by it.
+Icons and code are [MIT](LICENSE). The logos belong to their owners and are not covered by it. The example maps on the site are made from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, under the ODbL.
 
 Montro (মন্ত্র) is Bangla for a spell. By [Tanzir Rahman](https://tanziro.com). To help, read [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -13,7 +13,10 @@ Read `HANDOVER.md` first if it is here. It has the plan, the API and the checks 
 - Diagrams use the icon line and grammar: an arrow is work moving, dashes are waiting or not real yet, a solid dot is attention, a small square is a token, and one accent marks where the work is now. Build them from Montro icons where you can.
 - Pieces are seen straight from above and face up. Give each part a height, and let the build make the edges and shadows. `C` is the colour people can change, so use it on the part that carries the identity.
 - Pieces stay general. A new one should make sense on an empty dot canvas, not only on a street map.
-- The example canvases live in `site/js/scene.js`. They are invented places. Do not draw a real one. Colour means attention there: everything is `quiet` except the piece that is followed and one `hot` piece that needs someone. Keep them calm: the same margins and gaps, things in rows, a few movers, labels only on those two.
+- The example canvases live in `site/js/scene.js`, what lies under them in `site/ground.mjs`. The city, the port and the farm are real maps from OpenStreetMap. `node scripts/maps.mjs` fetches and simplifies them. Every page that shows one must credit "© OpenStreetMap contributors". The traffic on them is made up, so never use a real person, company or vehicle number.
+- They should look like a real tool, not a picture of one. Pieces are small and the scale never changes. Lines on top are fine dots or hairlines, never over 1 px, and routes are curves. No brackets, no thick outlines, no random decoration. A floor is a little untidy, never perfect rows.
+- Things move at their real speed: they slow for corners, stop, wait and turn. Every trip fits one timetable per board, so check that nothing drives through anything else.
+- Colour means attention there: everything is `quiet` except the piece that is followed and one `hot` piece that needs someone. Labels only on those two.
 
 ## Drawing rules
 - 24 grid, 1.5 stroke, 2 px safe edge. Circle radius 9.25, square 18 with corner 4, page 15 by 18.5 with corner 3.
