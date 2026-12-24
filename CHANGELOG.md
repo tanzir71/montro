@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.3
+
+- Evened out the `tree` and `bush` pieces, so their two sides match more closely.
+- 0.2.2 was released on GitHub only. On npm, this version also brings its changes.
+
 ## 0.2.2
 
 - Redrew the `tree`, `bush` and `campfire` pieces. The first two have layered leaves instead of shiny balls, the fire has flat stones, logs and flames.
