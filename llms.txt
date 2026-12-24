@@ -1,0 +1,602 @@
+# Montro
+
+> 8,548 open source icons in 15 styles, with AI and tech stacks first, plus 713 official tech logos, 60 diagrams of AI workflows and 179 coloured 3D objects seen from above. React, Vue, Svelte, web component and plain SVG.
+
+Install: npm i @tanziro/montro
+
+## Rules
+
+- An icon called context-window is exported as ContextWindowIcon. A local version called bold_bn is BoldIcon_bn. The logo claude is ClaudeLogo, and a logo that starts with a digit gets an N in front.
+- Import the drawing, then pass it to the component:
+  import { Icon } from '@tanziro/montro/react'
+  import { ContextWindowIcon } from '@tanziro/montro/line'
+  <Icon icon={ContextWindowIcon} size={20} />
+- Vue uses @tanziro/montro/vue, Svelte uses @tanziro/montro/svelte. For plain HTML or a string, use toSvg from @tanziro/montro/svg.
+- Styles: @tanziro/montro/line, @tanziro/montro/duotone, @tanziro/montro/twotone, @tanziro/montro/bulk, @tanziro/montro/solid. Other corners: @tanziro/montro/standard/line, @tanziro/montro/sharp/line, and so on. Names are the same in all of them.
+- Logos come from @tanziro/montro/logos and use the Logo component. Never recolour part of a logo or draw over it.
+- Diagrams: import { RagDiagram } from '@tanziro/montro/diagrams', then <Icon icon={RagDiagram} accent="#3b4bd8" />. They are 96 pixels wide. Use them to explain a workflow, never as a small icon.
+- Pieces: import { AgentPiece } from '@tanziro/montro/pieces', then <Icon icon={AgentPiece} size={56} heading={90} color="#35a79e" />. Use them on canvases, floor plans and maps, from 20 pixels up. On MapLibre or Mapbox, use addPieces from '@tanziro/montro/map'.
+- Give an icon a label only when it stands alone, for example in a button with no text.
+- For right-to-left pages, import @tanziro/montro/rtl.css once.
+
+## Choosing
+
+- Do not guess a name. Look below, search https://tanzir71.github.io/montro/icons.json, or run: npx @tanziro/montro find "what the icon should say"
+- agent is a person-like worker. model is the thing that predicts. generate is one press that makes something. Do not use generate as a general AI badge.
+- To copy one drawn icon into a project without installing anything: npx shadcn@latest add https://tanzir71.github.io/montro/r/agent.json (swap agent for the name)
+- Names from Lucide, Phosphor, Remix Icon, Hugeicons and Tabler are listed under aliases in icons.json. To move a project over: npx @tanziro/montro migrate ./src --from lucide
+
+## AI icons
+
+### AI actions
+
+- accept-change: Keep an AI edit
+- ai-credits: Usage credits or balance
+- app-builder: Build an app from a description
+- artifact: A document or app made in the chat
+- ask-ai: Ask the assistant a question
+- ask-anything: A single box to ask or command
+- auto-enhance: Improve this automatically
+- auto-mode: Let the system choose settings by itself
+- autocomplete: Inline suggestion ahead of the cursor
+- brainstorm: Come up with ideas
+- branch-chat: Fork a conversation from here
+- canvas-ai: Chat beside a working surface
+- change-tone: Change the tone of voice
+- compare-answers: Put two answers side by side
+- draft: Write a first draft
+- expand-text: Make the text longer
+- explain: Explain this code or text
+- fix-grammar: Correct spelling and grammar
+- generate: Create something new from a prompt
+- magic-erase: Remove an object from a picture
+- magic-select: Select an object automatically
+- model-picker: Choose which model answers
+- quick-action: One-tap shortcut
+- regenerate: Get another version of the answer
+- reject-change: Discard an AI edit
+- rewrite: Rewrite the selected text
+- shorten-text: Make the text shorter
+- suggestion: A tip or proposed next step
+- summarize: Shorten a long text to its main points
+- translate-ai: Translate with AI
+- wand: A magic tool, or any one-tap AI helper
+- wand-line: Lighter wand for tight spaces
+
+### Agents
+
+- agent: An AI agent or assistant
+- agent-cast: An agent at work right now
+- agent-identity: Who this agent is and what it may do
+- agent-inbox: Things agents need you to look at
+- agent-loop: Runs again until the goal is met
+- agent-output: What an agent produced
+- agent-protocol: Two agents talking to each other
+- autonomy-level: How much an agent may do without asking
+- autopilot: Hands-off, fully automatic
+- background-agent: Keeps working while you do something else
+- checkpoint: A saved state to return to
+- copilot-mode: Person and agent working together
+- delegate: Give a task to an agent
+- fan-in: Many results joined into one
+- fan-out: One task split into many
+- handoff: One agent hands work to another
+- multi-agent: A team of agents
+- orchestrator: The agent that directs the others
+- persona: The character or role an assistant plays
+- plan: The steps an agent intends to take
+- plan-mode: Plan first, change nothing yet
+- rewind: Go back to an earlier state
+- scheduled-agent: Runs at a set time
+- sequential: Steps that run one after another
+- steer: Change direction while it is running
+- sub-agent: An agent started by another agent
+- swarm: Many small agents working in parallel
+- task-queue: Tasks waiting to run
+- trigger: The event that starts an automation
+- workflow: An automation made of connected steps
+- worktree: Work on a separate copy in parallel
+
+### Tools and connections
+
+- api-call: A request to an API
+- browser-use: The agent controls a browser
+- code-execution: Run code and return the result
+- computer-use: The agent controls a computer
+- connector: A link to an outside app
+- file-access: Read and write files
+- function-schema: The shape of a tool’s inputs
+- hook: Code that runs at a set moment
+- mcp-client: Uses tools and data over MCP
+- mcp-server: Offers tools and data over MCP
+- parallel-tools: Several tool calls at once
+- plugin: An add-on that extends the product
+- sandbox: A safe, isolated place to run things
+- skill: Written know-how an agent can load
+- skill-pack: Several skills bundled together
+- structured-output: Free text turned into fixed fields
+- tool-call: The model calls a tool or function
+- tool-permission: Allow or deny a tool
+- tool-result: The answer a tool sends back
+- tools: The set of tools an agent has
+- web-fetch: Read a page from the web
+- web-search: Search the web for an answer
+- webhook-call: A message sent when something happens
+
+### Context and prompting
+
+- attach-context: Add a file or source to the chat
+- cache-hit: Found in the cache, so it was fast
+- compaction: Shrink a long context into a short one
+- context-engineering: Choose what goes in and what stays out
+- context-full: No room left in the context
+- context-usage: How full the context is
+- context-window: How much the model can hold at once
+- few-shot: A few worked examples in the prompt
+- instructions-file: A rules file such as CLAUDE.md or AGENTS.md
+- memory-long: What it remembers between sessions
+- memory-recall: Bring back something remembered
+- memory-short: Notes kept for this session only
+- mention: Refer to a person, file or tool
+- prompt: What you type to the model
+- prompt-cache: Reuse a prompt already processed
+- prompt-library: Saved prompts to reuse
+- prompt-template: A prompt with blanks to fill
+- slash-command: Type a slash to run a command
+- system-prompt: Standing instructions above the chat
+- token: The pieces a model reads and writes
+- token-cost: What the tokens cost
+- token-count: How many tokens were used
+- user-prompt: A message from the person
+
+### Retrieval and data
+
+- chunk-overlap: Pieces that share an edge
+- chunking: Split a document into pieces
+- citation: Where an answer came from
+- data-labeling: Tag examples for training
+- data-pipeline: Data moving from step to step
+- dataset: A set of examples or rows
+- document-parsing: Read the layout of a document
+- embedding: Text placed as a point in space
+- hybrid-search: Keywords and meaning together
+- ingestion: Bring documents into the system
+- knowledge-base: The library an assistant reads from
+- knowledge-graph: Facts linked to each other
+- rag: Look things up, then answer
+- rerank: Put the best matches first
+- semantic-search: Search by meaning
+- similarity: How alike two things are
+- synthetic-data: Data made by a model
+- vector: A direction with a length
+- vector-database: Stores embeddings for similarity search
+- vector-search: Find the nearest matches
+
+### Models and training
+
+- attention: Which inputs matter most
+- compute: Graphics card or other AI hardware
+- epoch: One full pass over the data
+- experts: Only some parts of the model wake up
+- fine-tuning: Train a model a little more on your data
+- gpu-cluster: Many machines training together
+- learning-rate: How big each training step is
+- lora: A thin adapter added to a model
+- loss-curve: Training error falling over time
+- model: An AI model
+- model-card: Facts and limits of a model
+- model-merge: Two models combined
+- model-open: Open-weight model
+- model-registry: Where models and versions are kept
+- model-small: A small or distilled model
+- neural-network: Connected layers of nodes
+- parameters: The size of a model
+- preference: People choose the better answer
+- pretraining: First training on a huge corpus
+- processor: A processor or main compute part
+- quantization: Fewer bits, smaller model
+- reinforcement: Learn from reward and penalty
+- transformer: The architecture behind most language models
+- weights: The trained layers of a model
+
+### Inference and runtime
+
+- ai-gateway: One door to many models
+- batch: Many requests in one job
+- cold-start: Waking up after being idle
+- effort-high: Think hard
+- effort-low: Think a little
+- effort-medium: Think a fair amount
+- fallback: Use a backup when the first one fails
+- inference: The model producing output
+- latency: The delay before a response
+- local-model: Runs on your own computer
+- model-routing: Send each request to the right model
+- on-device: Runs on the phone itself
+- rate-limit: Too many requests, slow down
+- speculative: Guess ahead, then confirm
+- stop-sequence: The text that ends the answer
+- streaming: Words arriving as they are written
+- temperature: How random the answers are
+- throughput: How many tokens per second
+- time-to-first-token: How long before the first word
+- token-limit: The most it may write
+- top-p: Cut off the unlikely words
+
+### Reasoning
+
+- chain-of-thought: Reasoning step by step
+- confidence: How sure it is
+- decision: Choose between options
+- deep-research: A long, sourced investigation
+- extended-thinking: Longer, deeper reasoning
+- hypothesis: An idea to test
+- reflection: Check its own work
+- search-tree: Explore several paths
+- thinking: The model is reasoning
+- thought: One idea on the way
+- world-model: A model that simulates a world
+
+### Trust and quality
+
+- ai-label: Made or changed with AI
+- ai-observability: Watch AI in production
+- alignment-ai: Goals that match what people want
+- answer-feedback: Rate an answer
+- approval-gate: Stops until someone approves
+- audit-log: A record of who did what
+- benchmark: Compare against a standard score
+- bias: The scales are tipped
+- evals: Measure how good the output is
+- explainability: See why it decided that
+- grounded: Backed by a real source
+- guardrail-input: Check what goes in
+- guardrail-output: Check what comes out
+- guardrails: Keep it within safe limits
+- hallucination: A confident answer that is not true
+- human-in-the-loop: A person reviews before it continues
+- jailbreak: Tricked into breaking its rules
+- kill-switch: Stop everything now
+- privacy: Personal data kept safe
+- prompt-injection: Hidden instructions in outside text
+- red-team: Attack your own system to find gaps
+- redaction: Hide private details
+- test-case: One example with an expected result
+- trace: Every step of a run, on a timeline
+- watermark: A hidden mark that shows origin
+
+### Generative media
+
+- avatar: A digital presenter
+- diffusion: A picture forming out of noise
+- image-mask: The area to change or protect
+- image-to-image: A new picture from an old one
+- image-to-video: Bring a picture to life
+- inpainting: Repaint part of a picture
+- lip-sync: Match lips to speech
+- multimodal: Text, image and sound together
+- music-gen: Music from a prompt
+- object-detection: Find and box objects
+- outpainting: Extend a picture past its edges
+- reference-image: A picture to follow
+- remove-background: Cut out the subject
+- seed: The number that makes a result repeatable
+- sound-effects: Sounds from a prompt
+- speech-to-text: Turn speech into text
+- style-transfer: Apply one look to another picture
+- text-to-3d: A 3D object from words
+- text-to-image: A picture from words
+- text-to-speech: Read text aloud
+- upscale: More detail, higher resolution
+- variations: Several versions of one idea
+- video-gen: Video from a prompt
+- vision: Understand what is in a picture
+- voice-clone: Copy a voice
+- voice-mode: Talk with the assistant
+
+## Everything else
+
+### Code
+
+api, asterisk, backend, binary, braces, brackets, breakpoint, bug, build, code, code-review, code-slash, command, component, cron, debug, deploy, diff, environment, frontend, fullstack, function, hash, json, lambda, library-code, log, option-key, package, package-open, parentheses, playground, puzzle, regex, return-key, shift-key, snippet, stack, terminal, terminal-window, test-tube, variable, version, webhook
+
+### Git and versions
+
+changelog, conflict, contribution, git-branch, git-cherry-pick, git-commit, git-compare, git-fork, git-graph, git-merge, git-pull-request, git-pull-request-closed, git-pull-request-draft, git-rebase, git-stash, git-tag, release, repository
+
+### Databases
+
+backup, connection-pool, data-lake, data-warehouse, database, foreign-key, index, key-value, migration, primary-key, query, replica, row-level-security, schema, sharding, sql, table, table-column, table-row, time-series, transaction
+
+### Cloud and infrastructure
+
+autoscale, bucket, cdn, cloud, cluster, container, container-stack, dns, edge-function, firewall, hard-drive, incident, infrastructure-as-code, load, load-balancer, monitoring, network, pipeline, pod, proxy, region, secret, server, server-rack, serverless, uptime, vault, volume-storage, vpn
+
+### Security
+
+cctv, face-id, incognito, lock, lock-open, padlock-key, passkey, password, shield, shield-half, siren, skull, spy, two-factor, virus
+
+### Interface
+
+accessibility, alert, archive, backspace, badge, ban, barcode, bell, bell-ringing, bell-snooze, beta-badge, bolt, bomb, bookmark, boxes, broom, call-bell, caps-lock, check, check-double, checkbox, checkbox-partial, cigarette, cigarette-off, clipboard, command-palette, confetti, copy, crosshair, crown, cursor, cursor-click, cursor-hand, cursor-text, devices, drag-drop, escape-key, exclamation, eye, eye-closed, filter, filter-lines, fingerprint, flag, focus, gift, grid-dots, grip-horizontal, grip-vertical, hand-grab, heart, help, history, home, inbox, infinity, info, input-field, key, lasso, layers, link, link-broken, loader, locate, locate-fixed, magnet, maximize, menu, menu-short, minimize, minus, more-horizontal, more-vertical, new-badge, notification-dot, one-time-code, paste, pen, pencil, percent, pin, placeholder, plus, power, progress, qr-code, question, queue, radio-on, recycle, replace, resize-handle, save, scan, scissors, search, settings, share, share-up, shortcut, slash, slice, sliders-horizontal, sliders-vertical, sort-ascending, sort-descending, space-key, spinner, square-pencil, star, star-half, sticker, tab-key, tag, tags, target, text-edit, toggle-off, toggle-on, trash, vibrate, wand-select, warning, x, zoom-in, zoom-out
+
+### Arrows
+
+arrow-curve-left, arrow-curve-right, arrow-down, arrow-down-from-line, arrow-down-left, arrow-down-right, arrow-down-to-line, arrow-fat-down, arrow-fat-left, arrow-fat-line-down, arrow-fat-line-left, arrow-fat-line-right, arrow-fat-line-up, arrow-fat-right, arrow-fat-up, arrow-left, arrow-left-from-line, arrow-left-right, arrow-left-to-line, arrow-right, arrow-right-from-line, arrow-right-to-line, arrow-up, arrow-up-down, arrow-up-from-line, arrow-up-left, arrow-up-right, arrow-up-to-line, arrows-horizontal, arrows-in, arrows-vertical, caret-down, caret-left, caret-right, caret-up, chevron-down, chevron-first, chevron-last, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-down-up, chevrons-left, chevrons-left-right, chevrons-right, chevrons-up, chevrons-up-down, collapse, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, download, expand, export, external-link, fold-horizontal, fold-vertical, forward, fullscreen, fullscreen-exit, import, iteration, login, logout, merge, move, move-diagonal, redo, refresh, repeat, repeat-once, reply, reply-all, rotate-left, rotate-right, route, shuffle, split, trending-down, trending-up, u-turn-down-left, u-turn-down-right, u-turn-left-down, u-turn-left-up, u-turn-right-down, u-turn-right-up, undo, unfold-horizontal, unfold-vertical, upload
+
+### Layout
+
+align-bottom, align-center-horizontal, align-center-vertical, align-left, align-right, align-top, aspect-ratio, axis-3d, blend, border-all, border-bottom, border-horizontal, border-inner, border-left, border-none, border-outer, border-right, border-top, border-vertical, bounding-box, bring-forward, bring-to-front, browser, browser-tabs, columns-2, columns-3, columns-4, compass-tool, corner-radius, crop, dialog, distribute-horizontal, distribute-vertical, fit-screen, frame, gallery-horizontal, gallery-thumbnails, gallery-vertical, gradient, grid-2x2, grid-3x3, insert-column, insert-row, join-bevel, join-miter, join-round, layout, layout-bento, layout-dashboard, layout-grid, layout-kanban, layout-list, layout-masonry, layout-split, line-segment, line-style, line-thickness, margin, opacity, padding, panel-bottom, panel-bottom-close, panel-bottom-open, panel-top, panel-top-close, panel-top-open, panels, picture-in-picture, resize, responsive, rotate-3d, rows-2, rows-3, rows-4, ruler, ruler-pencil, scribble, send-backward, send-to-back, separator-horizontal, separator-vertical, sidebar-left, sidebar-left-close, sidebar-left-open, sidebar-right, sidebar-right-close, sidebar-right-open, slideshow, square-half, stretch-horizontal, stretch-vertical, stroke-center, stroke-inside, stroke-outside, vector-polygon, vector-square, waypoints, window-restore
+
+### Text and editing
+
+article, bezier, bold, clear-format, color-picker, drop-cap, eraser, font-decrease, font-increase, footnote, heading, heading-1, heading-2, heading-3, heading-4, heading-5, heading-6, highlighter, indent-decrease, indent-increase, italic, kerning, letter-case, letter-spacing, line-height, list, list-checks, list-dashes, list-ordered, list-tree, lowercase, notepad, numbers, paint-brush, paint-bucket, paint-roller, palette, paragraph, pen-tool, quote, signature, small-caps, sort-1-9, sort-9-1, sort-a-z, sort-z-a, spell-check, stamp, strikethrough, subscript, superscript, swatches, table-merge, table-of-contents, table-split, text, text-align-center, text-align-justify, text-align-left, text-align-right, text-color, text-columns, text-size, text-wrap, translate, type, underline, uppercase, whole-word
+
+### Files and folders
+
+address-book, book, book-open, certificate, envelope-letter, file, file-audio, file-cloud, file-csv, file-dashed, file-diff, file-docx, file-image, file-key, file-markdown, file-pdf, file-scan, file-spreadsheet, file-svg, file-terminal, file-text, file-video, file-zip, files, folder, folder-code, folder-dashed, folder-git, folder-image, folder-open, folder-tree, folder-zip, folders, form, message-dashed, newspaper, note, notebook, paperclip, presentation, print, receipt, scroll, sticky-notes
+
+### Communication
+
+broadcast, comment-thread, contact, headset, mail, mail-forward, mail-open, mail-reply, mailbox, meeting, megaphone, message, message-round, message-text, message-typing, messages, phone, phone-call, phone-hangup, phone-incoming, phone-missed, phone-outgoing, poll, rss, send, speech, video-call, voicemail
+
+### People
+
+baby, baby-carriage, chef, courier, cycling, doctor, gender-female, gender-intersex, gender-male, gender-neutral, gender-nonbinary, gender-transgender, handshake, hiking, id-badge, id-card, org-chart, person, person-arms-spread, person-cane, person-sitting, police-officer, run, security-guard, snowboarding, student, teacher, user, user-circle, user-focus, user-ghutra, user-hijab, user-list, user-square, user-switch, user-turban, users, users-four, users-three, waiter, walk, worker
+
+### Time and planning
+
+alarm, calendar, calendar-clock, calendar-days, calendar-range, calendars, clock, clock-fast, clock-forward, countdown, gantt, hourglass, kanban, milestone, stopwatch, sunrise, sunset, timer, watch
+
+### Audio and video
+
+airplay, album, aperture, audio-wave, boom-box, camcorder, camera, camera-rotate, cassette, cast, clapperboard, closed-captions, disc, drum, earbuds, ease-in, ease-in-out, ease-linear, ease-out, eject, equalizer, exposure, fast-forward, film, film-reel, filter-circle, flash-off, flip-horizontal, flip-vertical, gif, guitar, hd, headphones, image, image-broken, images, keyframe, keyframes, live, metronome, microphone, microphone-stage, music, music-note, music-notes, panorama, pause, photo-booth, piano, play, play-pause, playlist, podcast, presentation-chart, projector-screen, radio, record, rewind-media, satellite-dish, screen-share, seek-back-10, seek-back-15, seek-back-30, seek-back-5, seek-forward-10, seek-forward-15, seek-forward-30, seek-forward-5, skip-back, skip-forward, speaker, spotlight, step-back, step-forward, stop, subtitles, tripod, trumpet, uhd, video, vinyl-player, violin, volume-high, volume-low, volume-mute, wave-sawtooth, wave-sine, wave-square, wave-triangle, waveform
+
+### Devices
+
+airplane-mode, antenna, battery-alert, battery-charging, battery-empty, battery-full, battery-low, battery-medium, battery-plus, battery-vertical-empty, battery-vertical-full, battery-vertical-low, battery-vertical-medium, bluetooth, cable, car-battery, circuit-board, computer-tower, desktop, desktop-tower, dial-pad, display-port, drone, ethernet-port, gamepad, hdmi-port, hotspot, joystick, keyboard, laptop, monitor, mouse, mouse-left-click, mouse-right-click, mouse-scroll, network-3g, network-4g, network-5g, nfc, outlet, plug, printer-3d, projector, ram, remote-control, robot-arm, robot-vacuum, router-device, satellite, screen-rotation, sd-card, shredder, signal, signal-high, signal-low, signal-medium, signal-none, sim-card, smart-speaker, smartphone, tablet, trackpad, tv, tv-retro, usb, usb-c-port, vr-headset, webcam, wifi, wifi-low, wifi-medium
+
+### Business and finance
+
+atm, baht, ballot, bank, banknote, barter, bitcoin, briefcase, calculator, candlestick-up, cash-stack, cashback, cent, coin, coins, commission, contract, crowdfunding, dollar, dong, ethereum, euro, exchange, franc, funnel-sales, gavel, gift-card, growth, idea-pitch, insurance, invoice, lari, lira, loan, loyalty-card, manat, money-bag, money-receive, money-send, naira, payroll, peso, piggy-bank, pound, quote-price, rank, ruble, rupee, safe, scale, shekel, startup, stock-exchange, strategy, subscription, swot, taka, tax, tenge, treasure-chest, wallet, won, yen
+
+### Charts
+
+analytics, chart-area, chart-bar, chart-bar-axis, chart-bar-horizontal, chart-bell-curve, chart-bubble, chart-candlestick, chart-combined, chart-decreasing, chart-donut, chart-funnel, chart-histogram, chart-increasing, chart-line, chart-network, chart-pie, chart-polar, chart-quadrant, chart-radar, chart-sankey, chart-scatter, chart-spline, chart-stacked, gauge, pulse, report
+
+### Shopping
+
+bag, bag-shopping, barcode-scan, basket, box, cart, cash-register, checkout, conveyor, coupon, credit-card, delivery, forklift, hanger, package-tracking, pallet, parcel-return, payment-terminal, price-tag-percent, sale, scratch-card, store, ticket, tickets, tip-jar, trolley, warehouse
+
+### Maps and places
+
+anchor, backpack, barrier, beach, binoculars, campfire, compass, earth, flag-banner, flag-checkered, flag-pennant, globe, globe-stand, lifebuoy, location-arrow, luggage, map, map-pin, map-pin-area, navigation, passport, road, signpost, tent, traffic-cone, traffic-light, umbrella
+
+### Transport
+
+ambulance, baggage-claim, bicycle, bulldozer, bus, bus-stop, cable-car, canoe, car, car-crash, car-side, caravan, charging-station, cng, concrete-mixer, control-tower, delivery-bike, delivery-robot, dump-truck, engine, escalator-down, escalator-up, ferry, fire-truck, fishing-boat, fuel, garage, garbage-truck, gas-can, harvester, headlights, helicopter, hot-air-balloon, key-car, kick-scooter, launch-boat, light-aircraft, minibus, motorbike, parachute, parking, parking-meter, pickup, plane, plane-landing, plane-takeoff, police-car, river-boat, road-roller, road-sign, sailboat, scooter, seat, seatbelt, segway, semi-truck, ship, ship-wheel, speedboat, steering-wheel, street-sweeper, submarine, suitcase, tanker, taxi, tire, tow-truck, tractor, train, train-fast, train-track, tram, truck, van, warehouse-robot
+
+### Buildings
+
+apartment, apartment-key, barn, birdhouse, blueprint, brick-wall, bricks, bridge, building, buildings, castle, church, crane, dome, door, door-open, elevator, excavator, factory, fence, gate, hard-hat, hospital, hotel, house, lighthouse, monument, mosque, park-bench, picnic-table, school, stadium, stairs, synagogue, temple, toilet, tombstone, well, windmill
+
+### Home and furniture
+
+air-conditioner, air-vent, anvil, armchair, axe, bathtub, bed, blender, blinds, bookshelf, bucket-water, candle, chair, clothes-line, curtain, desk, drawer, drill, fan, faucet, fire-extinguisher, fireplace, flashlight, fork, hair-dryer, hammer, heater, iron, jar, keyhole, knife, ladder, lamp, lamp-ceiling, lamp-desk, lamp-floor, lightbulb, lockers, microwave, mirror, mop, needle, nut, office-chair, oven, pickaxe, picture-frame, pipe, plant-pot, pliers, plunger, pocket-knife, power-strip, refrigerator, rice-cooker, rug, saw, screw, screwdriver, shovel, shower, sink, smoke-detector, soap, soap-dispenser, sofa, spool, spoon, spray-bottle, spray-can, stool, tape-measure, toaster, toilet-paper, toolbox, toothbrush, towel, trash-bin, trowel, vacuum, vase, wall-clock, wardrobe, washing-machine, window, wrench, yarn
+
+### Food and drink
+
+acorn, apple, avocado, bacon, banana, bean, beer, bottle, bread, broccoli, burger, cake, cake-slice, candy, candy-cane, carrot, champagne, cheers, cheese, chef-hat, cherry, chocolate-bar, citrus-slice, coconut, coffee, coffee-bean, coffee-to-go, cookie, cooking-pot, corn, croissant, cupcake, donut, drumstick, egg, eggplant, fish-food, fried-egg, fries, frying-pan, glass-water, grapes, grill, honey, hot-dog, ice-cream, juice, kettle, lemon, lollipop, mango, martini, meat, milk, mushroom, noodles, onigiri, onion, orange, pancakes, pepper, pineapple, pizza, popcorn, popsicle, pretzel, rice, salad, sandwich, shrimp, soda-can, soda-cup, soup, sundae, sushi, taco, tea, tea-bag, tea-stall, tiffin, tomato, utensils, watermelon, wheat, wine
+
+### Weather
+
+cloud-drizzle, cloud-fog, cloud-hail, cloud-lightning, cloud-moon, cloud-moon-rain, cloud-rain, cloud-rain-heavy, cloud-snow, cloud-sun, cloud-sun-rain, cloud-wind, comet, cyclone, droplet, droplets, earthquake, eclipse, flood, haze, humidity, moon, moon-stars, moonrise, orbit, rainbow, saturn, shooting-star, snowflake, sun, sun-cloud-lightning, sun-dim, sun-moon, temperature-high, temperature-low, thermometer, tornado, umbrella-rain, wave, wind
+
+### Nature
+
+alien, astronaut, cactus, clover, fire, fishing-hook, fishing-rod, flower, galaxy, island, leaf, meteor, mountain, palm, pine, planet, shell, shrub, sprout, telescope, tree, trees, tulip, ufo, volcano, water-lily, waves
+
+### Animals
+
+bee, bird, bone, butterfly, cat, cow, dog, duck, elephant, feather, fish, goat, horse, paw, rabbit, snail, snake, spider, tiger, turtle
+
+### Health
+
+ambulance-light, ampoule, asclepius, bandage, blood, blood-pressure, brain, breathing, crutch, dna, ear, eye-drops, first-aid, foot, footprints, heart-pulse, hospital-bed, inhaler, iv-bag, kidney, lips, liver, lungs, mask, medical-file, medical-mask, meditation, microscope, nose, pill, pill-bottle, pills, pregnancy, prescription, ribbon, sleep, stethoscope, stomach, syringe, thermometer-hot, tooth, weight-scale, wheelchair, x-ray
+
+### Education and science
+
+abacus, apple-book, atom, blackboard, chemistry, crayon, exam, flask, flask-round, geometry, globe-hemisphere, graduation-cap, idea-lab, language, lecture, lens-concave, lens-convex, library, magnifier-document, microbe, physics, prism, quiz, school-bus, weight, whiteboard
+
+### Sports and fitness
+
+archery, badminton, baseball, basketball, billiards, bowling, bowling-ball, boxing, carrom, climbing, court, cricket, dart, football, football-american, goal, golf, gym, hockey, ice-skate, kabaddi, karate, kettlebell, medal, podium, racquet, roller-coaster, shuttlecock, skateboard, skiing, stopwatch-run, surfing, swimming, table-tennis, tennis, treadmill, trophy, volleyball, whistle, yoga-mat
+
+### Games and fun
+
+arcade, balloon, beach-ball, building-block, carousel, chess-king, chess-knight, chess-pawn, chess-rook, club, crystal-ball, diamond-suit, dice, dice-1, dice-2, dice-3, dice-4, dice-6, disco-ball, ferris-wheel, ghost, kite, magic-hat, magic-lamp, origami, pinwheel, playing-cards, poker-chip, potion, puzzle-cube, spade, spellbook, sword, swords, teddy, theater, tic-tac-toe
+
+### Shapes
+
+blob, capsule, circle, circle-dashed, circle-dot, circle-half, cone, cube, cylinder, diamond, exclude, gem, hexagon, intersect, octagon, oval, parallelogram, pentagon, pyramid, rectangle-horizontal, rectangle-vertical, sphere, spiral, square, square-dashed, square-rounded, subtract, torus, trapezoid, triangle, triangle-right, union
+
+### Math and symbols
+
+alpha, ampersand, angle, approx, beta, copyleft, copyright, creative-commons, currency, delta, divide, element-of, empty-set, equals, function-graph, greater-equal, greater-than, integral, less-equal, less-than, matrix, multiply, not-element-of, not-equal, omega, open-source, phi, pi-symbol, plus-minus, radical, registered, section-sign, set-intersection, set-union, sigma, square-root, subset, superset, tally-1, tally-2, tally-3, tally-4, tally-5, tilde, trademark
+
+### Hands and gestures
+
+biceps, hand, hand-arrow-down, hand-arrow-up, hand-coins, hand-fist, hand-heart, hand-offer, hand-ok, hand-peace, hand-pointing, hand-wave, hands-clapping, hands-pray, point-up, swipe-left, swipe-right, tap, thumbs-down, thumbs-up
+
+### Faces and moods
+
+angry, cool-face, cry, face-annoyed, face-blank, face-dizzy, face-expressionless, face-nervous, frown, laugh, love-face, meh, sleepy-face, smile, smile-plus, surprised, wink
+
+### Clothing
+
+abaya, beanie, belt, boot, bow-tie, cap, cowboy-hat, dress, glasses, gloves, hat-top, high-heel, hoodie, jacket, kurta, necklace, pants, ring, salwar-kameez, saree, scarf, shirt, shoe, sock, songkok, sunglasses, tie
+
+### Energy
+
+biohazard, carbon, eco-home, electric-meter, hydro, nuclear, oil-barrel, power-tower, sensor, solar-panel, valve, wind-turbine
+
+### Faith and culture
+
+alpona, christmas-tree, crescent-star, cross-christian, dharma-wheel, diya, fireworks, lantern, masjid-dome, om, ornament, peace, prayer-mat, star-of-david, tasbih, yin-yang
+
+### Zodiac
+
+zodiac-aquarius, zodiac-aries, zodiac-cancer, zodiac-capricorn, zodiac-gemini, zodiac-leo, zodiac-libra, zodiac-pisces, zodiac-sagittarius, zodiac-scorpio, zodiac-taurus, zodiac-virgo
+
+### Letters and numbers
+
+circle-letter-a, circle-letter-b, circle-letter-c, circle-letter-d, circle-letter-e, circle-letter-f, circle-letter-g, circle-letter-h, circle-letter-i, circle-letter-j, circle-letter-k, circle-letter-l, circle-letter-m, circle-letter-n, circle-letter-o, circle-letter-p, circle-letter-q, circle-letter-r, circle-letter-s, circle-letter-t, circle-letter-u, circle-letter-v, circle-letter-w, circle-letter-x, circle-letter-y, circle-letter-z, circle-number-0, circle-number-1, circle-number-2, circle-number-3, circle-number-4, circle-number-5, circle-number-6, circle-number-7, circle-number-8, circle-number-9, hexagon-letter-a, hexagon-letter-b, hexagon-letter-c, hexagon-letter-d, hexagon-letter-e, hexagon-letter-f, hexagon-letter-g, hexagon-letter-h, hexagon-letter-i, hexagon-letter-j, hexagon-letter-k, hexagon-letter-l, hexagon-letter-m, hexagon-letter-n, hexagon-letter-o, hexagon-letter-p, hexagon-letter-q, hexagon-letter-r, hexagon-letter-s, hexagon-letter-t, hexagon-letter-u, hexagon-letter-v, hexagon-letter-w, hexagon-letter-x, hexagon-letter-y, hexagon-letter-z, hexagon-number-0, hexagon-number-1, hexagon-number-2, hexagon-number-3, hexagon-number-4, hexagon-number-5, hexagon-number-6, hexagon-number-7, hexagon-number-8, hexagon-number-9, letter-a, letter-b, letter-c, letter-d, letter-e, letter-f, letter-g, letter-h, letter-i, letter-j, letter-k, letter-l, letter-m, letter-n, letter-o, letter-p, letter-q, letter-r, letter-s, letter-t, letter-u, letter-v, letter-w, letter-x, letter-y, letter-z, number-0, number-1, number-2, number-3, number-4, number-5, number-6, number-7, number-8, number-9, square-letter-a, square-letter-b, square-letter-c, square-letter-d, square-letter-e, square-letter-f, square-letter-g, square-letter-h, square-letter-i, square-letter-j, square-letter-k, square-letter-l, square-letter-m, square-letter-n, square-letter-o, square-letter-p, square-letter-q, square-letter-r, square-letter-s, square-letter-t, square-letter-u, square-letter-v, square-letter-w, square-letter-x, square-letter-y, square-letter-z, square-number-0, square-number-1, square-number-2, square-number-3, square-number-4, square-number-5, square-number-6, square-number-7, square-number-8, square-number-9
+
+### Money in Asia
+
+afghani, agent-point, autopay, bahraini-dinar, cash-in, cash-on-delivery, cash-out, clay-bank, condolence-envelope, donation-box, dram, duty-stamp, electricity-bill, flash-sale, gas-bill, gift-envelope, gold-bar, group-buying, instalment, iraqi-dinar, jordanian-dinar, khata, kip, kuwaiti-dinar, kyat, live-commerce, lucky-pouch, mobile-recharge, new-year-packet, ngultrum, omani-rial, pay-code, point-card, power-bank, qatari-riyal, qr-stand, red-envelope, red-envelope-open, remittance, rial, riel, ringgit, rufiyaa, rupee-nepal, rupee-rs, rupiah, saudi-riyal, savings-circle, scan-to-pay, send-money, som, stamp-card, tax-invoice, ten-thousand, toman-rial, tugrik, uae-dirham, water-bill, yen-kanji, yuan, zakat
+
+### Daily life in Asia
+
+admit-card, answer-sheet, assembly-point, attested-copy, bidet, bidet-hose, birth-certificate, bow-greeting, calendar-holiday, calendar-lunar, calendar-workday, ceiling-fan, cologne-bottle, earthquake-alert, emergency-bag, family-register, fine-dust, finger-heart, floor-heating, food-delivery, hand-pump, home-delivery, land-map, land-record, load-shedding, lpg-cylinder, mosquito, mosquito-coil, mosquito-net, mother-child, name-seal, oral-saline, parcel-locker, passport-photo, prepaid-meter, pressure-cooker, sandstorm, seal-impression, slippers, squat-toilet, tatami, thumbprint, to-let, transit-card, typhoon, vaccine-card, vending-machine, waste-sorting, water-gallon, water-pot, water-tank, week-fri, week-fri-sat, week-sat-sun
+
+### Food in Asia
+
+ayran, baklava, bamboo-steamer, bento-box, biryani-pot, bubble-tea, cezve, chopsticks, dallah, dates, dumpling, durian, finjan, flatbread, food-stall, gimbap, halal, hotpot, jackfruit, kimchi-jar, matcha, mooncake, mortar-pestle, non-veg-mark, olive, pani-puri, pomegranate, rolling-pin, sake-set, samosa, samovar, shawarma, simit, skewer, soju, spoon-chopsticks, steamed-bun, suspended-bread, sweets-box, tea-glass, teapot, thali, veg-mark, zongzi
+
+### Places in Asia
+
+battery-rickshaw, buddhist-temple, cargo-trike, convenience-store, cyclone-shelter, dhow, gurdwara, hammam, hanok, hot-spring, long-tail-boat, majlis-seating, mandap, motorcycle-taxi, pagoda, police-box, post-office, postal-mark, prayer-room, public-bath, push-cart, rickshaw, river-erosion, sauna, shared-pickup, sky-train, spirit-house, stupa, torii-gate, tuk-tuk, warning-flag-1, warning-flag-2, warning-flag-3, wat, wind-tower
+
+### Festivals, faith and dress
+
+adhan, animal-dragon, animal-monkey, animal-ox, animal-pig, animal-rat, animal-rooster, bamboo, beckoning-cat, calligraphy-brush, camel, carp-streamer, cherry-blossom, chochin-lantern, daruma, dhol, dragon-boat, eid-moon, firecrackers, folding-fan, fortune-slip, garland, go-board, hanbok, hookah, iftar, incense-burner, incense-sticks, kaaba, ketupat, kimono, lion-dance, mahjong-tile, mehndi, moon-rabbit, nazar, nowruz, paisley, paper-lantern, prayer-asr, prayer-dhuhr, prayer-fajr, prayer-isha, prayer-maghrib, prayer-times, puja-thali, qibla, qipao, quran-stand, rakhi, ramadan, sehri, wai-greeting
+
+### Local scripts
+
+decimal-comma, kashida, lakh-grouping, text-direction-ltr, text-direction-rtl, text-vertical, width-full, width-half
+
+### Local letters
+
+book-letter_ar, book-letter_bn, book-letter_fa, book-letter_hi, book-letter_ja, book-letter_ko, book-letter_th, book-letter_tr, book-letter_ur, book-letter_zh, circle-letter_ar, circle-letter_bn, circle-letter_fa, circle-letter_hi, circle-letter_ja, circle-letter_ko, circle-letter_th, circle-letter_tr, circle-letter_ur, circle-letter_zh, file-letter_ar, file-letter_bn, file-letter_fa, file-letter_hi, file-letter_ja, file-letter_ko, file-letter_th, file-letter_tr, file-letter_ur, file-letter_zh, letter_ar, letter_bn, letter_fa, letter_hi, letter_ja, letter_ko, letter_th, letter_tr, letter_ur, letter_zh, message-letter_ar, message-letter_bn, message-letter_fa, message-letter_hi, message-letter_ja, message-letter_ko, message-letter_th, message-letter_tr, message-letter_ur, message-letter_zh, square-letter_ar, square-letter_bn, square-letter_fa, square-letter_hi, square-letter_ja, square-letter_ko, square-letter_th, square-letter_tr, square-letter_ur, square-letter_zh
+
+### Local digits
+
+circle-number-0_ar, circle-number-0_bn, circle-number-0_fa, circle-number-0_hi, circle-number-0_ja, circle-number-0_th, circle-number-0_ur, circle-number-0_zh, circle-number-10_ja, circle-number-10_zh, circle-number-1_ar, circle-number-1_bn, circle-number-1_fa, circle-number-1_hi, circle-number-1_ja, circle-number-1_th, circle-number-1_ur, circle-number-1_zh, circle-number-2_ar, circle-number-2_bn, circle-number-2_fa, circle-number-2_hi, circle-number-2_ja, circle-number-2_th, circle-number-2_ur, circle-number-2_zh, circle-number-3_ar, circle-number-3_bn, circle-number-3_fa, circle-number-3_hi, circle-number-3_ja, circle-number-3_th, circle-number-3_ur, circle-number-3_zh, circle-number-4_ar, circle-number-4_bn, circle-number-4_fa, circle-number-4_hi, circle-number-4_ja, circle-number-4_th, circle-number-4_ur, circle-number-4_zh, circle-number-5_ar, circle-number-5_bn, circle-number-5_fa, circle-number-5_hi, circle-number-5_ja, circle-number-5_th, circle-number-5_ur, circle-number-5_zh, circle-number-6_ar, circle-number-6_bn, circle-number-6_fa, circle-number-6_hi, circle-number-6_ja, circle-number-6_th, circle-number-6_ur, circle-number-6_zh, circle-number-7_ar, circle-number-7_bn, circle-number-7_fa, circle-number-7_hi, circle-number-7_ja, circle-number-7_th, circle-number-7_ur, circle-number-7_zh, circle-number-8_ar, circle-number-8_bn, circle-number-8_fa, circle-number-8_hi, circle-number-8_ja, circle-number-8_th, circle-number-8_ur, circle-number-8_zh, circle-number-9_ar, circle-number-9_bn, circle-number-9_fa, circle-number-9_hi, circle-number-9_ja, circle-number-9_th, circle-number-9_ur, circle-number-9_zh, number-0_ar, number-0_bn, number-0_fa, number-0_hi, number-0_ja, number-0_th, number-0_ur, number-0_zh, number-10_ja, number-10_zh, number-1_ar, number-1_bn, number-1_fa, number-1_hi, number-1_ja, number-1_th, number-1_ur, number-1_zh, number-2_ar, number-2_bn, number-2_fa, number-2_hi, number-2_ja, number-2_th, number-2_ur, number-2_zh, number-3_ar, number-3_bn, number-3_fa, number-3_hi, number-3_ja, number-3_th, number-3_ur, number-3_zh, number-4_ar, number-4_bn, number-4_fa, number-4_hi, number-4_ja, number-4_th, number-4_ur, number-4_zh, number-5_ar, number-5_bn, number-5_fa, number-5_hi, number-5_ja, number-5_th, number-5_ur, number-5_zh, number-6_ar, number-6_bn, number-6_fa, number-6_hi, number-6_ja, number-6_th, number-6_ur, number-6_zh, number-7_ar, number-7_bn, number-7_fa, number-7_hi, number-7_ja, number-7_th, number-7_ur, number-7_zh, number-8_ar, number-8_bn, number-8_fa, number-8_hi, number-8_ja, number-8_th, number-8_ur, number-8_zh, number-9_ar, number-9_bn, number-9_fa, number-9_hi, number-9_ja, number-9_th, number-9_ur, number-9_zh, square-number-0_ar, square-number-0_bn, square-number-0_fa, square-number-0_hi, square-number-0_ja, square-number-0_th, square-number-0_ur, square-number-0_zh, square-number-10_ja, square-number-10_zh, square-number-1_ar, square-number-1_bn, square-number-1_fa, square-number-1_hi, square-number-1_ja, square-number-1_th, square-number-1_ur, square-number-1_zh, square-number-2_ar, square-number-2_bn, square-number-2_fa, square-number-2_hi, square-number-2_ja, square-number-2_th, square-number-2_ur, square-number-2_zh, square-number-3_ar, square-number-3_bn, square-number-3_fa, square-number-3_hi, square-number-3_ja, square-number-3_th, square-number-3_ur, square-number-3_zh, square-number-4_ar, square-number-4_bn, square-number-4_fa, square-number-4_hi, square-number-4_ja, square-number-4_th, square-number-4_ur, square-number-4_zh, square-number-5_ar, square-number-5_bn, square-number-5_fa, square-number-5_hi, square-number-5_ja, square-number-5_th, square-number-5_ur, square-number-5_zh, square-number-6_ar, square-number-6_bn, square-number-6_fa, square-number-6_hi, square-number-6_ja, square-number-6_th, square-number-6_ur, square-number-6_zh, square-number-7_ar, square-number-7_bn, square-number-7_fa, square-number-7_hi, square-number-7_ja, square-number-7_th, square-number-7_ur, square-number-7_zh, square-number-8_ar, square-number-8_bn, square-number-8_fa, square-number-8_hi, square-number-8_ja, square-number-8_th, square-number-8_ur, square-number-8_zh, square-number-9_ar, square-number-9_bn, square-number-9_fa, square-number-9_hi, square-number-9_ja, square-number-9_th, square-number-9_ur, square-number-9_zh
+
+## Diagrams
+
+### How work flows
+
+- prompt-chain: Each prompt feeds the next one
+- routing: A first step decides who should handle the request
+- parallel: Several jobs run at once, then come together
+- orchestrator: A lead agent hands out the work and gathers it again
+- evaluator-loop: One model writes, another scores it, until it passes
+- agent-loop: Plan, act, look at the result, and go again
+- human-in-the-loop: Work stops at a person, who sends it on or sends it back
+- handoff: One agent passes its work and notes to another
+- agent-team: Agents with different roles share one board
+- plan-and-execute: Write the plan first, then work through it
+- agent-debate: Two answers argue and a judge picks one
+- scheduled-run: Work that starts on its own and is ready when you are
+
+### What the model knows
+
+- rag: Fetch the right passages and put them in front of the model
+- document-chunking: Cut long documents into passages that can be found
+- embeddings: Turn words into numbers that sit near each other when they mean the same
+- semantic-search: Find what is close in meaning, not just in spelling
+- reranking: Read the first results again and put the best one on top
+- knowledge-graph: Store facts as things and the links between them
+- knowledge-sync: Your apps and files stay up to date in one place
+- context-window: The model only sees what fits between the brackets
+- context-compaction: Fold a long history into a short note and carry on
+- agent-memory: What an agent keeps between one session and the next
+- grounded-answer: Every claim points to the source it came from
+- prompt-cache: Keep the part that never changes, send only what is new
+
+### How agents act
+
+- tool-calling: The model asks, a tool answers
+- one-connector: One standard plug for every tool
+- agent-skills: Know-how the agent opens only when it needs it
+- code-sandbox: Code runs in its own box and cannot reach outside
+- computer-control: An agent uses the screen the way a person does
+- deep-research: Read many sources and write one report
+- structured-output: Loose text in, clean fields out
+- event-trigger: Something happens, and the work starts by itself
+- voice-agent: Listens, thinks and answers out loud
+
+### How models are made and run
+
+- model-tuning: Teach a model your own way of working
+- distillation: A large model teaches a small one
+- model-choice: Easy questions go to a small model, hard ones to a large one
+- mixture-of-experts: Only the parts that know the subject wake up
+- token-streaming: The answer arrives a piece at a time
+- quantization: Round the numbers so the model fits on less
+- batch-inference: Collect many requests and run them in one go
+- multimodal-input: Pictures, sound and words go into one model
+- reasoning-tree: Try several lines of thought and keep the one that holds
+
+### How you stay in control
+
+- guardrails: Check what goes in and what comes out
+- approval-gate: Nothing goes out until someone says yes
+- agent-permissions: Decide what an agent may read, change or never touch
+- evaluation: Score every version against the same tests
+- tracing: See every step, how long it took and what it cost
+- red-teaming: Attack it yourself before someone else does
+- feedback-loop: People pick the better answer, and the model learns from it
+- fallback-path: When one route fails, the work takes another
+- prompt-testing: Send half the traffic to each version and compare
+- spend-limit: Stop before the bill does
+- private-data: Names and numbers are hidden before the model sees them
+- rewind: Go back to a point that worked and try again
+
+### Moments in an AI product
+
+- nothing-yet: No runs yet
+- all-done: The work is finished
+- run-failed: A step failed and the run stopped
+- waiting-for-you: The agent needs an answer from you
+- connect-a-tool: Connect an app to get started
+- out-of-credits: You have used everything in your plan
+
+## Pieces
+
+- People and agents: agent, lead-agent, person, reviewer, worker, courier, security-guard, doctor, chef, farmer, student, wheelchair, group, cow, dog
+- Rooms and desks: desk, desk-pair, meeting-table, chair, sofa, meeting-room, bed, dining-table, kitchen, bookshelf, filing-cabinet, whiteboard, laptop, tablet, phone, printer, coffee, plant, door
+- Models, data and machines: model, small-model, tool-bench, server-rack, gpu-rack, database, vector-store, documents, inbox, vault, sandbox, router, gateway, queue, control-panel, battery, satellite-dish, satellite, sensor, cctv, cell-tower
+- Buildings: house, apartment, office-tower, glass-tower, shop, warehouse, factory, hospital, school, hotel, stadium, barn, greenhouse, garage, tent, parking-lot, fuel-station, bus-stop, pier
+- Nature and ground: tree, pine, palm, bush, flower-bed, pond, rock, field, hay-bale, campfire
+- Street and yard: box, crate, pallet, barrel, shipping-container, bin, traffic-light, street-light, traffic-cone, barrier, gate, bench, picnic-table, fountain, hydrant, ev-charger
+- Energy and water: solar-panel, wind-turbine, water-tank, oil-tank, valve, transformer, generator, power-pylon
+- City rides: car, taxi, minibus, bus, motorbike, motorcycle-taxi, bicycle, kick-scooter, rickshaw, battery-rickshaw, tuk-tuk
+- Delivery and freight: delivery-bike, cargo-trike, van, pickup, truck, semi-truck, tanker, dump-truck
+- Emergency and city services: ambulance, fire-truck, police-car, tow-truck, garbage-truck, street-sweeper
+- On the water: ship, ferry, speedboat, sailboat, fishing-boat, river-boat
+- In the air: plane, light-aircraft, helicopter, drone
+- On rails: train, tram
+- Machines and robots: tractor, harvester, excavator, bulldozer, crane, road-roller, concrete-mixer, forklift, warehouse-robot, delivery-robot, robot-vacuum, robot-arm, conveyor, printer-3d
+- Canvas and map tools: note, card, tile, disc, pin, flag, position, heading, arrow, waypoint, start, stop, finish, cluster, selected, incident, check, question, lock, coin
+
+## Built names
+
+These follow a pattern, but not every combination exists. Check the name in icons.json first.
+
+- Badge: name-plus, name-check, name-search (4,386)
+- Frame: circle-name, square-name, shield-name (1,077)
+- Local script: name_bn, name_ar, name_ja (421)
+- Off: name-off (191)
+- Letters: letter-k, circle-number-7 (144)
+- AI version: name-ai (98)
+- File type: file-tsx (47)
+- Dot: name-dot (37)
+
+## Logos
+
+anthropic, claude, googlegemini, google, meta, mistralai, deepseek, qwen, alibabacloud, moonshotai, kimi, zdotai, minimax, perplexity, nvidia, elevenlabs, suno, huggingface, ollama, lmstudio, openrouter, replicate, vllm, onnx, poe, bytedance, baidu, notebooklm, metaai, deepgram, modal, lightning, kaggle, googlecolab, gradio, streamlit, claudecode, cursor, githubcopilot, opencode, windsurf, cline, warp, zedindustries, replit, v0, trae, qodo, coderabbit, googlejules, modelcontextprotocol, langchain, langgraph, pydantic, crewai, dify, n8n, make, zapier, haystack, langflow, temporal, prefect, apacheairflow, livekit, bun, ifttt, retool, raycast, puppeteer, selenium, qdrant, milvus, mlflow, weightsandbiases, braintrust, opentelemetry, pytorch, tensorflow, keras, scikitlearn, pandas, numpy, scipy, jupyter, spacy, opencv, ray, dvc, apachespark, databricks, snowflake, polars, dask, plotly, anaconda, redis, elasticsearch, opensearch, neo4j, surrealdb, javascript, typescript, python, html5, css, gnubash, openjdk, cplusplus, c, rust, php, go, kotlin, swift, ruby, dart, lua, r, elixir, erlang, zig, scala, haskell, julia, solidity, webassembly, dotnet, perl, clojure, fsharp, ocaml, nim, crystal, fortran, gleam, coffeescript, rescript, elm, v, latex, markdown, yaml, json, graphql, xml, sass, less, stylus, odin, racket, commonlisp, ada, apachegroovy, purescript, react, nextdotjs, vuedotjs, nuxt, angular, svelte, astro, solid, remix, reactrouter, tanstack, reactquery, preact, htmx, alpinedotjs, jquery, lit, qwik, emberdotjs, backbonedotjs, tailwindcss, shadcnui, radixui, mui, chakraui, antdesign, mantine, bootstrap, bulma, daisyui, styledcomponents, unocss, postcss, greensock, threedotjs, d3, chartdotjs, redux, mobx, xstate, reacthookform, storybook, ionic, framework7, headlessui, vuetify, quasar, babylondotjs, p5dotjs, webgl, webgpu, webcomponentsdotorg, pwa, lucide, fontawesome, iconify, phosphoricons, expo, flutter, electron, tauri, capacitor, android, apple, ios, macos, androidstudio, xcode, jetpackcompose, nativescript, fdroid, appstore, googleplay, unity, unrealengine, godotengine, bevy, arduino, raspberrypi, esphome, espressif, platformio, homeassistant, vite, vitest, webpack, rollupdotjs, rolldown, esbuild, swc, turborepo, nx, lerna, npm, pnpm, yarn, deno, jsr, biome, eslint, prettier, babel, gulp, uv, ruff, poetry, pypi, rye, gradle, apachemaven, cmake, homebrew, nixos, composer, rubygems, packagist, nuget, conan, semanticrelease, renovate, dependabot, jest, cypress, testinglibrary, mocha, jasmine, pytest, junit5, k6, postman, insomnia, bruno, hoppscotch, swagger, openapiinitiative, stackblitz, codesandbox, zod, sonar, codecov, snyk, nodedotjs, express, fastify, nestjs, hono, koa, adonisjs, strapi, trpc, apollographql, fastapi, django, flask, celery, rubyonrails, laravel, livewire, symfony, codeigniter, cakephp, spring_creators, springboot, quarkus, ktor, phoenixframework, gin, actix, rocket, blazor, socketdotio, apachekafka, rabbitmq, natsdotio, mqtt, nginx, caddy, traefikproxy, envoyproxy, kong, apache, apachetomcat, gunicorn, pm2, nodemon, dotenv, jsonwebtokens, openid, postgresql, mysql, sqlite, mongodb, mariadb, supabase, firebase, neon, planetscale, turso, convex, cockroachlabs, duckdb, clickhouse, googlebigquery, apachecassandra, scylladb, influxdb, timescale, prisma, drizzle, typeorm, sequelize, knexdotjs, upstash, apachecouchdb, pocketbase, appwrite, nhost, hasura, dgraph, arangodb, etcd, minio, trino, presto, apachehive, apachehadoop, apacheflink, apachedruid, airbyte, directus, dbeaver, beekeeperstudio, datagrip, googlecloud, cloudflare, cloudflareworkers, cloudflarepages, vercel, netlify, render, railway, flydotio, digitalocean, hetzner, ovh, akamai, vultr, scaleway, koyeb, coolify, caprover, fastly, backblaze, bunnydotnet, namecheap, godaddy, hostinger, porkbun, vmware, openstack, proxmox, githubpages, wasmer, docker, kubernetes, terraform, opentofu, pulumi, ansible, helm, argo, flux, podman, containerd, istio, cilium, rancher, k3s, portainer, vagrant, packer, consul, vault, hashicorp, chef, puppet, github, githubactions, gitlab, bitbucket, gitea, forgejo, codeberg, git, jenkins, circleci, travisci, teamcity, buildkite, drone, octopusdeploy, linux, ubuntu, debian, fedora, redhat, archlinux, alpinelinux, centos, rockylinux, linuxmint, manjaro, opensuse, kalilinux, gentoo, freebsd, zsh, fishshell, tmux, starship, alacritty, iterm2, gnome, kde, wayland, wireguard, tailscale, openvpn, pihole, grafana, prometheus, datadog, sentry, newrelic, splunk, dynatrace, elastic, kibana, logstash, fluentd, fluentbit, jaeger, pagerduty, opsgenie, betterstack, uptimekuma, statuspage, checkmk, netdata, figma, framer, sketch, penpot, webflow, rive, lottiefiles, blender, miro, dribbble, behance, krita, inkscape, gimp, excalidraw, unsplash, pexels, pinterest, cinema4d, houdini, autodesk, sketchup, davinciresolve, obsstudio, audacity, googlefonts, storyblok, protodotio, auth0, okta, keycloak, clerk, betterauth, 1password, bitwarden, lastpass, proton, letsencrypt, stripe, paypal, paddle, lemonsqueezy, shopify, woocommerce, square, adyen, razorpay, wise, revolut, klarna, applepay, googlepay, visa, mastercard, americanexpress, coinbase, bitcoin, ethereum, solana, polygon, chainlink, web3dotjs, ethers, openzeppelin, revenuecat, gumroad, patreon, kofi, buymeacoffee, bigcommerce, prestashop, medusa, wordpress, sanity, contentful, payloadcms, ghost, drupal, joomla, prismic, wix, squarespace, gitbook, mintlify, docusaurus, readthedocs, mdx, vitepress, materialformkdocs, hugo, jekyll, eleventy, gatsby, hashnode, medium, substack, notion, obsidian, logseq, anytype, coda, confluence, craftcms, hexo, stackoverflow, wikipedia, posthog, googleanalytics, googletagmanager, mixpanel, plausibleanalytics, umami, hotjar, metabase, looker, apachesuperset, algolia, meilisearch, fathom, matomo, simpleanalytics, googlesearchconsole, semrush, mailchimp, hubspot, intercom, zendesk, typeform, googleads, brevo, mailgun, resend, producthunt, ycombinator, buffer, hootsuite, discord, telegram, whatsapp, signal, messenger, zoom, googlemeet, linear, jira, trello, asana, clickup, airtable, basecamp, todoist, googledrive, gmail, googlecalendar, googledocs, googlesheets, googleslides, dropbox, box, evernote, loom, calendly, caldotcom, mattermost, rocketdotchat, matrix, element, x, youtube, reddit, bluesky, mastodon, threads, instagram, facebook, tiktok, twitch, snapchat, spotify, soundcloud, applemusic, jetbrains, intellijidea, pycharm, webstorm, phpstorm, goland, clion, rider, neovim, vim, gnuemacs, sublimetext, notepadplusplus, vscodium, helix, eclipseide, apachenetbeanside, googlechrome, firefox, firefoxbrowser, safari, brave, opera, vivaldi, arc, torbrowser, duckduckgo, zenbrowser
+
+Not included, because their owners ask for it: OpenAI, Codex, xAI, Cohere, Midjourney, Groq, Microsoft Copilot, Lovable, Devin, Kiro, Google Antigravity, Bolt, LlamaIndex, Mastra, Browserbase, Firecrawl, Pinecone, Weaviate, Chroma, LanceDB, Langfuse, LangSmith, pgvector, AWS, Microsoft Azure, Heroku, Java, C#, PowerShell, Playwright, Visual Studio Code, Windows, Slack, Microsoft Teams, LinkedIn, Twilio, Adobe, Canva, Oracle, SQL Server.
